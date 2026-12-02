@@ -19,12 +19,7 @@ extends Control
 @export var s_next_encounter:PackedScene
 @export_subgroup("Ingredients")
 @export var s_specific_ingredients:Array[Ingredient]
-@export var s_random_ingredient_amount:int = 1
-@export_subgroup("Random Item Reqs")
-@export var s_and_req:bool = false
-@export var s_req_rarity:Array[GlobalEnums.Rarity]
-@export var s_req_tag:Array[GlobalEnums.Tags]
-@export var s_req_ability:Array[Ability]
+@export var s_random_ingredients:Array[IngredientQuery]
 
 @export_group("Partial")
 @export var partial_title:String = "PARTIAL VICTORY"
@@ -34,12 +29,7 @@ extends Control
 @export var p_next_encounter:PackedScene
 @export_subgroup("Ingredients")
 @export var p_specific_ingredients:Array[Ingredient]
-@export var p_random_ingredient_amount:int = 1
-@export_subgroup("Random Item Reqs")
-@export var p_and_req:bool = false
-@export var p_req_rarity:Array[GlobalEnums.Rarity]
-@export var p_req_tag:Array[GlobalEnums.Tags]
-@export var p_req_ability:Array[Ability]
+@export var p_random_ingredients:Array[IngredientQuery]
 
 @export_group("Failure")
 @export var failure_title:String = "DEFEAT"
@@ -49,12 +39,7 @@ extends Control
 @export var f_next_encounter:PackedScene
 @export_subgroup("Ingredients")
 @export var f_specific_ingredients:Array[Ingredient]
-@export var f_random_ingredient_amount:int = 1
-@export_subgroup("Random Item Reqs")
-@export var f_and_req:bool = false
-@export var f_req_rarity: Array[GlobalEnums.Rarity]
-@export var f_req_tag:Array[GlobalEnums.Tags]
-@export var f_req_ability:Array[Ability]
+@export var f_random_ingredients:Array[IngredientQuery]
 
 #CACHED COMPS
 @onready var player_inventory = get_tree().get_first_node_in_group("player")
@@ -78,11 +63,7 @@ var reward_money:int
 var reward_morale:int
 var reward_next_encounter:PackedScene
 var reward_specific_ingredients:Array[Ingredient]
-var reward_random_ingredient_amount:int
-var reward_and_req:bool
-var reward_req_rarity:Array[GlobalEnums.Rarity]
-var reward_req_tag:Array[GlobalEnums.Tags]
-var reward_req_ability:Array[Ability]
+var reward_random_ingredients:Array[IngredientQuery]
 
 var combination_reward_ingredients:Dictionary[Combination, Array]
 var combination_money_reward:Array[int]
@@ -143,11 +124,8 @@ func reset_dish():
 #region Results
 func give_rewards():
 	var ingredient_rewards:Array[Ingredient]
-	if reward_random_ingredient_amount > 0:
-		var index = reward_random_ingredient_amount
-		while index > 0:
-			ingredient_rewards.append(item_pool.get_random_ingredient(reward_and_req,reward_req_tag,reward_req_ability,reward_req_rarity))
-			index -= 1
+	for query in reward_random_ingredients:
+		ingredient_rewards.append(item_pool.get_random_ingredient(query))
 	for i in reward_specific_ingredients:
 		ingredient_rewards.append(i)
 	reward_screen.start(reward_title, reward_description, reward_money, reward_morale,
@@ -162,11 +140,7 @@ func on_success():
 	reward_morale = success_morale
 	reward_next_encounter = s_next_encounter
 	reward_specific_ingredients = s_specific_ingredients
-	reward_random_ingredient_amount = s_random_ingredient_amount
-	reward_and_req = s_and_req
-	reward_req_rarity = s_req_rarity
-	reward_req_tag = s_req_tag
-	reward_req_ability = s_req_ability
+	reward_random_ingredients = s_random_ingredients
 	end()
 
 func on_partial():
@@ -176,11 +150,7 @@ func on_partial():
 	reward_morale = partial_morale
 	reward_next_encounter = p_next_encounter
 	reward_specific_ingredients = p_specific_ingredients
-	reward_random_ingredient_amount = p_random_ingredient_amount
-	reward_and_req = p_and_req
-	reward_req_rarity = p_req_rarity
-	reward_req_tag = p_req_tag
-	reward_req_ability = p_req_ability
+	reward_random_ingredients = p_random_ingredients
 	end()
 
 func on_failure():
@@ -190,11 +160,7 @@ func on_failure():
 	reward_morale = failure_morale
 	reward_next_encounter = f_next_encounter
 	reward_specific_ingredients = f_specific_ingredients
-	reward_random_ingredient_amount = f_random_ingredient_amount
-	reward_and_req = f_and_req
-	reward_req_rarity = f_req_rarity
-	reward_req_tag = f_req_tag
-	reward_req_ability = f_req_ability
+	reward_random_ingredients = f_random_ingredients
 	end()
 	
 #endregion

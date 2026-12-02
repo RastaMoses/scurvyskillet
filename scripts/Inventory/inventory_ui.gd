@@ -21,7 +21,6 @@ extends Control
 var event_manager
 var large_view
 
-
 #STATE
 var data_bk
 var large_view_active = false
@@ -58,6 +57,7 @@ func _notification(what: int) -> void:
 				data_bk = null
 
 func open():
+	print("open inventory ui")
 	scroll_container.visible = true
 	is_open = true
 	large_view.reset_large_view()
@@ -71,7 +71,6 @@ func close():
 	is_open = false
 	if bg:
 		bg.visible = false
-
 
 #region Ability UI
 func card_dragged(card):

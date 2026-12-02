@@ -21,17 +21,13 @@ func _ready() -> void:
 	
 	
 func encounter_end():
-	ui.close()
+	pass
+	#ui.close()
 
 func encounter_start():
 	ui.open()
 
 func _process(delta: float) -> void:
-	if (Input.is_action_just_pressed("Inventory")):
-		if (ui.is_open):
-			ui.close()
-		else:
-			ui.open()
 	#Sets cursor to not be blocked (visual)
 	if Input.get_current_cursor_shape()==CURSOR_FORBIDDEN:
 		DisplayServer.cursor_set_shape(DisplayServer.CURSOR_ARROW)

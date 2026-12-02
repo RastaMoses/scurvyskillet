@@ -7,26 +7,36 @@ extends Control
 @export var type:GlobalEnums.EncounterType
 @export var bg_type:GlobalEnums.EncounterTerrain
 @export var icons:Array[Texture]
+@export_group("Node Refs")
+@export var visuals:Control
+@export var button:Button
+@export var icon:Sprite2D
+@export var disabled_icon:Sprite2D
+@export var bg_ocean:Sprite2D
+@export var bg_island:Sprite2D
 
 #CACHED COMPS
-@onready var visuals = $Visuals
-@onready var button = $Visuals/Button
-@onready var icon = $Visuals/Icon
-@onready var disabled_icon = $Visuals/IconDisabled
-@onready var bg_ocean = $Visuals/BG/Water
-@onready var bg_island = $Visuals/BG/Island
-@onready var event_manager = get_tree().get_first_node_in_group("event_manager")
-@onready var ability_manager = get_tree().get_first_node_in_group("ability_manager")
-@onready var random = RandomNumberGenerator.new()
-@onready var map
-@onready var docking_points = $ShipDockingPoints.get_children()
+
+var event_manager
+var ability_manager
+var docking_points
 var player_ship
+var map
 #STATE
 var encounter_index:int
 var encounter:PackedScene
 var encounter_obj:Node
 
+func init_encounter_node(map_node, ship):
+	print("inited encounter")
+	player_ship = ship
+	map = map_node
+	docking_points = $ShipDockingPoints.get_children()
+	ability_manager = get_tree().get_first_node_in_group("ability_manager")
+	event_manager = get_tree().get_first_node_in_group("event_manager")
+
 func randomize_encounter():
+	var random = RandomNumberGenerator.new()
 	var rand = random.randi_range(0,possible_encounters.size()-1)
 	set_encounter(possible_encounters[rand])
 
@@ -62,9 +72,7 @@ func end_encounter():
 	ability_manager.on_encounter_end()
 	if encounter_obj != null and not encounter_obj.is_queued_for_deletion():
 		encounter_obj.queue_free()
-	
-	
-	
+
 func activate_encounter():
 	event_manager.encounter_start()
 	load_encounter(encounter)
@@ -98,6 +106,7 @@ func show_button(value):
 	button.visible = value
 
 func move_ship():
+	var random = RandomNumberGenerator.new()
 	var rand_dock = docking_points[random.randi_range(0, docking_points.size()-1)]
 	player_ship.start_moving(rand_dock, encounter_index)
 

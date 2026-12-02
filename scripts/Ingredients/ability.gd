@@ -76,9 +76,7 @@ extends Resource
 @export var add_ingredient_by_name:String = ""
 @export var add_specific_ingredients_effect:Array[Ingredient] = []
 @export var add_random_ingredients_amount_effect:int = 0
-@export_subgroup("Random Ingr Filter")
-@export var rand_ing_tag_filter:Array[GlobalEnums.Tags] = []
-@export var rand_ing_rarity_filter:Array[GlobalEnums.Rarity] = []
+@export var add_random_ingredients_query:IngredientQuery
 @export_group("Stats")
 @export var sweet_effect:int = 0
 @export var spicy_effect:int = 0

@@ -10,12 +10,7 @@ extends Inventory
 @export var r_money:int
 @export var r_morale:int
 @export var specific_ingredients:Array[Ingredient]
-@export var random_ingredient_amount:int = 1
-@export_subgroup("Random Item Reqs")
-@export var and_req:bool = false
-@export var req_rarity:Array[GlobalEnums.Rarity]
-@export var req_tags:Array[GlobalEnums.Tags]
-@export var req_ability:Array[Ability]
+@export var random_queries:Array[IngredientQuery]
 @export_group("Cost")
 @export var c_money:int
 @export var c_morale:int
@@ -23,6 +18,9 @@ extends Inventory
 @export var drop_ingredients:bool
 @export var req_specific_ingredients:Array[Ingredient]
 @export var ingredient_amount:int
+@export var req_rarity:Array[GlobalEnums.Rarity]
+@export var req_tags:Array[GlobalEnums.Tags]
+@export var req_ability:Array[Ability]
 @export var randomIngredients:int
 @export var req_flavours:Dictionary[GlobalEnums.Flavour, int] = {GlobalEnums.Flavour.SWEET : 0,
 GlobalEnums.Flavour.SPICY : 0, GlobalEnums.Flavour.HEARTY : 0, GlobalEnums.Flavour.FRESH : 0}
@@ -134,11 +132,8 @@ func check_completed():
 func set_rewards():
 	reward_money = c_money + r_money
 	reward_morale = c_morale + r_morale
-	if random_ingredient_amount > 0:
-		var index = random_ingredient_amount
-		while index > 0:
-			add_ingredients.append(item_pool.get_random_ingredient(and_req,req_tags,req_ability,req_rarity))
-			index -= 1
+	for query in random_queries:
+		add_ingredients.append(item_pool.get_random_ingredient(query))
 	for i in specific_ingredients:
 		add_ingredients.append(i)
 	for i in randomIngredients:

@@ -87,3 +87,6 @@ func on_stop_hover(slot):
 	if hover_large_view:
 		hover_large_view = false
 		toggle_large_view(null, false)
+
+func get_card():
+	return slot.card

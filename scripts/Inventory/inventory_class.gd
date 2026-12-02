@@ -61,13 +61,18 @@ func destroy_all_ingredients():
 		current_cards = ui.get_slots_cards_list()
 
 func remove_ingredient(card):
+	var card_slot_index
 	if !current_cards.has(card):
 		return
 	card.clear_preview()
+	card_slot_index = current_cards.find(card)
 	if !card.stats.unlimited_uses:
 		change_ingredient_uses(card, -1)
 		current_cards.erase(card)
 		distribute_uses(card)
+		if current_cards.has(card):
+			current_cards.erase(card)
+			current_cards.insert(card_slot_index, card)
 	if ui != null:
 		ui.update_slots()
 		current_cards = ui.get_slots_cards_list()
@@ -91,7 +96,6 @@ func add_card(card):
 	if ui != null:
 		ui.update_slots()
 		current_cards = ui.get_slots_cards_list()
-		
 	if highlight_newly_added:
 		var new_card_slot = ui.get_card_slot(new_card)
 		new_card_slot.toggle_new_added_highlight(true)

@@ -9,13 +9,19 @@
 [ext_resource type="Texture2D" uid="uid://c44450spbnv8f" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_node_water.png" id="7_g1158"]
 [ext_resource type="Texture2D" uid="uid://c6iotdyyvfkra" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_node_island.png" id="8_xcpvw"]
 
-[node name="encounter" type="Control" unique_id=622237046]
+[node name="encounter" type="Control" unique_id=622237046 node_paths=PackedStringArray("visuals", "button", "icon", "disabled_icon", "bg_ocean", "bg_island")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_mwowy")
 possible_encounters = Array[PackedScene]([ExtResource("2_fh2jv")])
 destinations = Array[int]([1, 2])
 icons = Array[Texture]([ExtResource("3_vmpao"), ExtResource("4_nbxj8"), ExtResource("5_g1158"), ExtResource("6_xcpvw")])
+visuals = NodePath("Visuals")
+button = NodePath("Visuals/Button")
+icon = NodePath("Visuals/Icon")
+disabled_icon = NodePath("Visuals/IconDisabled")
+bg_ocean = NodePath("Visuals/BG/Water")
+bg_island = NodePath("Visuals/BG/Island")
 
 [node name="Visuals" type="Control" parent="." unique_id=1012908620]
 anchors_preset = 0

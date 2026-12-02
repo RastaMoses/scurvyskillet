@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ckhln31sq4epk" path="res://scenes/prefabs/player/inventory.tscn" id="5_kvuet"]
 [ext_resource type="PackedScene" uid="uid://bodk7w1csegu4" path="res://scenes/debug/debug_mouse.tscn" id="8_ca42v"]
 [ext_resource type="Script" uid="uid://cf1f8f18wnr6h" path="res://scripts/Ingredients/ingredient_pool.gd" id="9_rysoc"]
+[ext_resource type="Script" uid="uid://dkddv85rtsnj5" path="res://scripts/Debug/debug_inputs.gd" id="12_kvuet"]
 
 [node name="game" type="Control" unique_id=1438732069]
 layout_mode = 3
@@ -91,6 +92,10 @@ current_morale = 5
 script = ExtResource("4_dinhu")
 
 [node name="debug_mouse" parent="." unique_id=2141378264 instance=ExtResource("8_ca42v")]
+
+[node name="debug_input" parent="." unique_id=1223920161 node_paths=PackedStringArray("player") instance=ExtResource("8_ca42v")]
+script = ExtResource("12_kvuet")
+player = NodePath("../Player/Inventory")
 
 [node name="IngredientPool" type="Node" parent="." unique_id=1772734839 groups=["ingredient_pool"]]
 script = ExtResource("9_rysoc")

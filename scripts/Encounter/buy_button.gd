@@ -3,10 +3,7 @@ extends Inventory
 @export var hide_item:bool = false
 @export var specific_item:Ingredient
 @export_group("Random Item")
-@export var and_req:bool = false
-@export var req_rarity:Array[GlobalEnums.Rarity]
-@export var req_tag:Array[GlobalEnums.Tags]
-@export var req_ability:Array[Ability]
+@export var random_query:IngredientQuery
 @export_subgroup("Random Rarity Chances")
 @export var common_chance:int = 10
 @export var uncommon_chance:int = 10
@@ -46,7 +43,7 @@ func populate():
 
 func set_random_item():
 	var rarity_req:Array[GlobalEnums.Rarity]
-	if req_rarity.is_empty():
+	if random_query.req_rarity.is_empty():
 		var rand_rar_chances:Array[GlobalEnums.Rarity]
 		for i in common_chance:
 			rand_rar_chances.append(GlobalEnums.Rarity.COMMON)
@@ -59,8 +56,8 @@ func set_random_item():
 		var rand_rar:GlobalEnums.Rarity = rand_rar_chances[random.randi_range(0, rand_rar_chances.size()-1)]
 		rarity_req.append(rand_rar)
 	else:
-		rarity_req = req_rarity
-	var rand_ingr = item_pool.get_random_ingredient(and_req,req_tag,req_ability,rarity_req)
+		rarity_req = random_query.req_rarity
+	var rand_ingr = item_pool.get_random_ingredient(random_query)
 	set_item(rand_ingr)
 
 func set_card_uses():
@@ -121,7 +118,7 @@ func _on_button_mouse_exited(_slot) -> void:
 	button_highlight.visible = false
 
 func slot_clicked(event):
-	if !shop.interactable and !large_view.hover_large_view:
+	if !shop.interactable and !large_view.hover_large_view and large_view.get_card() != sell_card:
 		return
 	if !can_buy:
 		return

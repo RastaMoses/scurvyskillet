@@ -4,18 +4,21 @@ extends Node
 @export var encounter_nodes: Array[MapEncounter]
 @export var map_difficulty:int
 #CACHED COMPS
-@onready var map_bg = $BG
-@onready var map_loader = get_parent()
-@onready var ship = $PlayerShip
-@onready var event_manager = get_tree().get_first_node_in_group("event_manager")
+var map_bg
+var map_loader
+var ship
+var event_manager
 
 #STATE
 var current_encounter:MapEncounter
 
-func _ready() -> void:
+func init():
+	map_bg = $BG
+	map_loader = get_parent()
+	ship = $PlayerShip
+	event_manager = get_tree().get_first_node_in_group("event_manager")
 	for i in encounter_nodes:
-		i.map = self
-		i.player_ship = ship
+		i.init_encounter_node(self, ship)
 	event_manager.large_view_toggled.connect(toggle_large_view)
 
 func populate_map():

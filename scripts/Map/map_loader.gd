@@ -27,9 +27,11 @@ func pick_random_map(difficulty):
 func load_map(map):
 	if (get_child_count() != 0):
 		for i in get_children():
-			remove_child(i)
+			remove_child.call_deferred(i)
+			i.queue_free()
 	current_map = map.instantiate()
 	add_child(current_map)
+	current_map.init()
 	current_map.populate_map()
 	current_map.set_available_encounters()
 

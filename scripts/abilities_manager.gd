@@ -430,9 +430,7 @@ func activate_effects(trigger, context_card):
 	# Example: add random ingredients
 	if ability.add_random_ingredients_amount_effect > 0:
 		for i in range(ability.add_random_ingredients_amount_effect):
-			var req_tag: Array[GlobalEnums.Tags] = ability.rand_ingr_tag_filter
-			var req_rarity: Array[GlobalEnums.Rarity] = ability.rand_ingr_rarity_filter
-			var ing = item_pool.get_random_ingredient(false, req_tag, [], req_rarity)
+			var ing = item_pool.get_random_ingredient(ability.add_random_ingredients_query)
 			if ing:
 				player_inventory.instantiate_card_and_add(ing)
 

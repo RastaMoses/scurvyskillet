@@ -11,6 +11,18 @@
 [ext_resource type="Resource" uid="uid://vxb3w03xoo14" path="res://resources/ingredients/in_game/hippocamp_cutlets.tres" id="9_xg8pw"]
 [ext_resource type="Resource" uid="uid://dp5e4ra716qhy" path="res://resources/ingredients/in_game/fresh_milk.tres" id="10_7fa2o"]
 [ext_resource type="Resource" uid="uid://bwfsyos2cf6ij" path="res://resources/ingredients/in_game/caviar.tres" id="11_hxwwf"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/Ingredients/ingredient_query.gd" id="12_41trg"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="13_77fkt"]
+
+[sub_resource type="Resource" id="Resource_hxwwf"]
+script = ExtResource("12_41trg")
+rarity = Array[int]([0])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[sub_resource type="Resource" id="Resource_41trg"]
+script = ExtResource("12_41trg")
+rarity = Array[int]([1])
+metadata/_custom_type_script = "uid://co1guw0l33280"
 
 [node name="DecisionSample" unique_id=856639403 instance=ExtResource("1_owme7")]
 
@@ -37,8 +49,6 @@ You also gain some starting money."
 button_text = "VEGAN"
 r_money = 5
 specific_ingredients = Array[ExtResource("2_amjoa")]([ExtResource("3_825oa"), ExtResource("4_2cxuq"), ExtResource("5_kdpmm"), ExtResource("6_xg8pw")])
-random_ingredient_amount = 8
-and_req = true
 req_rarity = Array[int]([0, 1, 2])
 req_tags = Array[int]([5, 6, 7, 15])
 
@@ -47,8 +57,6 @@ title = "MEATY"
 description = "A wide selection of Meats, Fish and anything else you can scrounge up."
 button_text = "MEATY"
 specific_ingredients = Array[ExtResource("2_amjoa")]([ExtResource("3_b8yv4"), ExtResource("8_kdpmm"), ExtResource("9_xg8pw"), ExtResource("10_7fa2o"), ExtResource("11_hxwwf")])
-random_ingredient_amount = 6
-and_req = true
 req_rarity = Array[int]([0, 1, 2])
 req_tags = Array[int]([2, 4, 8, 16])
 
@@ -57,7 +65,6 @@ title = "QUANTITY"
 description = "You have a random assortment of lower rarity Ingredients. But you have less morale."
 button_text = "QUANTITY OVER QUALITY"
 r_money = 7
-random_ingredient_amount = 18
-and_req = true
-req_rarity = Array[int]([0, 1])
+random_queries = Array[ExtResource("12_41trg")]([SubResource("Resource_hxwwf"), SubResource("Resource_hxwwf"), SubResource("Resource_hxwwf"), SubResource("Resource_hxwwf"), SubResource("Resource_hxwwf"), SubResource("Resource_hxwwf"), SubResource("Resource_hxwwf"), SubResource("Resource_41trg")])
 c_morale = -1
+req_rarity = Array[int]([0, 1, 2, 3])
