@@ -9,15 +9,15 @@
 [ext_resource type="Texture2D" uid="uid://ciua4pueuxwty" path="res://sprites/interface/general/morale and gold/morale_and_gold_gold.png" id="7_o0n8j"]
 [ext_resource type="Theme" uid="uid://cwis241bmc82x" path="res://themes/inventory/top_text.tres" id="8_enydf"]
 [ext_resource type="Texture2D" uid="uid://b0kgy70usnyx" path="res://sprites/interface/scenes/cooking scene/scene_cooking_inventory.png" id="9_k8k7k"]
+[ext_resource type="Texture2D" uid="uid://yblolfelpbqy" path="res://sprites/interface/general/inventory/large_inventory_background.png" id="10_3h3nv"]
 [ext_resource type="Theme" uid="uid://dwjm243i4x47a" path="res://themes/inventory/inv_scroll_container.tres" id="10_no1hy"]
+[ext_resource type="Script" uid="uid://cd0ktcwpa3fkn" path="res://scripts/sprite_animator.gd" id="11_6cqtt"]
 [ext_resource type="Theme" uid="uid://fa4mmtcwb3a5" path="res://themes/inventory/inv_grid_container.tres" id="11_lc8fr"]
 [ext_resource type="Script" uid="uid://bg58rkwvnuhi5" path="res://scripts/Inventory/inventory_scrollbar.gd" id="14_p47cp"]
 [ext_resource type="Texture2D" uid="uid://lp3c3q5qpcwl" path="res://sprites/interface/general/inventory/inventory_scroll_reverse.png" id="16_dndqy"]
 [ext_resource type="Script" uid="uid://dht54sfjv7hkv" path="res://scripts/Encounter/UI/button_ui.gd" id="16_p47cp"]
 [ext_resource type="Script" uid="uid://bog5ewji0yscq" path="res://scripts/Inventory/scroll_hint.gd" id="17_3h3nv"]
 [ext_resource type="Texture2D" uid="uid://bjjx1b7lsoh1g" path="res://sprites/interface/general/inventory/inventory_scroll_hint.png.png" id="17_dndqy"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2kgow"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dndqy"]
 content_margin_left = 0.0
@@ -56,7 +56,7 @@ ui = NodePath("InventoryUI")
 can_drag_cards = true
 highlight_newly_added = true
 
-[node name="InventoryUI" type="Control" parent="." unique_id=190865318 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container") groups=["player_inventory_ui"]]
+[node name="InventoryUI" type="Control" parent="." unique_id=190865318 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container", "bg", "bg2", "bg3", "bg4") groups=["player_inventory_ui"]]
 z_index = 15
 z_as_relative = false
 layout_mode = 1
@@ -69,10 +69,15 @@ script = ExtResource("3_5ftxm")
 inventory_slot_scene = ExtResource("4_rw30e")
 min_slots = 8
 max_rows = 1
+max_columns = 8
 inventory = NodePath("..")
 slots = [NodePath("ScrollContainer/GridContainer/InventoryUISlot"), NodePath("ScrollContainer/GridContainer/InventoryUISlot2")]
 grid_container = NodePath("ScrollContainer/GridContainer")
 scroll_container = NodePath("ScrollContainer")
+bg = NodePath("bg_bottom")
+bg2 = NodePath("bg_bottom2")
+bg3 = NodePath("bg_bottom3")
+bg4 = NodePath("bg_bottom4")
 
 [node name="topbar" type="Control" parent="InventoryUI" unique_id=1235091762]
 z_index = 4
@@ -145,26 +150,55 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("9_k8k7k")
+script = ExtResource("11_6cqtt")
 
-[node name="bg_side" type="TextureRect" parent="InventoryUI" unique_id=578366336]
-visible = false
+[node name="bg_bottom2" type="TextureRect" parent="InventoryUI" unique_id=805540152]
+z_index = -2
 layout_mode = 0
-offset_left = 1302.0
-offset_top = 172.0
-offset_right = 1893.0
-offset_bottom = 871.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 mouse_filter = 2
-texture = SubResource("PlaceholderTexture2D_2kgow")
+texture = ExtResource("9_k8k7k")
+script = ExtResource("11_6cqtt")
+pixel_snap = false
+
+[node name="bg_bottom3" type="TextureRect" parent="InventoryUI" unique_id=443087234]
+z_index = -2
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("9_k8k7k")
+script = ExtResource("11_6cqtt")
+pixel_snap = false
+
+[node name="bg_bottom4" type="TextureRect" parent="InventoryUI" unique_id=1444694929]
+z_index = -2
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("9_k8k7k")
+script = ExtResource("11_6cqtt")
+pixel_snap = false
+
+[node name="bg_big" type="TextureRect" parent="InventoryUI" unique_id=468029886]
+visible = false
+z_index = -2
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("10_3h3nv")
+script = ExtResource("11_6cqtt")
+max_fade = 1.0
 
 [node name="ScrollContainer" type="ScrollContainer" parent="InventoryUI" unique_id=79906176 node_paths=PackedStringArray("horizontal_hint_left", "horizontal_hint_right")]
-custom_maximum_size = Vector2(1920, 304)
+custom_maximum_size = Vector2(1920, 280)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 offset_top = 776.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1920.0
+offset_bottom = 1056.0
 mouse_behavior_recursive = 2
 theme = ExtResource("10_no1hy")
 horizontal_scroll_mode = 3
@@ -179,7 +213,7 @@ margin_bottom = 88.0
 propagate_maximum_size = false
 layout_mode = 2
 theme = ExtResource("11_lc8fr")
-columns = 9
+columns = 8
 
 [node name="InventoryUISlot" parent="InventoryUI/ScrollContainer/GridContainer" unique_id=442831638 instance=ExtResource("4_rw30e")]
 layout_mode = 2

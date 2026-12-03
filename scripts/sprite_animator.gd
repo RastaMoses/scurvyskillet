@@ -1,10 +1,11 @@
+class_name SpriteAnimator
 extends TextureRect
 
 @export var pixel_snap = true
 
 var fade_speed = -1
 var fade_active = false
-var max_fade = 0.35
+@export var max_fade = 0.35
 
 var move_duration = 1
 var move_active = false
@@ -35,7 +36,7 @@ func start_moving_to_destination(destination, duration):
 	move_destination = destination
 	move_active = true
 
-func move_to_last_position(duration = 0):
+func move_to_start_position(duration = 0):
 	if duration == 0:
 		position = start_location
 	else:

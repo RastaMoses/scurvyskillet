@@ -27,6 +27,7 @@ func _ready() -> void:
 	init_inventory()
 	close_button.left_clicked.connect(end_rewards)
 	event_manager.large_view_toggled.connect(toggle_disable_buttons)
+	event_manager.big_inventory_toggled.connect(toggle_disable_buttons)
 	toggle_open(false)
 
 func start(title:String, description:String, money:int, morale:int,

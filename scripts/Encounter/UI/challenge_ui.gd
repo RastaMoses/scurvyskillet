@@ -50,6 +50,7 @@ var active_plates:int = 0
 func _ready() -> void:
 	plates = plate_parent.get_children()
 	event_manager.large_view_toggled.connect(toggle_large_view)
+	event_manager.big_inventory_toggled.connect(toggle_large_view)
 	finish_dish_button.left_clicked.connect(_on_finish_dish_button_pressed)
 	reset_button.left_clicked.connect(_on_reset_button_pressed)
 	result_toggle_panel_button.left_clicked.connect(_on_toggle_result_panel_pressed)

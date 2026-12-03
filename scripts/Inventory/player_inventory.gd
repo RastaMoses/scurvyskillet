@@ -47,3 +47,7 @@ func add_morale(new_value):
 func update_ui():
 	ui.update_slots()
 	current_cards = ui.get_slots_cards_list()
+
+func give_all_ingredients():
+	for i in item_pool.all_ingredients:
+		instantiate_card_and_add(i)

@@ -12,6 +12,7 @@ extends Control
 
 func _ready() -> void:
 	event_manager.large_view_toggled.connect(toggle_large_view)
+	event_manager.big_inventory_toggled.connect(toggle_large_view)
 
 func start():
 	for i in choices:

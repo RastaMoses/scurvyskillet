@@ -26,6 +26,7 @@ var interactable = true
 
 func _ready() -> void:
 	event_manager.large_view_toggled.connect(toggle_large_view)
+	event_manager.big_inventory_toggled.connect(toggle_large_view)
 	init_inventory()
 	checking_drop.connect(on_checking_drop)
 	dropping_ingredient.connect(player_sell_ingredient)

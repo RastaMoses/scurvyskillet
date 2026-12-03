@@ -20,6 +20,7 @@ func init():
 	for i in encounter_nodes:
 		i.init_encounter_node(self, ship)
 	event_manager.large_view_toggled.connect(toggle_large_view)
+	event_manager.big_inventory_toggled.connect(toggle_large_view)
 
 func populate_map():
 	var temp = 0

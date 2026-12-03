@@ -14,8 +14,17 @@ extends Control
 @export var inventory:Inventory
 @export var slots:Array[CardSlot]
 @export var grid_container:GridContainer
+@export var grid_container2:GridContainer
+@export var grid_container3:GridContainer
+@export var grid_container4:GridContainer
 @export var scroll_container:ScrollContainer
+@export var scroll_container2:ScrollContainer
+@export var scroll_container3:ScrollContainer
+@export var scroll_container4:ScrollContainer
 @export var bg:TextureRect
+@export var bg2:SpriteAnimator
+@export var bg3:SpriteAnimator
+@export var bg4:SpriteAnimator
 
 #CACHED COMPS
 var event_manager
@@ -26,6 +35,7 @@ var data_bk
 var large_view_active = false
 var negative_slots:Array[CardSlot]
 var is_open = false
+var is_big = false
 
 func init_ui():
 	large_view = get_tree().get_first_node_in_group("card_large_view")
@@ -34,7 +44,7 @@ func init_ui():
 		init_slot(i)
 
 func adjust_grid_columns():
-	if (horizontal):
+	if (!is_big):
 		var grid_container_active_children:int = 0
 		for i in grid_container.get_children():
 			if i.visible:
@@ -45,6 +55,7 @@ func adjust_grid_columns():
 		grid_container.columns = new_columns
 	else:
 		grid_container.columns = max_columns
+		
 
 #Drag and drop not outside window
 func _notification(what: int) -> void:
@@ -71,6 +82,31 @@ func close():
 	is_open = false
 	if bg:
 		bg.visible = false
+
+func toggle_big():
+	if is_big:
+		#Send signal to enable other buttons again
+		event_manager.big_inventory_toggle(false)
+		is_big = false
+		bg2.move_to_start_position(1)
+		bg3.move_to_start_position(1)
+		bg4.move_to_start_position(1)
+		scroll_container.position = Vector2(0,776.0)
+		scroll_container.custom_maximum_size = Vector2(1920, 280)
+		scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		min_slots = 8
+	else:
+		#Send signal to disable other buttons
+		event_manager.big_inventory_toggle(true)
+		is_big = true
+		bg2.start_moving_to_destination(Vector2(0, -224), 0.77)
+		bg3.start_moving_to_destination(Vector2(0, -448), 0.77)
+		bg4.start_moving_to_destination(Vector2(0, -672), 0.77)
+		scroll_container.position = Vector2(0,104.0)
+		scroll_container.custom_maximum_size = Vector2(1920, 952)
+		scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		min_slots = 32
+	update_slots()
 
 #region Ability UI
 func card_dragged(card):
@@ -177,6 +213,11 @@ func update_slots():
 	adjust_grid_columns()
 		#Scrollbar
 	scroll_container._call_deferred_update_hints()
+	if is_big and slots.size() > 32:
+		for slot in slots:
+			if slot.position.y >= 896.0 or slot.position.y < 0:
+				slot.toggle_visuals(false)
+				print("Toggle visuals for overflow of scroll")
 
 func set_slot_negative(slot, value):
 	slot.toggle_icon_bg_negative(value)
