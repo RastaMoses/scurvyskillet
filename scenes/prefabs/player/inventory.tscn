@@ -61,7 +61,7 @@ ui = NodePath("InventoryUI")
 can_drag_cards = true
 highlight_newly_added = true
 
-[node name="InventoryUI" type="Control" parent="." unique_id=190865318 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container", "bg", "bg2", "bg3", "bg4") groups=["player_inventory_ui"]]
+[node name="InventoryUI" type="Control" parent="." unique_id=190865318 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container", "bg", "bg2", "bg3", "bg4", "tags_dropdown", "tags_button_dairy", "tags_button_drink", "tags_button_egg", "tags_button_ferment", "tags_button_fish", "tags_button_fruit", "tags_button_grains", "tags_button_leaf", "tags_button_meat", "tags_button_monster", "tags_button_oil", "tags_button_pastry", "tags_button_spice", "tags_button_sweets", "tags_button_vegetable", "tags_button_leftovers") groups=["player_inventory_ui"]]
 z_index = 15
 z_as_relative = false
 layout_mode = 1
@@ -83,6 +83,23 @@ bg = NodePath("bg_bottom")
 bg2 = NodePath("bg_bottom2")
 bg3 = NodePath("bg_bottom3")
 bg4 = NodePath("bg_bottom4")
+tags_dropdown = NodePath("InventorySortButtons/TagsDropdown")
+tags_button_dairy = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/DairyButton")
+tags_button_drink = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/DrinkButton")
+tags_button_egg = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/EggButton")
+tags_button_ferment = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/FermentButton")
+tags_button_fish = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/FishButton")
+tags_button_fruit = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/FruitButton")
+tags_button_grains = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/GrainsButton")
+tags_button_leaf = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/LeafButton")
+tags_button_meat = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/MeatButton")
+tags_button_monster = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/MonsterButton")
+tags_button_oil = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/OilButton")
+tags_button_pastry = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/PastryButton")
+tags_button_spice = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/SpiceButton")
+tags_button_sweets = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/SweetsButton")
+tags_button_vegetable = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/VegetableButton")
+tags_button_leftovers = NodePath("InventorySortButtons/TagsDropdown/VBoxContainer/LeftoverButton")
 
 [node name="topbar" type="Control" parent="InventoryUI" unique_id=1235091762]
 z_index = 4
@@ -553,6 +570,316 @@ offset_bottom = 81.34369
 rotation = 1.5707964
 texture = ExtResource("23_jk8dm")
 
+[node name="TagsDropdownButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=2123274803 node_paths=PackedStringArray("button")]
+anchors_preset = 0
+offset_top = -136.0
+offset_right = 120.0
+offset_bottom = -114.0
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdownButton" unique_id=8477597]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Tags"
+
+[node name="TagsDropdown" type="ScrollContainer" parent="InventoryUI/InventorySortButtons" unique_id=473868]
+visible = false
+layout_mode = 0
+offset_top = -113.0
+offset_right = 120.0
+mouse_filter = 0
+mouse_behavior_recursive = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryUI/InventorySortButtons/TagsDropdown" unique_id=1222659754]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DairyButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=335307497 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/DairyButton" unique_id=369622314]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Dairy"
+
+[node name="DrinkButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1986748233 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/DrinkButton" unique_id=1387634857]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Drink
+"
+
+[node name="EggButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1809932786 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/EggButton" unique_id=1129160654]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Egg
+"
+
+[node name="FermentButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1236321522 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/FermentButton" unique_id=1560547542]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Ferment"
+
+[node name="FishButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=556418943 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/FishButton" unique_id=17943883]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Fish
+"
+
+[node name="FruitButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=854363093 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/FruitButton" unique_id=1408447796]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Fruit"
+
+[node name="GrainsButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=531555342 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/GrainsButton" unique_id=1988198714]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Grains"
+
+[node name="LeafButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=156671074 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/LeafButton" unique_id=1203262614]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Leaf
+"
+
+[node name="MeatButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=205553151 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/MeatButton" unique_id=2086232601]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Meat"
+
+[node name="MonsterButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1650376983 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/MonsterButton" unique_id=1740915278]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Monster"
+
+[node name="OilButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1183212848 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/OilButton" unique_id=119412236]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Oil"
+
+[node name="PastryButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1080066746 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/PastryButton" unique_id=1736366310]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Pastry"
+
+[node name="SpiceButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=923300599 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/SpiceButton" unique_id=702156578]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Spice"
+
+[node name="SweetsButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=2063121280 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/SweetsButton" unique_id=2011769322]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Sweets"
+
+[node name="VegetableButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1403230684 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/VegetableButton" unique_id=1925074531]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Vegetable"
+
+[node name="LeftoverButton" type="Control" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer" unique_id=1576985302 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/TagsDropdown/VBoxContainer/LeftoverButton" unique_id=661741685]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Leftover"
+
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/RarityButton" to="InventoryUI" method="_on_rarity_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/AlphabetButton" to="InventoryUI" method="_on_alphabet_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/UsesButton" to="InventoryUI" method="_on_uses_button_left_clicked"]
@@ -561,3 +888,4 @@ texture = ExtResource("23_jk8dm")
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/HeartyButton" to="InventoryUI" method="_on_hearty_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/FreshButton" to="InventoryUI" method="_on_fresh_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/NutritionButton" to="InventoryUI" method="_on_nutrition_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/TagsDropdownButton" to="InventoryUI" method="_on_tags_dropdown_button_left_clicked"]

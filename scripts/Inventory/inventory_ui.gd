@@ -14,17 +14,30 @@ extends Control
 @export var inventory:Inventory
 @export var slots:Array[CardSlot]
 @export var grid_container:GridContainer
-@export var grid_container2:GridContainer
-@export var grid_container3:GridContainer
-@export var grid_container4:GridContainer
 @export var scroll_container:ScrollContainer
-@export var scroll_container2:ScrollContainer
-@export var scroll_container3:ScrollContainer
-@export var scroll_container4:ScrollContainer
 @export var bg:TextureRect
 @export var bg2:SpriteAnimator
 @export var bg3:SpriteAnimator
 @export var bg4:SpriteAnimator
+@export_subgroup("Sorting")
+@export var tags_dropdown:ScrollContainer
+@export_subgroup("Tags Filter Buttons")
+@export var tags_button_dairy:ButtonUI
+@export var tags_button_drink:ButtonUI
+@export var tags_button_egg:ButtonUI
+@export var tags_button_ferment:ButtonUI
+@export var tags_button_fish:ButtonUI
+@export var tags_button_fruit:ButtonUI
+@export var tags_button_grains:ButtonUI
+@export var tags_button_leaf:ButtonUI
+@export var tags_button_meat:ButtonUI
+@export var tags_button_monster:ButtonUI
+@export var tags_button_oil:ButtonUI
+@export var tags_button_pastry:ButtonUI
+@export var tags_button_spice:ButtonUI
+@export var tags_button_sweets:ButtonUI
+@export var tags_button_vegetable:ButtonUI
+@export var tags_button_leftovers:ButtonUI
 
 #CACHED COMPS
 var event_manager
@@ -37,12 +50,35 @@ var negative_slots:Array[CardSlot]
 var is_open = false
 var is_big = false
 
+#Sorting
+var tags_dropdown_open = false
+var tag_filter_active:Array[GlobalEnums.Tags] = []
+
 func init_ui():
 	large_view = get_tree().get_first_node_in_group("card_large_view")
 	event_manager = get_tree().get_first_node_in_group("event_manager")
 	for i in slots:
 		init_slot(i)
-
+	await get_tree().process_frame
+	#Connect Buttons
+	if tags_dropdown != null:
+		tags_button_dairy.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DAIRY))
+		tags_button_drink.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DRINK))
+		tags_button_egg.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.EGG))
+		tags_button_ferment.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.FERMENT))
+		tags_button_fish.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.FISH))
+		tags_button_fruit.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.FRUIT))
+		tags_button_grains.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.GRAINS))
+		tags_button_leaf.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.LEAF))
+		tags_button_meat.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.MEAT))
+		tags_button_monster.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.MONSTER))
+		tags_button_oil.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.OIL))
+		tags_button_pastry.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.PASTRY))
+		tags_button_spice.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.SPICE))
+		tags_button_sweets.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.SWEETS))
+		tags_button_vegetable.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.VEGETABLE))
+		tags_button_leftovers.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.LEFTOVERS))
+		
 func adjust_grid_columns():
 	if (!is_big):
 		var grid_container_active_children:int = 0
@@ -55,7 +91,7 @@ func adjust_grid_columns():
 		grid_container.columns = new_columns
 	else:
 		grid_container.columns = max_columns
-		
+
 
 #Drag and drop not outside window
 func _notification(what: int) -> void:
@@ -68,7 +104,6 @@ func _notification(what: int) -> void:
 				data_bk = null
 
 func open():
-	print("open inventory ui")
 	scroll_container.visible = true
 	is_open = true
 	large_view.reset_large_view()
@@ -115,7 +150,7 @@ func card_drag_ended(_card):
 	inventory.stop_card_drag()
 #endregion
 
-#region Sorting
+#region Sorting // Filtering
 func get_slots_cards_list() -> Array[Card]:
 	var card_order:Array[Card] = []
 	for slot in slots:
@@ -134,7 +169,7 @@ func update_slots_order():
 				break
 		if needs_reorder:
 			inventory.current_cards = slot_order
-
+#region Sorts
 func sort_inventory_alphabetically():
 	inventory.current_cards.sort_custom(sort_by_name)
 	update_slots()
@@ -144,22 +179,13 @@ func sort_inventory_by_rarity():
 func sort_inventory_by_uses():
 	inventory.current_cards.sort_custom(sort_by_uses)
 	update_slots()
-func sort_inventory_by_flavour_sweet():
-	inventory.current_cards.sort_custom(sort_by_flavour_sweet)
-	update_slots()
-func sort_inventory_by_flavour_spicy():
-	inventory.current_cards.sort_custom(sort_by_flavour_spicy)
-	update_slots()
-func sort_inventory_by_flavour_hearty():
-	inventory.current_cards.sort_custom(sort_by_flavour_hearty)
-	update_slots()
-func sort_inventory_by_flavour_fresh():
-	inventory.current_cards.sort_custom(sort_by_flavour_fresh)
+func sort_inventory_by_flavour(flavour:GlobalEnums.Flavour):
+	inventory.current_cards.sort_custom(sort_by_flavour.bind(flavour))
 	update_slots()
 func sort_inventory_by_nutrition():
 	inventory.current_cards.sort_custom(sort_by_nutrition)
 	update_slots()
-#region Sorts
+
 func sort_by_rarity(a,b):
 	if not a or not b:
 		return false
@@ -169,7 +195,7 @@ func sort_by_rarity(a,b):
 		return false
 	if a.committed_stats.rarity > b.committed_stats.rarity:
 		return true
-	return a.committed_stats.uses > b.committed_stats.uses
+	return sort_by_uses(a,b)
 
 func sort_by_uses(a,b):
 	if not a or not b:
@@ -193,9 +219,8 @@ func sort_by_name(a, b):
 	return a.committed_stats.uses > b.committed_stats.uses
 
 
-func sort_by_flavour_sweet(a,b):
-	var flavour = GlobalEnums.Flavour.SWEET
-	if not a or not b or not flavour:
+func sort_by_flavour(a,b, flavour:GlobalEnums.Flavour):
+	if not a or not b:
 		return false
 	if not a.committed_stats or not b.committed_stats:
 		return false
@@ -203,40 +228,8 @@ func sort_by_flavour_sweet(a,b):
 		return false
 	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
 		return true
-	return a.committed_stats.uses > b.committed_stats.uses
-func sort_by_flavour_spicy(a,b):
-	var flavour = GlobalEnums.Flavour.SPICY
-	if not a or not b or not flavour:
-		return false
-	if not a.committed_stats or not b.committed_stats:
-		return false
-	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
-		return false
-	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
-		return true
-	return a.committed_stats.uses > b.committed_stats.uses
-func sort_by_flavour_hearty(a,b):
-	var flavour = GlobalEnums.Flavour.HEARTY
-	if not a or not b or not flavour:
-		return false
-	if not a.committed_stats or not b.committed_stats:
-		return false
-	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
-		return false
-	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
-		return true
-	return a.committed_stats.uses > b.committed_stats.uses
-func sort_by_flavour_fresh(a,b):
-	var flavour = GlobalEnums.Flavour.FRESH
-	if not a or not b or not flavour:
-		return false
-	if not a.committed_stats or not b.committed_stats:
-		return false
-	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
-		return false
-	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
-		return true
-	return a.committed_stats.uses > b.committed_stats.uses
+	return sort_by_rarity(a,b)
+
 func sort_by_nutrition(a,b):
 	if not a or not b:
 		return false
@@ -246,7 +239,18 @@ func sort_by_nutrition(a,b):
 		return false
 	if a.committed_stats.nutrition > b.committed_stats.nutrition:
 		return true
-	return a.committed_stats.uses > b.committed_stats.uses
+	return sort_by_rarity(a,b)
+
+func sort_by_tag(a,b, tag:GlobalEnums.Tags):
+	if not a or not b:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.tags.has(tag) and !b.committed_stats.tags.has(tag):
+		return true
+	if !a.committed_stats.tags.has(tag):
+		return false
+	return sort_by_uses(a,b)
 #endregion
 func _on_rarity_button_left_clicked() -> void:
 	sort_inventory_by_rarity()
@@ -258,19 +262,58 @@ func _on_uses_button_left_clicked() -> void:
 	sort_inventory_by_uses()
 
 func _on_sweet_button_left_clicked() -> void:
-	sort_inventory_by_flavour_sweet()
+	sort_inventory_by_flavour(GlobalEnums.Flavour.SWEET)
 
 func _on_spicy_button_left_clicked() -> void:
-	sort_inventory_by_flavour_spicy()
+	sort_inventory_by_flavour(GlobalEnums.Flavour.SPICY)
 
 func _on_hearty_button_left_clicked() -> void:
-	sort_inventory_by_flavour_hearty()
+	sort_inventory_by_flavour(GlobalEnums.Flavour.HEARTY)
 
 func _on_fresh_button_left_clicked() -> void:
-	sort_inventory_by_flavour_fresh()
+	sort_inventory_by_flavour(GlobalEnums.Flavour.FRESH)
 
 func _on_nutrition_button_left_clicked() -> void:
 	sort_inventory_by_nutrition()
+	
+#region Dropdown
+func _on_tags_dropdown_button_left_clicked() -> void:
+	if tags_dropdown_open:
+		toggle_tags_dropdown(false)
+		clear_filter()
+	else:
+		toggle_tags_dropdown(true)
+	tags_dropdown_open = !tags_dropdown_open
+
+func toggle_tags_dropdown(value):
+	if value:
+		tags_dropdown.show()
+	else:
+		tags_dropdown.hide()
+
+#Tags
+func _on_tags_filter_left_clicked(tag:GlobalEnums.Tags):
+	if tag_filter_active.has(tag):
+		clear_filter()
+	else:
+		apply_tag_filter(tag)
+#endregion
+#region Filter
+func clear_filter():
+	tag_filter_active.clear()
+	for slot in slots:
+		slot.toggle_icon_bg_negative(false)
+
+func apply_tag_filter(tag:GlobalEnums.Tags):
+	clear_filter()
+	inventory.current_cards.sort_custom(sort_by_tag.bind(tag))
+	tag_filter_active.append(tag)
+	update_slots()
+	for slot in slots:
+		if not slot.card.committed_stats.tags.has(tag):
+			slot.toggle_icon_bg_negative(true)
+#endregion
+
 #endregion
 
 #region Slots
