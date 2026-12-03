@@ -141,7 +141,25 @@ func sort_inventory_alphabetically():
 func sort_inventory_by_rarity():
 	inventory.current_cards.sort_custom(sort_by_rarity)
 	update_slots()
-		
+func sort_inventory_by_uses():
+	inventory.current_cards.sort_custom(sort_by_uses)
+	update_slots()
+func sort_inventory_by_flavour_sweet():
+	inventory.current_cards.sort_custom(sort_by_flavour_sweet)
+	update_slots()
+func sort_inventory_by_flavour_spicy():
+	inventory.current_cards.sort_custom(sort_by_flavour_spicy)
+	update_slots()
+func sort_inventory_by_flavour_hearty():
+	inventory.current_cards.sort_custom(sort_by_flavour_hearty)
+	update_slots()
+func sort_inventory_by_flavour_fresh():
+	inventory.current_cards.sort_custom(sort_by_flavour_fresh)
+	update_slots()
+func sort_inventory_by_nutrition():
+	inventory.current_cards.sort_custom(sort_by_nutrition)
+	update_slots()
+#region Sorts
 func sort_by_rarity(a,b):
 	if not a or not b:
 		return false
@@ -152,6 +170,18 @@ func sort_by_rarity(a,b):
 	if a.committed_stats.rarity > b.committed_stats.rarity:
 		return true
 	return a.committed_stats.uses > b.committed_stats.uses
+
+func sort_by_uses(a,b):
+	if not a or not b:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.uses < b.committed_stats.uses:
+		return false
+	if a.committed_stats.uses > b.committed_stats.uses:
+		return true
+	return sort_by_name(a,b)
+
 func sort_by_name(a, b): 
 	if not a or not b:
 		return false
@@ -162,13 +192,85 @@ func sort_by_name(a, b):
 		return cmp < 0
 	return a.committed_stats.uses > b.committed_stats.uses
 
+
+func sort_by_flavour_sweet(a,b):
+	var flavour = GlobalEnums.Flavour.SWEET
+	if not a or not b or not flavour:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
+		return false
+	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
+		return true
+	return a.committed_stats.uses > b.committed_stats.uses
+func sort_by_flavour_spicy(a,b):
+	var flavour = GlobalEnums.Flavour.SPICY
+	if not a or not b or not flavour:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
+		return false
+	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
+		return true
+	return a.committed_stats.uses > b.committed_stats.uses
+func sort_by_flavour_hearty(a,b):
+	var flavour = GlobalEnums.Flavour.HEARTY
+	if not a or not b or not flavour:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
+		return false
+	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
+		return true
+	return a.committed_stats.uses > b.committed_stats.uses
+func sort_by_flavour_fresh(a,b):
+	var flavour = GlobalEnums.Flavour.FRESH
+	if not a or not b or not flavour:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.flavours[flavour] < b.committed_stats.flavours[flavour]:
+		return false
+	if a.committed_stats.flavours[flavour] > b.committed_stats.flavours[flavour]:
+		return true
+	return a.committed_stats.uses > b.committed_stats.uses
+func sort_by_nutrition(a,b):
+	if not a or not b:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.nutrition < b.committed_stats.nutrition:
+		return false
+	if a.committed_stats.nutrition > b.committed_stats.nutrition:
+		return true
+	return a.committed_stats.uses > b.committed_stats.uses
+#endregion
 func _on_rarity_button_left_clicked() -> void:
 	sort_inventory_by_rarity()
-
 
 func _on_alphabet_button_left_clicked() -> void:
 	sort_inventory_alphabetically()
 
+func _on_uses_button_left_clicked() -> void:
+	sort_inventory_by_uses()
+
+func _on_sweet_button_left_clicked() -> void:
+	sort_inventory_by_flavour_sweet()
+
+func _on_spicy_button_left_clicked() -> void:
+	sort_inventory_by_flavour_spicy()
+
+func _on_hearty_button_left_clicked() -> void:
+	sort_inventory_by_flavour_hearty()
+
+func _on_fresh_button_left_clicked() -> void:
+	sort_inventory_by_flavour_fresh()
+
+func _on_nutrition_button_left_clicked() -> void:
+	sort_inventory_by_nutrition()
 #endregion
 
 #region Slots

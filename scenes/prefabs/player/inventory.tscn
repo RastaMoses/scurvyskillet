@@ -18,6 +18,11 @@
 [ext_resource type="Script" uid="uid://dht54sfjv7hkv" path="res://scripts/Encounter/UI/button_ui.gd" id="16_p47cp"]
 [ext_resource type="Script" uid="uid://bog5ewji0yscq" path="res://scripts/Inventory/scroll_hint.gd" id="17_3h3nv"]
 [ext_resource type="Texture2D" uid="uid://bjjx1b7lsoh1g" path="res://sprites/interface/general/inventory/inventory_scroll_hint.png.png" id="17_dndqy"]
+[ext_resource type="Texture2D" uid="uid://bbswptox1co8u" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_sweet.png" id="19_8vb8t"]
+[ext_resource type="Texture2D" uid="uid://rw1umk0a0k2u" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_spicy.png" id="20_jk8dm"]
+[ext_resource type="Texture2D" uid="uid://5nacx5h2c6cn" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_hearty.png" id="21_wbsm8"]
+[ext_resource type="Texture2D" uid="uid://bm2kxsnrf3sj6" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_fresh.png" id="22_lrftn"]
+[ext_resource type="Texture2D" uid="uid://ddcdxtkgp0om3" path="res://sprites/interface/ingredient cards/small view/ingredient_card_small_nutrition.png" id="23_jk8dm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dndqy"]
 content_margin_left = 0.0
@@ -318,5 +323,241 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
 text = "AZ"
 
+[node name="UsesButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=1403665461 node_paths=PackedStringArray("button")]
+anchors_preset = 0
+offset_top = 80.0
+offset_right = 120.0
+offset_bottom = 112.0
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/UsesButton" unique_id=1354846559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Uses"
+
+[node name="SweetButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=1870248660 node_paths=PackedStringArray("highlight", "button")]
+anchors_preset = 0
+offset_left = 96.0
+offset_top = -32.0
+offset_right = 120.0
+script = ExtResource("16_p47cp")
+highlight = NodePath("Highlight")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/SweetButton" unique_id=119948731]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/InventorySortButtons/SweetButton" unique_id=1940468955]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 0.1798706
+offset_right = 55.82013
+offset_bottom = 24.258728
+rotation = 1.5707964
+texture = ExtResource("19_8vb8t")
+
+[node name="Highlight" type="TextureRect" parent="InventoryUI/InventorySortButtons/SweetButton" unique_id=359653806]
+visible = false
+modulate = Color(1, 1, 1, 0.3254902)
+layout_mode = 0
+offset_left = 26.31726
+offset_top = -2.8823814
+offset_right = 64.261894
+offset_bottom = 25.830997
+rotation = 1.5707964
+texture = ExtResource("19_8vb8t")
+
+[node name="SpicyButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=187796348 node_paths=PackedStringArray("highlight", "button")]
+anchors_preset = 0
+offset_left = 64.0
+offset_top = -32.0
+offset_right = 88.0
+script = ExtResource("16_p47cp")
+highlight = NodePath("Highlight")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/SpicyButton" unique_id=1344606463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/InventorySortButtons/SpicyButton" unique_id=852824481]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 0.1798706
+offset_right = 55.82013
+offset_bottom = 24.258728
+rotation = 1.5707964
+texture = ExtResource("20_jk8dm")
+
+[node name="Highlight" type="TextureRect" parent="InventoryUI/InventorySortButtons/SpicyButton" unique_id=560559871]
+visible = false
+modulate = Color(1, 1, 1, 0.3254902)
+layout_mode = 0
+offset_left = 26.31726
+offset_top = -2.8823814
+offset_right = 64.261894
+offset_bottom = 25.830997
+rotation = 1.5707964
+texture = ExtResource("20_jk8dm")
+
+[node name="HeartyButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=951558290 node_paths=PackedStringArray("highlight", "button")]
+anchors_preset = 0
+offset_left = 32.0
+offset_top = -32.0
+offset_right = 56.0
+script = ExtResource("16_p47cp")
+highlight = NodePath("Highlight")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/HeartyButton" unique_id=1926107043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/InventorySortButtons/HeartyButton" unique_id=1348333762]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 0.1798706
+offset_right = 55.82013
+offset_bottom = 24.258728
+rotation = 1.5707964
+texture = ExtResource("21_wbsm8")
+
+[node name="Highlight" type="TextureRect" parent="InventoryUI/InventorySortButtons/HeartyButton" unique_id=776169592]
+visible = false
+modulate = Color(1, 1, 1, 0.3254902)
+layout_mode = 0
+offset_left = 26.31726
+offset_top = -2.8823814
+offset_right = 64.261894
+offset_bottom = 25.830997
+rotation = 1.5707964
+texture = ExtResource("21_wbsm8")
+
+[node name="FreshButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=1807978596 node_paths=PackedStringArray("highlight", "button")]
+anchors_preset = 0
+offset_top = -32.0
+offset_right = 24.0
+script = ExtResource("16_p47cp")
+highlight = NodePath("Highlight")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/FreshButton" unique_id=554874268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/InventorySortButtons/FreshButton" unique_id=1839809108]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 0.1798706
+offset_right = 55.82013
+offset_bottom = 24.258728
+rotation = 1.5707964
+texture = ExtResource("22_lrftn")
+
+[node name="Highlight" type="TextureRect" parent="InventoryUI/InventorySortButtons/FreshButton" unique_id=891795261]
+visible = false
+modulate = Color(1, 1, 1, 0.3254902)
+layout_mode = 0
+offset_left = 26.31726
+offset_top = -2.8823814
+offset_right = 64.261894
+offset_bottom = 25.830997
+rotation = 1.5707964
+texture = ExtResource("22_lrftn")
+
+[node name="NutritionButton" type="Control" parent="InventoryUI/InventorySortButtons" unique_id=259811246 node_paths=PackedStringArray("highlight", "button")]
+anchors_preset = 0
+offset_left = -38.0
+offset_top = -30.0
+offset_right = -8.0
+script = ExtResource("16_p47cp")
+highlight = NodePath("Highlight")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/InventorySortButtons/NutritionButton" unique_id=90355243]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_p47cp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/InventorySortButtons/NutritionButton" unique_id=643569124]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -94.0
+offset_right = 190.6529
+offset_bottom = 64.712814
+rotation = 1.5707964
+texture = ExtResource("23_jk8dm")
+
+[node name="Highlight" type="TextureRect" parent="InventoryUI/InventorySortButtons/NutritionButton" unique_id=701616003]
+visible = false
+modulate = Color(1, 1, 1, 0.3254902)
+layout_mode = 0
+offset_left = 68.999954
+offset_top = -122.000015
+offset_right = 237.40019
+offset_bottom = 81.34369
+rotation = 1.5707964
+texture = ExtResource("23_jk8dm")
+
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/RarityButton" to="InventoryUI" method="_on_rarity_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/InventorySortButtons/AlphabetButton" to="InventoryUI" method="_on_alphabet_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/UsesButton" to="InventoryUI" method="_on_uses_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/SweetButton" to="InventoryUI" method="_on_sweet_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/SpicyButton" to="InventoryUI" method="_on_spicy_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/HeartyButton" to="InventoryUI" method="_on_hearty_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/FreshButton" to="InventoryUI" method="_on_fresh_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/InventorySortButtons/NutritionButton" to="InventoryUI" method="_on_nutrition_button_left_clicked"]
