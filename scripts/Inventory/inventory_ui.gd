@@ -317,39 +317,7 @@ func sort_by_tag(a,b, tag:GlobalEnums.Tags):
 		return false
 	return sort_by_uses(a,b)
 #endregion
-func _on_rarity_button_left_clicked() -> void:
-	sort_inventory_by_rarity()
-
-func _on_alphabet_button_left_clicked() -> void:
-	sort_inventory_alphabetically()
-
-func _on_uses_button_left_clicked() -> void:
-	sort_inventory_by_uses()
-
-func _on_sweet_button_left_clicked() -> void:
-	sort_inventory_by_flavour(GlobalEnums.Flavour.SWEET)
-
-func _on_spicy_button_left_clicked() -> void:
-	sort_inventory_by_flavour(GlobalEnums.Flavour.SPICY)
-
-func _on_hearty_button_left_clicked() -> void:
-	sort_inventory_by_flavour(GlobalEnums.Flavour.HEARTY)
-
-func _on_fresh_button_left_clicked() -> void:
-	sort_inventory_by_flavour(GlobalEnums.Flavour.FRESH)
-
-func _on_nutrition_button_left_clicked() -> void:
-	sort_inventory_by_nutrition()
-	
 #region Dropdown
-func _on_tags_dropdown_button_left_clicked() -> void:
-	if tags_dropdown_open:
-		toggle_tags_dropdown(false)
-		clear_filter()
-	else:
-		toggle_tags_dropdown(true)
-	tags_dropdown_open = !tags_dropdown_open
-
 func toggle_tags_dropdown(value):
 	if value:
 		if is_big:
@@ -463,4 +431,43 @@ func card_dragged(card):
 	inventory.set_card_drag(card)
 func card_drag_ended(_card):
 	inventory.stop_card_drag()
+#endregion
+
+#region Button Inputs
+func _on_big_inv_button_left_clicked() -> void:
+	toggle_big()
+
+func _on_rarity_button_left_clicked() -> void:
+	sort_inventory_by_rarity()
+
+func _on_alphabet_button_left_clicked() -> void:
+	sort_inventory_alphabetically()
+
+func _on_uses_button_left_clicked() -> void:
+	sort_inventory_by_uses()
+
+func _on_sweet_button_left_clicked() -> void:
+	sort_inventory_by_flavour(GlobalEnums.Flavour.SWEET)
+
+func _on_spicy_button_left_clicked() -> void:
+	sort_inventory_by_flavour(GlobalEnums.Flavour.SPICY)
+
+func _on_hearty_button_left_clicked() -> void:
+	sort_inventory_by_flavour(GlobalEnums.Flavour.HEARTY)
+
+func _on_fresh_button_left_clicked() -> void:
+	sort_inventory_by_flavour(GlobalEnums.Flavour.FRESH)
+
+func _on_nutrition_button_left_clicked() -> void:
+	sort_inventory_by_nutrition()
+	
+
+func _on_tags_dropdown_button_left_clicked() -> void:
+	if tags_dropdown_open:
+		toggle_tags_dropdown(false)
+		clear_filter()
+	else:
+		toggle_tags_dropdown(true)
+	tags_dropdown_open = !tags_dropdown_open
+
 #endregion

@@ -122,6 +122,27 @@ tags_button_sweets2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDr
 tags_button_vegetable2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDropdown/VBoxContainer/VegetableButton")
 tags_button_leftovers2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDropdown/VBoxContainer/LeftoverButton")
 
+[node name="BigInvButton" type="Control" parent="InventoryUI" unique_id=1897730770 node_paths=PackedStringArray("button")]
+anchors_preset = 0
+offset_top = 1040.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/BigInvButton" unique_id=843256097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+flat = true
+
 [node name="topbar" type="Control" parent="InventoryUI" unique_id=1235091762]
 z_index = 4
 layout_mode = 1
@@ -1553,6 +1574,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
 text = "Leftover"
 
+[connection signal="left_clicked" from="InventoryUI/BigInvButton" to="InventoryUI" method="_on_big_inv_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/RarityButton" to="InventoryUI" method="_on_rarity_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/AlphabetButton" to="InventoryUI" method="_on_alphabet_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/UsesButton" to="InventoryUI" method="_on_uses_button_left_clicked"]
