@@ -25,6 +25,8 @@ extends Control
 @export var toggle_sort_menu_button:ButtonUI
 @export var tags_dropdown:ScrollContainer
 @export var tags_dropdown2:ScrollContainer
+@export var search_box:TextEdit
+@export var search_box2:TextEdit
 @export_subgroup("Tags Filter Buttons")
 @export var tags_button_dairy:ButtonUI
 @export var tags_button_drink:ButtonUI
@@ -84,6 +86,8 @@ func init_ui():
 	await get_tree().process_frame
 	#Connect Buttons
 	if tags_dropdown != null:
+		search_box.text_changed.connect(apply_search_filter)
+		search_box2.text_changed.connect(apply_search_filter)
 		toggle_sort_menu_button.left_clicked.connect(toggle_sort_menu)
 		
 		tags_button_dairy.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DAIRY))
@@ -315,6 +319,28 @@ func sort_by_tag(a,b, tag:GlobalEnums.Tags):
 	if !a.committed_stats.tags.has(tag):
 		return false
 	return sort_by_uses(a,b)
+
+func sort_by_search(a,b,search:String):
+	#Sort by name and then description (prefering name)
+	if not a or not b:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	#Sort by names
+	if a.committed_stats.name.containsn(search) and !b.committed_stats.name.containsn(search):
+		return true
+	if a.committed_stats.name.containsn(search) and b.committed_stats.name.containsn(search):
+		return sort_by_name(a,b)
+	if !a.committed_stats.name.containsn(search) and b.committed_stats.name.containsn(search):
+		return false
+	#Sort by Description
+	if a.committed_stats.description.containsn(search) and b.committed_stats.description.containsn(search):
+		return sort_by_name(a,b)
+	if a.committed_stats.description.containsn(search) and !b.committed_stats.description.containsn(search):
+		return true
+	if !a.committed_stats.description.containsn(search) and b.committed_stats.description.containsn(search):
+		return false
+	return sort_by_name(a,b)
 #endregion
 #region Dropdown
 func toggle_tags_dropdown(value):
@@ -326,7 +352,6 @@ func toggle_tags_dropdown(value):
 	else:
 		tags_dropdown2.hide()
 		tags_dropdown.hide()
-
 #Tags
 func _on_tags_filter_left_clicked(tag:GlobalEnums.Tags):
 	if tag_filter_active.has(tag):
@@ -341,12 +366,30 @@ func clear_filter():
 		slot.toggle_icon_bg_negative(false)
 
 func apply_tag_filter(tag:GlobalEnums.Tags):
+	search_box.text = ""
+	search_box2.text = ""
 	clear_filter()
 	inventory.current_cards.sort_custom(sort_by_tag.bind(tag))
 	tag_filter_active.append(tag)
 	update_slots()
 	for slot in slots:
 		if not slot.card.committed_stats.tags.has(tag):
+			slot.toggle_icon_bg_negative(true)
+
+func apply_search_filter():
+	var search:String = ""
+	if search_box.text != "":
+		search = search_box.text
+	else:
+		search = search_box2.text
+	if search == "":
+		clear_filter()
+		return
+	clear_filter()
+	inventory.current_cards.sort_custom(sort_by_search.bind(search))
+	update_slots()
+	for slot in slots:
+		if not slot.card.committed_stats.name.containsn(search) and not slot.card.committed_stats.description.containsn(search):
 			slot.toggle_icon_bg_negative(true)
 #endregion
 
