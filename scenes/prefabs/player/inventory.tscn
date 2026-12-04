@@ -361,6 +361,14 @@ grow_vertical = 0
 script = ExtResource("11_6cqtt")
 pixel_snap = false
 
+[node name="MouseStopper" type="Control" parent="InventoryUI/SortMenus/SortMenu" unique_id=640776703]
+anchors_preset = 0
+offset_left = -64.0
+offset_top = -280.0
+offset_right = 352.0
+offset_bottom = 136.0
+mouse_behavior_recursive = 2
+
 [node name="BG" type="TextureRect" parent="InventoryUI/SortMenus/SortMenu" unique_id=836103937]
 layout_mode = 0
 offset_left = -80.0
@@ -1106,6 +1114,14 @@ offset_right = 1848.0
 offset_bottom = 80.0
 script = ExtResource("11_6cqtt")
 pixel_snap = false
+
+[node name="MouseStopper" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=731279146]
+anchors_preset = 0
+offset_left = 272.0
+offset_top = 112.0
+offset_right = 1104.0
+offset_bottom = 528.0
+mouse_behavior_recursive = 2
 
 [node name="BG" type="TextureRect" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=1768849755]
 layout_mode = 0

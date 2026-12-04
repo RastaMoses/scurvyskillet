@@ -92,6 +92,7 @@ current_morale = 5
 script = ExtResource("4_dinhu")
 
 [node name="debug_mouse" parent="." unique_id=2141378264 instance=ExtResource("8_ca42v")]
+active = true
 
 [node name="debug_input" parent="." unique_id=1223920161 node_paths=PackedStringArray("player") instance=ExtResource("8_ca42v")]
 script = ExtResource("12_kvuet")
