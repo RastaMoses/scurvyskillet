@@ -63,7 +63,7 @@ ui = NodePath("InventoryUI")
 can_drag_cards = true
 highlight_newly_added = true
 
-[node name="InventoryUI" type="Control" parent="." unique_id=190865318 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container", "bg", "bg2", "bg3", "bg4", "sort_menu", "big_sort_menu", "toggle_sort_menu_button", "tags_dropdown", "tags_dropdown2", "search_box", "search_box2", "tags_button_dairy", "tags_button_drink", "tags_button_egg", "tags_button_ferment", "tags_button_fish", "tags_button_fruit", "tags_button_grains", "tags_button_leaf", "tags_button_meat", "tags_button_monster", "tags_button_oil", "tags_button_pastry", "tags_button_spice", "tags_button_sweets", "tags_button_vegetable", "tags_button_leftovers", "tags_button_dairy2", "tags_button_drink2", "tags_button_egg2", "tags_button_ferment2", "tags_button_fish2", "tags_button_fruit2", "tags_button_grains2", "tags_button_leaf2", "tags_button_meat2", "tags_button_monster2", "tags_button_oil2", "tags_button_pastry2", "tags_button_spice2", "tags_button_sweets2", "tags_button_vegetable2", "tags_button_leftovers2") groups=["player_inventory_ui"]]
+[node name="InventoryUI" type="Control" parent="." unique_id=190865318 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container", "bg", "bg2", "bg3", "bg4", "sort_menu", "big_sort_menu", "toggle_sort_menu_button", "tags_dropdown", "tags_dropdown2", "country_dropdown", "country_dropdown2", "search_box", "search_box2", "tags_button_dairy", "tags_button_drink", "tags_button_egg", "tags_button_ferment", "tags_button_fish", "tags_button_fruit", "tags_button_grains", "tags_button_leaf", "tags_button_meat", "tags_button_monster", "tags_button_oil", "tags_button_pastry", "tags_button_spice", "tags_button_sweets", "tags_button_vegetable", "tags_button_leftovers", "tags_button_dairy2", "tags_button_drink2", "tags_button_egg2", "tags_button_ferment2", "tags_button_fish2", "tags_button_fruit2", "tags_button_grains2", "tags_button_leaf2", "tags_button_meat2", "tags_button_monster2", "tags_button_oil2", "tags_button_pastry2", "tags_button_spice2", "tags_button_sweets2", "tags_button_vegetable2", "tags_button_leftovers2", "country_button_medi", "country_button_nord", "country_button_meso", "country_button_asia", "country_button_medi2", "country_button_nord2", "country_button_meso2", "country_button_asia2") groups=["player_inventory_ui"]]
 z_index = 15
 z_as_relative = false
 layout_mode = 1
@@ -90,6 +90,8 @@ big_sort_menu = NodePath("SortMenus/BigSortMenu")
 toggle_sort_menu_button = NodePath("SortMenus/SortMenu/ToggleShowButton")
 tags_dropdown = NodePath("SortMenus/SortMenu/TagsDropdownButton/TagsDropdown")
 tags_dropdown2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDropdown")
+country_dropdown = NodePath("SortMenus/SortMenu/CountryDropdownButton/CountryDropdown")
+country_dropdown2 = NodePath("SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown")
 search_box = NodePath("SortMenus/SortMenu/SearchBox")
 search_box2 = NodePath("SortMenus/BigSortMenu/SearchBox2")
 tags_button_dairy = NodePath("SortMenus/SortMenu/TagsDropdownButton/TagsDropdown/VBoxContainer/DairyButton")
@@ -124,6 +126,14 @@ tags_button_spice2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDro
 tags_button_sweets2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDropdown/VBoxContainer/SweetsButton")
 tags_button_vegetable2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDropdown/VBoxContainer/VegetableButton")
 tags_button_leftovers2 = NodePath("SortMenus/BigSortMenu/TagsDropdownButton2/TagsDropdown/VBoxContainer/LeftoverButton")
+country_button_medi = NodePath("SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/MediterraneanButton")
+country_button_nord = NodePath("SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/NordicButton")
+country_button_meso = NodePath("SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/MesoamericanButton")
+country_button_asia = NodePath("SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/AsiaButton")
+country_button_medi2 = NodePath("SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/MediterraneanButton")
+country_button_nord2 = NodePath("SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/NordicButton")
+country_button_meso2 = NodePath("SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/MesoamericanButton")
+country_button_asia2 = NodePath("SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/AsiaButton")
 
 [node name="BigInvButton" type="Control" parent="InventoryUI" unique_id=1897730770 node_paths=PackedStringArray("button")]
 anchors_preset = 0
@@ -974,6 +984,110 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
 text = "Leftover"
 
+[node name="CountryDropdownButton" type="Control" parent="InventoryUI/SortMenus/SortMenu" unique_id=192903578 node_paths=PackedStringArray("button")]
+anchors_preset = 0
+offset_left = -24.0
+offset_top = -112.0
+offset_right = 96.0
+offset_bottom = -90.0
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton" unique_id=1742246804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Seas"
+
+[node name="CountryDropdown" type="ScrollContainer" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton" unique_id=989593771]
+visible = false
+layout_mode = 0
+offset_top = 23.0
+offset_right = 120.0
+offset_bottom = 136.0
+mouse_filter = 0
+mouse_behavior_recursive = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown" unique_id=1253621914]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="AsiaButton" type="Control" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer" unique_id=1207564740 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/AsiaButton" unique_id=479599800]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "K'un Lun"
+
+[node name="MediterraneanButton" type="Control" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer" unique_id=1733565817 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/MediterraneanButton" unique_id=1587208464]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Greengos"
+
+[node name="MesoamericanButton" type="Control" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer" unique_id=1296063845 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/MesoamericanButton" unique_id=1349020132]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Kotz-Atl"
+
+[node name="NordicButton" type="Control" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer" unique_id=1743856972 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/SortMenu/CountryDropdownButton/CountryDropdown/VBoxContainer/NordicButton" unique_id=864237364]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Vykingland"
+
 [node name="SearchBox" type="TextEdit" parent="InventoryUI/SortMenus/SortMenu" unique_id=427841730]
 layout_mode = 0
 offset_left = -24.0
@@ -1002,9 +1116,9 @@ texture = ExtResource("18_wbsm8")
 
 [node name="RarityButton2" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=510979162 node_paths=PackedStringArray("button")]
 anchors_preset = 0
-offset_left = 632.0
+offset_left = 624.0
 offset_top = 448.0
-offset_right = 688.0
+offset_right = 680.0
 offset_bottom = 504.0
 script = ExtResource("16_p47cp")
 button = NodePath("Button")
@@ -1024,9 +1138,9 @@ text = "RARITY"
 
 [node name="AlphabetButton2" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=818387347 node_paths=PackedStringArray("button")]
 anchors_preset = 0
-offset_left = 704.0
+offset_left = 688.0
 offset_top = 448.0
-offset_right = 760.0
+offset_right = 744.0
 offset_bottom = 504.0
 script = ExtResource("16_p47cp")
 button = NodePath("Button")
@@ -1046,9 +1160,9 @@ text = "AZ"
 
 [node name="UsesButton2" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=1646448146 node_paths=PackedStringArray("button")]
 anchors_preset = 0
-offset_left = 776.0
+offset_left = 752.0
 offset_top = 448.0
-offset_right = 832.0
+offset_right = 808.0
 offset_bottom = 504.0
 script = ExtResource("16_p47cp")
 button = NodePath("Button")
@@ -1283,9 +1397,9 @@ texture = ExtResource("23_jk8dm")
 
 [node name="TagsDropdownButton2" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=1394989602 node_paths=PackedStringArray("button")]
 anchors_preset = 0
-offset_left = 848.0
+offset_left = 816.0
 offset_top = 464.0
-offset_right = 968.0
+offset_right = 936.0
 offset_bottom = 486.0
 script = ExtResource("16_p47cp")
 button = NodePath("Button")
@@ -1603,6 +1717,110 @@ mouse_behavior_recursive = 2
 placeholder_text = "Search"
 script = ExtResource("25_lrftn")
 
+[node name="CountryDropdownButton2" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=1802726338 node_paths=PackedStringArray("button")]
+anchors_preset = 0
+offset_left = 944.0
+offset_top = 464.0
+offset_right = 1064.0
+offset_bottom = 486.0
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2" unique_id=2088931591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Seas"
+
+[node name="CountryDropdown" type="ScrollContainer" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2" unique_id=1690451013]
+visible = false
+layout_mode = 0
+offset_top = 23.0
+offset_right = 120.0
+offset_bottom = 136.0
+mouse_filter = 0
+mouse_behavior_recursive = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown" unique_id=2027986984]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="AsiaButton" type="Control" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer" unique_id=1581469825 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/AsiaButton" unique_id=595865054]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "K'un Lun"
+
+[node name="MediterraneanButton" type="Control" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer" unique_id=2130657802 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/MediterraneanButton" unique_id=1902923870]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Greengos"
+
+[node name="MesoamericanButton" type="Control" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer" unique_id=1566726876 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/MesoamericanButton" unique_id=302250413]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Kotz-Atl"
+
+[node name="NordicButton" type="Control" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer" unique_id=154872319 node_paths=PackedStringArray("button")]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_p47cp")
+button = NodePath("Button")
+
+[node name="Button" type="Button" parent="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2/CountryDropdown/VBoxContainer/NordicButton" unique_id=1394928333]
+layout_mode = 1
+offset_right = 120.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dndqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3h3nv")
+text = "Vykingland"
+
 [connection signal="left_clicked" from="InventoryUI/BigInvButton" to="InventoryUI" method="_on_big_inv_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/RarityButton" to="InventoryUI" method="_on_rarity_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/AlphabetButton" to="InventoryUI" method="_on_alphabet_button_left_clicked"]
@@ -1613,6 +1831,7 @@ script = ExtResource("25_lrftn")
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/FreshButton" to="InventoryUI" method="_on_fresh_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/NutritionButton" to="InventoryUI" method="_on_nutrition_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/TagsDropdownButton" to="InventoryUI" method="_on_tags_dropdown_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/SortMenus/SortMenu/CountryDropdownButton" to="InventoryUI" method="_on_countries_dropdown_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/RarityButton2" to="InventoryUI" method="_on_rarity_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/AlphabetButton2" to="InventoryUI" method="_on_alphabet_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/UsesButton2" to="InventoryUI" method="_on_uses_button_left_clicked"]
@@ -1622,3 +1841,4 @@ script = ExtResource("25_lrftn")
 [connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/FreshButton2" to="InventoryUI" method="_on_fresh_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/NutritionButton2" to="InventoryUI" method="_on_nutrition_button_left_clicked"]
 [connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/TagsDropdownButton2" to="InventoryUI" method="_on_tags_dropdown_button_left_clicked"]
+[connection signal="left_clicked" from="InventoryUI/SortMenus/BigSortMenu/CountryDropdownButton2" to="InventoryUI" method="_on_countries_dropdown_button_left_clicked"]

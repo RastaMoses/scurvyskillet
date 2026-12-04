@@ -25,9 +25,11 @@ extends Control
 @export var toggle_sort_menu_button:ButtonUI
 @export var tags_dropdown:ScrollContainer
 @export var tags_dropdown2:ScrollContainer
+@export var country_dropdown:ScrollContainer
+@export var country_dropdown2:ScrollContainer
 @export var search_box:TextEdit
 @export var search_box2:TextEdit
-@export_subgroup("Tags Filter Buttons")
+@export_subgroup("Filter Buttons")
 @export var tags_button_dairy:ButtonUI
 @export var tags_button_drink:ButtonUI
 @export var tags_button_egg:ButtonUI
@@ -61,6 +63,15 @@ extends Control
 @export var tags_button_sweets2:ButtonUI
 @export var tags_button_vegetable2:ButtonUI
 @export var tags_button_leftovers2:ButtonUI
+#Country
+@export var country_button_medi:ButtonUI
+@export var country_button_nord:ButtonUI
+@export var country_button_meso:ButtonUI
+@export var country_button_asia:ButtonUI
+@export var country_button_medi2:ButtonUI
+@export var country_button_nord2:ButtonUI
+@export var country_button_meso2:ButtonUI
+@export var country_button_asia2:ButtonUI
 
 #CACHED COMPS
 var event_manager
@@ -77,6 +88,8 @@ var sort_menu_open = false
 #Sorting
 var tags_dropdown_open = false
 var tag_filter_active:Array[GlobalEnums.Tags] = []
+var country_dropdown_open = false
+var country_filter_active:Array[GlobalEnums.Country] = []
 
 func init_ui():
 	large_view = get_tree().get_first_node_in_group("card_large_view")
@@ -124,6 +137,14 @@ func init_ui():
 		tags_button_vegetable2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.VEGETABLE))
 		tags_button_leftovers2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.LEFTOVERS))
 		
+		country_button_asia.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.ASIAN))
+		country_button_asia2.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.ASIAN))
+		country_button_medi.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.MEDITERRANEAN))
+		country_button_medi2.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.MEDITERRANEAN))
+		country_button_meso.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.JUNGLE))
+		country_button_meso2.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.JUNGLE))
+		country_button_nord.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.NORDIC))
+		country_button_nord2.left_clicked.connect(_on_countries_filter_left_clicked.bind(GlobalEnums.Country.NORDIC))
 func adjust_grid_columns():
 	if (!is_big):
 		var grid_container_active_children:int = 0
@@ -320,6 +341,17 @@ func sort_by_tag(a,b, tag:GlobalEnums.Tags):
 		return false
 	return sort_by_uses(a,b)
 
+func sort_by_country(a,b, country:GlobalEnums.Country):
+	if not a or not b:
+		return false
+	if not a.committed_stats or not b.committed_stats:
+		return false
+	if a.committed_stats.country.has(country) and !b.committed_stats.country.has(country):
+		return true
+	if !a.committed_stats.country.has(country):
+		return false
+	return sort_by_uses(a,b)
+
 func sort_by_search(a,b,search:String):
 	#Sort by name and then description (prefering name)
 	if not a or not b:
@@ -352,12 +384,16 @@ func toggle_tags_dropdown(value):
 	else:
 		tags_dropdown2.hide()
 		tags_dropdown.hide()
-#Tags
-func _on_tags_filter_left_clicked(tag:GlobalEnums.Tags):
-	if tag_filter_active.has(tag):
-		clear_filter()
+func toggle_countries_dropdown(value):
+	if value:
+		if is_big:
+			country_dropdown2.show()
+		else:
+			country_dropdown.show()
 	else:
-		apply_tag_filter(tag)
+		country_dropdown2.hide()
+		country_dropdown.hide()
+
 #endregion
 #region Filter
 func clear_filter():
@@ -374,6 +410,17 @@ func apply_tag_filter(tag:GlobalEnums.Tags):
 	update_slots()
 	for slot in slots:
 		if not slot.card.committed_stats.tags.has(tag):
+			slot.toggle_icon_bg_negative(true)
+
+func apply_country_filter(country:GlobalEnums.Country):
+	search_box.text = ""
+	search_box2.text = ""
+	clear_filter()
+	inventory.current_cards.sort_custom(sort_by_country.bind(country))
+	country_filter_active.append(country)
+	update_slots()
+	for slot in slots:
+		if not slot.card.committed_stats.country.has(country):
 			slot.toggle_icon_bg_negative(true)
 
 func apply_search_filter():
@@ -499,6 +546,17 @@ func _on_fresh_button_left_clicked() -> void:
 func _on_nutrition_button_left_clicked() -> void:
 	sort_inventory_by_nutrition()
 	
+func _on_tags_filter_left_clicked(tag:GlobalEnums.Tags):
+	if tag_filter_active.has(tag):
+		clear_filter()
+	else:
+		apply_tag_filter(tag)
+func _on_countries_filter_left_clicked(country:GlobalEnums.Country):
+	if country_filter_active.has(country):
+		clear_filter()
+	else:
+		apply_country_filter(country)
+
 
 func _on_tags_dropdown_button_left_clicked() -> void:
 	if tags_dropdown_open:
@@ -507,5 +565,13 @@ func _on_tags_dropdown_button_left_clicked() -> void:
 	else:
 		toggle_tags_dropdown(true)
 	tags_dropdown_open = !tags_dropdown_open
+
+func _on_countries_dropdown_button_left_clicked() -> void:
+	if country_dropdown_open:
+		toggle_countries_dropdown(false)
+		clear_filter()
+	else:
+		toggle_countries_dropdown(true)
+	country_dropdown_open = !country_dropdown_open
 
 #endregion

@@ -17,5 +17,4 @@ flavours = Dictionary[int, int]({
 2: 0,
 3: 1
 })
-fresh = 1
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"
