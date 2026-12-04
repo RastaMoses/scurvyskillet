@@ -31,7 +31,7 @@ mouse_filter = 1
 mouse_behavior_recursive = 1
 script = ExtResource("2_5newe")
 slot_positions = Array[Vector2]([Vector2(1368, 64), Vector2(16, 16)])
-hover_large_view_time = 0.865
+hover_large_view_time = 0.875
 
 [node name="Button" type="Button" parent="LargeView" unique_id=616697310]
 custom_minimum_size = Vector2(1920, 780)
@@ -92,6 +92,7 @@ current_morale = 5
 script = ExtResource("4_dinhu")
 
 [node name="debug_mouse" parent="." unique_id=2141378264 instance=ExtResource("8_ca42v")]
+active = true
 
 [node name="debug_input" parent="." unique_id=1223920161 node_paths=PackedStringArray("player") instance=ExtResource("8_ca42v")]
 script = ExtResource("12_kvuet")

@@ -208,7 +208,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="bg_bottom" type="TextureRect" parent="InventoryUI" unique_id=1829550531]
-z_index = -2
+z_index = -4
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -217,7 +217,7 @@ texture = ExtResource("9_k8k7k")
 script = ExtResource("11_6cqtt")
 
 [node name="bg_bottom2" type="TextureRect" parent="InventoryUI" unique_id=805540152]
-z_index = -2
+z_index = -4
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -227,7 +227,7 @@ script = ExtResource("11_6cqtt")
 pixel_snap = false
 
 [node name="bg_bottom3" type="TextureRect" parent="InventoryUI" unique_id=443087234]
-z_index = -2
+z_index = -4
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -237,7 +237,7 @@ script = ExtResource("11_6cqtt")
 pixel_snap = false
 
 [node name="bg_bottom4" type="TextureRect" parent="InventoryUI" unique_id=1444694929]
-z_index = -2
+z_index = -4
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -248,7 +248,7 @@ pixel_snap = false
 
 [node name="bg_big" type="TextureRect" parent="InventoryUI" unique_id=468029886]
 visible = false
-z_index = -2
+z_index = -4
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -977,9 +977,15 @@ offset_left = 312.0
 offset_top = -528.0
 offset_right = 1848.0
 offset_bottom = 80.0
-texture = ExtResource("18_wbsm8")
 script = ExtResource("11_6cqtt")
 pixel_snap = false
+
+[node name="BG" type="TextureRect" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=1768849755]
+layout_mode = 0
+offset_left = 240.0
+offset_right = 1264.0
+offset_bottom = 608.0
+texture = ExtResource("18_wbsm8")
 
 [node name="RarityButton2" type="Control" parent="InventoryUI/SortMenus/BigSortMenu" unique_id=510979162 node_paths=PackedStringArray("button")]
 anchors_preset = 0

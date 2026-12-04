@@ -133,7 +133,6 @@ func adjust_grid_columns():
 	else:
 		grid_container.columns = max_columns
 
-
 #Drag and drop not outside window
 func _notification(what: int) -> void:
 	if what == Node.NOTIFICATION_DRAG_BEGIN:
@@ -395,11 +394,7 @@ func update_slots():
 	adjust_grid_columns()
 		#Scrollbar
 	scroll_container._call_deferred_update_hints()
-	if is_big and slots.size() > 32:
-		for slot in slots:
-			if slot.position.y >= 896.0 or slot.position.y < 0:
-				slot.toggle_visuals(false)
-				print("Toggle visuals for overflow of scroll")
+	
 
 func set_slot_negative(slot, value):
 	slot.toggle_icon_bg_negative(value)

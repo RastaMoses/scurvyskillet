@@ -77,7 +77,7 @@ func on_start_hover(slot):
 	hovering = true
 	hover_card = slot.card
 	await get_tree().create_timer(hover_large_view_time).timeout
-	if hovering and not large_view_active:
+	if hovering and not large_view_active and hover_card == slot.card:
 		toggle_large_view(hover_card, true)
 		hover_large_view = true
 func on_stop_hover(slot):
