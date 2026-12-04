@@ -21,8 +21,10 @@ extends Control
 @export var bg4:SpriteAnimator
 @export_subgroup("Sorting")
 @export var sort_menu:SpriteAnimator
+@export var big_sort_menu:SpriteAnimator
 @export var toggle_sort_menu_button:ButtonUI
 @export var tags_dropdown:ScrollContainer
+@export var tags_dropdown2:ScrollContainer
 @export_subgroup("Tags Filter Buttons")
 @export var tags_button_dairy:ButtonUI
 @export var tags_button_drink:ButtonUI
@@ -40,6 +42,23 @@ extends Control
 @export var tags_button_sweets:ButtonUI
 @export var tags_button_vegetable:ButtonUI
 @export var tags_button_leftovers:ButtonUI
+#Top Buttons
+@export var tags_button_dairy2:ButtonUI
+@export var tags_button_drink2:ButtonUI
+@export var tags_button_egg2:ButtonUI
+@export var tags_button_ferment2:ButtonUI
+@export var tags_button_fish2:ButtonUI
+@export var tags_button_fruit2:ButtonUI
+@export var tags_button_grains2:ButtonUI
+@export var tags_button_leaf2:ButtonUI
+@export var tags_button_meat2:ButtonUI
+@export var tags_button_monster2:ButtonUI
+@export var tags_button_oil2:ButtonUI
+@export var tags_button_pastry2:ButtonUI
+@export var tags_button_spice2:ButtonUI
+@export var tags_button_sweets2:ButtonUI
+@export var tags_button_vegetable2:ButtonUI
+@export var tags_button_leftovers2:ButtonUI
 
 #CACHED COMPS
 var event_manager
@@ -83,6 +102,23 @@ func init_ui():
 		tags_button_sweets.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.SWEETS))
 		tags_button_vegetable.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.VEGETABLE))
 		tags_button_leftovers.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.LEFTOVERS))
+		
+		tags_button_dairy2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DAIRY))
+		tags_button_drink2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DRINK))
+		tags_button_egg2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.EGG))
+		tags_button_ferment2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.FERMENT))
+		tags_button_fish2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.FISH))
+		tags_button_fruit2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.FRUIT))
+		tags_button_grains2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.GRAINS))
+		tags_button_leaf2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.LEAF))
+		tags_button_meat2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.MEAT))
+		tags_button_monster2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.MONSTER))
+		tags_button_oil2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.OIL))
+		tags_button_pastry2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.PASTRY))
+		tags_button_spice2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.SPICE))
+		tags_button_sweets2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.SWEETS))
+		tags_button_vegetable2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.VEGETABLE))
+		tags_button_leftovers2.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.LEFTOVERS))
 		
 func adjust_grid_columns():
 	if (!is_big):
@@ -136,8 +172,7 @@ func toggle_big():
 		scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		min_slots = 8
 		
-		#Show side sort
-		#move sorting buttons
+		toggle_big_sort_menu(false)
 	else:
 		#Send signal to disable other buttons
 		event_manager.big_inventory_toggle(true)
@@ -151,12 +186,29 @@ func toggle_big():
 		min_slots = 32
 		
 		#Hide side sort
-		#move sorting buttons
+		if sort_menu_open:
+			sort_menu.move_to_start_position(0.5)
+			clear_filter()
+			sort_menu_open = false
+		toggle_big_sort_menu(true)
 	update_slots()
+
+func toggle_big_sort_menu(value):
+	if !value:
+		big_sort_menu.move_to_start_position(0.5)
+		if tags_dropdown_open:
+			toggle_tags_dropdown(false)
+		clear_filter()
+		sort_menu.show()
+	else:
+		sort_menu.hide()
+		big_sort_menu.start_moving_to_destination(Vector2(312,-440), 0.5)
 
 func toggle_sort_menu():
 	if sort_menu_open:
 		sort_menu.move_to_start_position(0.5)
+		if tags_dropdown_open:
+			toggle_tags_dropdown(false)
 		clear_filter()
 		sort_menu_open = false
 	else:
@@ -300,8 +352,12 @@ func _on_tags_dropdown_button_left_clicked() -> void:
 
 func toggle_tags_dropdown(value):
 	if value:
-		tags_dropdown.show()
+		if is_big:
+			tags_dropdown2.show()
+		else:
+			tags_dropdown.show()
 	else:
+		tags_dropdown2.hide()
 		tags_dropdown.hide()
 
 #Tags
