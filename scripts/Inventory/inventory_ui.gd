@@ -20,6 +20,8 @@ extends Control
 @export var bg3:SpriteAnimator
 @export var bg4:SpriteAnimator
 @export_subgroup("Sorting")
+@export var sort_menu:SpriteAnimator
+@export var toggle_sort_menu_button:ButtonUI
 @export var tags_dropdown:ScrollContainer
 @export_subgroup("Tags Filter Buttons")
 @export var tags_button_dairy:ButtonUI
@@ -49,6 +51,7 @@ var large_view_active = false
 var negative_slots:Array[CardSlot]
 var is_open = false
 var is_big = false
+var sort_menu_open = false
 
 #Sorting
 var tags_dropdown_open = false
@@ -62,6 +65,8 @@ func init_ui():
 	await get_tree().process_frame
 	#Connect Buttons
 	if tags_dropdown != null:
+		toggle_sort_menu_button.left_clicked.connect(toggle_sort_menu)
+		
 		tags_button_dairy.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DAIRY))
 		tags_button_drink.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.DRINK))
 		tags_button_egg.left_clicked.connect(_on_tags_filter_left_clicked.bind(GlobalEnums.Tags.EGG))
@@ -130,6 +135,9 @@ func toggle_big():
 		scroll_container.custom_maximum_size = Vector2(1920, 280)
 		scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		min_slots = 8
+		
+		#Show side sort
+		#move sorting buttons
 	else:
 		#Send signal to disable other buttons
 		event_manager.big_inventory_toggle(true)
@@ -141,14 +149,19 @@ func toggle_big():
 		scroll_container.custom_maximum_size = Vector2(1920, 952)
 		scroll_container.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 		min_slots = 32
+		
+		#Hide side sort
+		#move sorting buttons
 	update_slots()
 
-#region Ability UI
-func card_dragged(card):
-	inventory.set_card_drag(card)
-func card_drag_ended(_card):
-	inventory.stop_card_drag()
-#endregion
+func toggle_sort_menu():
+	if sort_menu_open:
+		sort_menu.move_to_start_position(0.5)
+		clear_filter()
+		sort_menu_open = false
+	else:
+		sort_menu.start_moving_to_destination(Vector2(1800,696), 0.5)
+		sort_menu_open = true
 
 #region Sorting // Filtering
 func get_slots_cards_list() -> Array[Card]:
@@ -387,4 +400,11 @@ func get_card_slot(card):
 	printerr("Slot for Card: " + str(card.name) + " not found.")
 	return null
 
+#endregion
+
+#region Ability UI
+func card_dragged(card):
+	inventory.set_card_drag(card)
+func card_drag_ended(_card):
+	inventory.stop_card_drag()
 #endregion
