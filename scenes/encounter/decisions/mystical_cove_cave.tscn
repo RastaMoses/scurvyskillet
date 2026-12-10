@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dgh6mcjjxuo4t"]
 
 [ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/prefabs/decision_prefab.tscn" id="1_yjva3"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_uyjbx"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_uyjbx"]
 [ext_resource type="Resource" uid="uid://cy6coj560k6y0" path="res://resources/ingredients/in_game/sugar.tres" id="3_5wban"]
 [ext_resource type="PackedScene" uid="uid://c765vqmc304v7" path="res://scenes/encounter/shops/sweet_ogre_shop.tscn" id="4_5wban"]
 [ext_resource type="PackedScene" uid="uid://dvt2qhtg38515" path="res://scenes/encounter/challenges/sweet_ogre_challenge.tscn" id="5_fn3uf"]

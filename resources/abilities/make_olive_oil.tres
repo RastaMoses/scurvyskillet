@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Ability" format=3 uid="uid://bq462h2rwgyas"]
 
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="1_tyutg"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="1_tyutg"]
 [ext_resource type="Resource" uid="uid://dim8b7x5br3sn" path="res://resources/ingredients/in_game/olive_oil.tres" id="2_bcis2"]
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="2_e4i2p"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_e4i2p"]
 
 [resource]
 script = ExtResource("2_e4i2p")

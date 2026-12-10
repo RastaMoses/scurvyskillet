@@ -1,45 +1,7 @@
 class_name Challenge
 extends Control
 #PARAMS
-@export_category("Requirements")
-@export_group("Success")
-@export var req_nutrition:int
-@export var req_flavours:Dictionary[GlobalEnums.Flavour, int] = {GlobalEnums.Flavour.SWEET: 0, GlobalEnums.Flavour.SPICY: 0,GlobalEnums.Flavour.HEARTY: 0,GlobalEnums.Flavour.FRESH: 0}
-@export_group("Partial")
-@export var par_nutrition:int
-@export var par_flavours:Dictionary[GlobalEnums.Flavour, int] = {GlobalEnums.Flavour.SWEET: 0, GlobalEnums.Flavour.SPICY: 0,GlobalEnums.Flavour.HEARTY: 0,GlobalEnums.Flavour.FRESH: 0}
-@export_group("Tag Restrictions")
-@export var restricted_tags: Array[GlobalEnums.Tags]
-@export_category("Results")
-@export_group("Success")
-@export var success_title:String = "VICTORY"
-@export_multiline() var success_description:String
-@export var success_morale: int
-@export var success_money: int
-@export var s_next_encounter:PackedScene
-@export_subgroup("Ingredients")
-@export var s_specific_ingredients:Array[Ingredient]
-@export var s_random_ingredients:Array[IngredientQuery]
-
-@export_group("Partial")
-@export var partial_title:String = "PARTIAL VICTORY"
-@export_multiline() var partial_description:String
-@export var partial_morale: int
-@export var partial_money: int
-@export var p_next_encounter:PackedScene
-@export_subgroup("Ingredients")
-@export var p_specific_ingredients:Array[Ingredient]
-@export var p_random_ingredients:Array[IngredientQuery]
-
-@export_group("Failure")
-@export var failure_title:String = "DEFEAT"
-@export_multiline() var failure_description:String
-@export var failure_morale: int
-@export var failure_money: int
-@export var f_next_encounter:PackedScene
-@export_subgroup("Ingredients")
-@export var f_specific_ingredients:Array[Ingredient]
-@export var f_random_ingredients:Array[IngredientQuery]
+var challenge_resorce:ChallengeEncounter
 
 #CACHED COMPS
 @onready var player_inventory = get_tree().get_first_node_in_group("player")
@@ -76,7 +38,7 @@ func _ready() -> void:
 	ui.reset_dish_pressed.connect(reset_dish)
 #region Helper
 func is_restricted_tag(tag):
-	return restricted_tags.has(tag)
+	return challenge_resorce.restricted_tags.has(tag)
 #endregion
 func start():
 	current_dish.start()
@@ -90,17 +52,17 @@ func end():
 	
 	
 func compare_dish(completed_dish):
-	if (completed_dish.nutrition < req_nutrition
-	or completed_dish.flavours[GlobalEnums.Flavour.SWEET] < req_flavours[GlobalEnums.Flavour.SWEET]
-	or completed_dish.flavours[GlobalEnums.Flavour.SPICY] < req_flavours[GlobalEnums.Flavour.SPICY]
-	or completed_dish.flavours[GlobalEnums.Flavour.HEARTY] < req_flavours[GlobalEnums.Flavour.HEARTY]
-	or completed_dish.flavours[GlobalEnums.Flavour.FRESH] < req_flavours[GlobalEnums.Flavour.FRESH]
+	if (completed_dish.nutrition < challenge_resorce.req_nutrition
+	or completed_dish.flavours[GlobalEnums.Flavour.SWEET] < challenge_resorce.req_flavours[GlobalEnums.Flavour.SWEET]
+	or completed_dish.flavours[GlobalEnums.Flavour.SPICY] < challenge_resorce.req_flavours[GlobalEnums.Flavour.SPICY]
+	or completed_dish.flavours[GlobalEnums.Flavour.HEARTY] < challenge_resorce.req_flavours[GlobalEnums.Flavour.HEARTY]
+	or completed_dish.flavours[GlobalEnums.Flavour.FRESH] < challenge_resorce.req_flavours[GlobalEnums.Flavour.FRESH]
 	or completed_dish.get_tags_in_inventory().any(is_restricted_tag)): #check if restricted tag is used
-		if (completed_dish.nutrition < par_nutrition
-		or completed_dish.flavours[GlobalEnums.Flavour.SWEET] < par_flavours[GlobalEnums.Flavour.SWEET]
-		or completed_dish.flavours[GlobalEnums.Flavour.SPICY] < par_flavours[GlobalEnums.Flavour.SPICY]
-		or completed_dish.flavours[GlobalEnums.Flavour.HEARTY] < par_flavours[GlobalEnums.Flavour.HEARTY]
-		or completed_dish.flavours[GlobalEnums.Flavour.FRESH] < par_flavours[GlobalEnums.Flavour.FRESH]
+		if (completed_dish.nutrition < challenge_resorce.par_nutrition
+		or completed_dish.flavours[GlobalEnums.Flavour.SWEET] < challenge_resorce.par_flavours[GlobalEnums.Flavour.SWEET]
+		or completed_dish.flavours[GlobalEnums.Flavour.SPICY] < challenge_resorce.par_flavours[GlobalEnums.Flavour.SPICY]
+		or completed_dish.flavours[GlobalEnums.Flavour.HEARTY] < challenge_resorce.par_flavours[GlobalEnums.Flavour.HEARTY]
+		or completed_dish.flavours[GlobalEnums.Flavour.FRESH] < challenge_resorce.par_flavours[GlobalEnums.Flavour.FRESH]
 		or completed_dish.get_tags_in_inventory().any(is_restricted_tag)): #check if restricted tag is used
 			#fail
 			on_failure()
@@ -134,33 +96,33 @@ func give_rewards():
 	combination_manager.morale_rewards, reward_next_encounter)
 
 func on_success():
-	reward_title = success_title
-	reward_description = success_description
-	reward_money = success_money
-	reward_morale = success_morale
-	reward_next_encounter = s_next_encounter
-	reward_specific_ingredients = s_specific_ingredients
-	reward_random_ingredients = s_random_ingredients
+	reward_title = challenge_resorce.success_title
+	reward_description = challenge_resorce.success_description
+	reward_money = challenge_resorce.success_money
+	reward_morale = challenge_resorce.success_morale
+	reward_next_encounter = challenge_resorce.s_next_encounter
+	reward_specific_ingredients = challenge_resorce.s_specific_ingredients
+	reward_random_ingredients = challenge_resorce.s_random_ingredients
 	end()
 
 func on_partial():
-	reward_title = partial_title
-	reward_description = partial_description
-	reward_money = partial_money
-	reward_morale = partial_morale
-	reward_next_encounter = p_next_encounter
-	reward_specific_ingredients = p_specific_ingredients
-	reward_random_ingredients = p_random_ingredients
+	reward_title = challenge_resorce.partial_title
+	reward_description = challenge_resorce.partial_description
+	reward_money = challenge_resorce.partial_money
+	reward_morale = challenge_resorce.partial_morale
+	reward_next_encounter = challenge_resorce.p_next_encounter
+	reward_specific_ingredients = challenge_resorce.p_specific_ingredients
+	reward_random_ingredients = challenge_resorce.p_random_ingredients
 	end()
 
 func on_failure():
-	reward_title = failure_title
-	reward_description = failure_description
-	reward_money = failure_money
-	reward_morale = failure_morale
-	reward_next_encounter = f_next_encounter
-	reward_specific_ingredients = f_specific_ingredients
-	reward_random_ingredients = f_random_ingredients
+	reward_title = challenge_resorce.failure_title
+	reward_description = challenge_resorce.failure_description
+	reward_money = challenge_resorce.failure_money
+	reward_morale = challenge_resorce.failure_morale
+	reward_next_encounter = challenge_resorce.f_next_encounter
+	reward_specific_ingredients = challenge_resorce.f_specific_ingredients
+	reward_random_ingredients = challenge_resorce.f_random_ingredients
 	end()
 	
 #endregion

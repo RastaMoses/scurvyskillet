@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://bsq6dbwyuhhhm"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_3hdog"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_3hdog"]
 [ext_resource type="Resource" uid="uid://clyw6ixs1wa6k" path="res://resources/abilities/sweet_siren.tres" id="2_5u85r"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_c2ujq"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_c2ujq"]
 [ext_resource type="Texture2D" uid="uid://chmbpv8f6k0ve" path="res://sprites/placeholder/pngtree-mermaid-cartoon-png-image_15269690.png" id="3_5u85r"]
 
 [resource]

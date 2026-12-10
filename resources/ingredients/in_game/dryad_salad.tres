@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://5537hmviyge6"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_fmfd2"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_fmfd2"]
 [ext_resource type="Resource" uid="uid://d1fn2laoge3vp" path="res://resources/abilities/dryad_trick.tres" id="2_6do56"]
 [ext_resource type="Texture2D" uid="uid://1q08jw5oyy6t" path="res://sprites/ingredients/ingredient_dryad_salad.png" id="2_33h4i"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_bumvh"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_bumvh"]
 
 [resource]
 script = ExtResource("2_bumvh")

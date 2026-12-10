@@ -2,31 +2,8 @@ class_name Choices
 extends Inventory
 #PARAMS
 @onready var random = RandomNumberGenerator.new()
-@export_group("Choice Result")
-@export var title:String
-@export_multiline() var description:String
-@export var button_text:String
-@export_group("Reward")
-@export var r_money:int
-@export var r_morale:int
-@export var specific_ingredients:Array[Ingredient]
-@export var random_queries:Array[IngredientQuery]
-@export_group("Cost")
-@export var c_money:int
-@export var c_morale:int
-@export_subgroup("Ingredient Cost Requirements")
-@export var drop_ingredients:bool
-@export var req_specific_ingredients:Array[Ingredient]
-@export var ingredient_amount:int
-@export var req_rarity:Array[GlobalEnums.Rarity]
-@export var req_tags:Array[GlobalEnums.Tags]
-@export var req_ability:Array[Ability]
-@export var randomIngredients:int
-@export var req_flavours:Dictionary[GlobalEnums.Flavour, int] = {GlobalEnums.Flavour.SWEET : 0,
-GlobalEnums.Flavour.SPICY : 0, GlobalEnums.Flavour.HEARTY : 0, GlobalEnums.Flavour.FRESH : 0}
-@export var req_nutrition:int
-@export_subgroup("New Encounter")
-@export var new_encounter:PackedScene
+
+var choice_resource:ChoiceResource
 
 #CACHED COMPS
 
@@ -50,10 +27,14 @@ func _ready() -> void:
 
 #region Order
 func start():
-	button.set_text(button_text)
-	drop_area.set_text(button_text)
+	if choice_resource == null:
+		hide()
+		return
+	show()
+	button.set_text(choice_resource.button_text)
+	drop_area.set_text(choice_resource.button_text)
 	check_completed()
-	if not drop_ingredients:
+	if not choice_resource.drop_ingredients:
 		stat_disp.visible = false
 	check_button_available()
 	
@@ -62,10 +43,9 @@ func end():
 
 func complete():
 	#update reward screen
-	
 	set_rewards()
 	var reward_screen:RewardScreen = get_tree().get_first_node_in_group("reward_screen")
-	reward_screen.start(title,description,reward_money,reward_morale,add_ingredients,remove_cards,{},{},{},{},new_encounter)
+	reward_screen.start(choice_resource.title,choice_resource.description,choice_resource.reward_money,choice_resource.reward_morale,choice_resource.add_ingredients,remove_cards,{},{},{},{},choice_resource.new_encounter)
 	end()
 
 #endregion
@@ -77,17 +57,17 @@ func on_checking_drop(origin, card):
 		return
 	var droppable = interactable
 	#specific ingredient
-	if req_specific_ingredients.size() != 0:
-		if not req_specific_ingredients.has(card.base_stats):
+	if choice_resource.req_specific_ingredients.size() != 0:
+		if not choice_resource.req_specific_ingredients.has(card.base_stats):
 			droppable = false
 	#check if a tag is required
-	if req_tags.size() != 0:
-		for i in req_tags:
+	if choice_resource.req_tags.size() != 0:
+		for i in choice_resource.req_tags:
 			if !card.committed_stats.tags.has(i):
 				droppable = false
 	#check for rarity
-	if req_rarity.size() != 0:
-		for i in req_rarity:
+	if choice_resource.req_rarity.size() != 0:
+		for i in choice_resource.req_rarity:
 			if !card.committed_stats.rarity.has(i):
 				droppable = false
 	can_drop_card = droppable
@@ -100,12 +80,12 @@ func on_ingredient_dropped(origin, _card):
 #endregion
 #region Checking
 func check_completed():
-	if not drop_ingredients:
+	if not choice_resource.drop_ingredients:
 		return
 	#if amount of ingredients or amount of flavour/nutrition is fullfilled
 	#amount
 	var completed = true
-	if (current_cards.size() < ingredient_amount):
+	if (current_cards.size() < choice_resource.ingredient_amount):
 		return
 	#values
 	var flavour_sums = get_flavours_sum()
@@ -113,15 +93,15 @@ func check_completed():
 	for flavour in GlobalEnums.Flavour:
 		if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
 			continue
-		flavour_dif[GlobalEnums.Flavour[flavour]] = clampi(req_flavours[GlobalEnums.Flavour[flavour]] - flavour_sums[GlobalEnums.Flavour[flavour]], 0, req_flavours[GlobalEnums.Flavour[flavour]] - flavour_sums[GlobalEnums.Flavour[flavour]])
-		if flavour_sums[GlobalEnums.Flavour[flavour]] < req_flavours[GlobalEnums.Flavour[flavour]]:
+		flavour_dif[GlobalEnums.Flavour[flavour]] = clampi(choice_resource.req_flavours[GlobalEnums.Flavour[flavour]] - flavour_sums[GlobalEnums.Flavour[flavour]], 0, choice_resource.req_flavours[GlobalEnums.Flavour[flavour]] - flavour_sums[GlobalEnums.Flavour[flavour]])
+		if flavour_sums[GlobalEnums.Flavour[flavour]] < choice_resource.req_flavours[GlobalEnums.Flavour[flavour]]:
 			completed = false
 	stat_disp.update_flavours(flavour_dif)
 	var sum_nutrition = 0
 	for i in current_cards:
 		sum_nutrition += i.committed_stats.nutrition
-	stat_disp.update_nutrition(req_nutrition - sum_nutrition)
-	if sum_nutrition < req_nutrition:
+	stat_disp.update_nutrition(choice_resource.req_nutrition - sum_nutrition)
+	if sum_nutrition < choice_resource.req_nutrition:
 		completed = false
 	if completed:
 		complete()
@@ -130,13 +110,13 @@ func check_completed():
 #region Reward
 
 func set_rewards():
-	reward_money = c_money + r_money
-	reward_morale = c_morale + r_morale
-	for query in random_queries:
+	reward_money = choice_resource.c_money + choice_resource.r_money
+	reward_morale = choice_resource.c_morale + choice_resource.r_morale
+	for query in choice_resource.random_queries:
 		add_ingredients.append(item_pool.get_random_ingredient(query))
-	for i in specific_ingredients:
+	for i in choice_resource.specific_ingredients:
 		add_ingredients.append(i)
-	for i in randomIngredients:
+	for i in choice_resource.randomIngredients:
 		var rand_index = random.randi_range(0,player_inventory.current_cards.size()-1)
 		remove_cards.append(player_inventory.current_cards[rand_index])
 
@@ -144,13 +124,13 @@ func set_rewards():
 
 #region UI
 func check_button_available():
-	if player_inventory.current_money < c_money or player_inventory.current_morale < c_morale:
+	if player_inventory.current_money < choice_resource.c_money or player_inventory.current_morale < choice_resource.c_morale:
 		disable_button()
 		return
-	if player_inventory.current_cards.size()<randomIngredients:
+	if player_inventory.current_cards.size() < choice_resource.randomIngredients:
 		disable_button()
 		return
-	if drop_ingredients:
+	if choice_resource.drop_ingredients:
 		disable_button()
 		drop_area.set_visible(true)
 		return
@@ -162,7 +142,7 @@ func on_button_press():
 
 func disable_button():
 	button.toggle_disabled(true)
-	if (drop_ingredients):
+	if (choice_resource.drop_ingredients):
 		button.visible = false
 
 func enable_button():

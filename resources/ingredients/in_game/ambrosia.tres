@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://xr2mxu8h5d0r"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_6mffx"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_5gafg"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_6mffx"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_5gafg"]
 [ext_resource type="Resource" uid="uid://d3v4djl7t1bx1" path="res://resources/abilities/godlike_taste.tres" id="2_8juhp"]
 [ext_resource type="Texture2D" uid="uid://hjkcao526cs6" path="res://sprites/ingredients/ingredient_ambrosia.png" id="3_hqbv3"]
 

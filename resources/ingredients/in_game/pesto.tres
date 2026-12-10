@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://oodkw7u3usv"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_p56ot"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_p56ot"]
 [ext_resource type="Texture2D" uid="uid://d0lmvybb1kuyf" path="res://sprites/placeholder/pngtree-jar-of-green-pesto-sauce-with-basil-sprig-png-image_13470781.png" id="2_7ttqb"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_a7c4v"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_a7c4v"]
 
 [resource]
 script = ExtResource("2_a7c4v")

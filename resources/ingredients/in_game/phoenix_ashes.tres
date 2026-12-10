@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://cn23lev45ytc5"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_6aqft"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_6aqft"]
 [ext_resource type="Resource" uid="uid://bsrcu3n1cl65c" path="res://resources/abilities/spoiling.tres" id="2_3hii3"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_jvwk0"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_jvwk0"]
 [ext_resource type="Resource" uid="uid://b3awms1642quf" path="res://resources/abilities/makes_phoenix_fillet.tres" id="3_y5tpi"]
 [ext_resource type="Texture2D" uid="uid://bcd5lrp7klb3a" path="res://sprites/ingredients/ingredient_phoenix_ashes.png" id="4_uwtdl"]
 

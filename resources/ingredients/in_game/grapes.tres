@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://cudhcbra3g05f"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_sdgte"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_sdgte"]
 [ext_resource type="Resource" uid="uid://bsrcu3n1cl65c" path="res://resources/abilities/spoiling.tres" id="2_881u5"]
 [ext_resource type="Resource" uid="uid://ye5sk5qhqe21" path="res://resources/abilities/makes_wine.tres" id="3_awmm7"]
 [ext_resource type="Texture2D" uid="uid://c3rdtn8u5g8jd" path="res://sprites/ingredients/ingredient_grapes.png" id="4_2yqcv"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="5_ltbpy"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="5_ltbpy"]
 
 [resource]
 script = ExtResource("5_ltbpy")

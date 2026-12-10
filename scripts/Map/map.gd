@@ -1,7 +1,9 @@
 class_name Map
 extends Node
 #PARAMS
+@export var encounter_node_bp:PackedScene
 @export var encounter_nodes: Array[MapEncounter]
+@export var encounter_bleuprint_scenes:Dictionary[GlobalEnums.EncounterType, PackedScene]
 @export var map_difficulty:int
 #CACHED COMPS
 var map_bg

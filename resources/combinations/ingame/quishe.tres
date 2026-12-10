@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://bmrfvj0o3kjf0"]
 
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="1_xkhrb"]
-[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/Encounter/Challenge/combination.gd" id="2_61oyd"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="1_xkhrb"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_61oyd"]
 
 [resource]
 script = ExtResource("2_61oyd")

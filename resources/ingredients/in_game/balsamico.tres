@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://c366pnymwc305"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_l6hhq"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_l6hhq"]
 [ext_resource type="Resource" uid="uid://cr5gr6upd4bk3" path="res://resources/abilities/refreshing.tres" id="2_m8k3n"]
 [ext_resource type="Texture2D" uid="uid://duy6fhbmg8o0g" path="res://sprites/ingredients/ingredient_balsamic_vinegar.png" id="3_gqrb7"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="4_wo3np"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="4_wo3np"]
 
 [resource]
 script = ExtResource("4_wo3np")

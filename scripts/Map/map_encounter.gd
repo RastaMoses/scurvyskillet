@@ -24,7 +24,7 @@ var player_ship
 var map
 #STATE
 var encounter_index:int
-var encounter:PackedScene
+var encounter:Encounter
 var encounter_obj:Node
 
 func init_encounter_node(map_node, ship):

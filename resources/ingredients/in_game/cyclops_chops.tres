@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://cr30k07vdrvpo"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_cqqoj"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_1gbis"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_cqqoj"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_1gbis"]
 [ext_resource type="Texture2D" uid="uid://dr2lvwoqdxg2s" path="res://sprites/ingredients/ingredient_cyclops_chops.png" id="2_rkhrr"]
 [ext_resource type="Resource" uid="uid://f1kptdw2ut3h" path="res://resources/abilities/only_meats.tres" id="2_rpyyp"]
 

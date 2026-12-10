@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://6kr8y2msyum"]
 
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="1_nlfax"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_aeuod"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_nlfax"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_aeuod"]
 [ext_resource type="Resource" uid="uid://b16uu00maltce" path="res://resources/abilities/rainbow_cake.tres" id="2_fdc0c"]
 [ext_resource type="Texture2D" uid="uid://1q08jw5oyy6t" path="res://sprites/ingredients/ingredient_dryad_salad.png" id="3_ppep8"]
 

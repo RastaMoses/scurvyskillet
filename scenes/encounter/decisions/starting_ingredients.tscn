@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba551enoahsdm"]
 
 [ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/prefabs/decision_prefab.tscn" id="1_owme7"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_amjoa"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_amjoa"]
 [ext_resource type="Resource" uid="uid://5537hmviyge6" path="res://resources/ingredients/in_game/dryad_salad.tres" id="3_825oa"]
 [ext_resource type="Resource" uid="uid://btpvxmpobyxj1" path="res://resources/ingredients/in_game/chicken_egg.tres" id="3_b8yv4"]
 [ext_resource type="Resource" uid="uid://c1hcbphjqcdj5" path="res://resources/ingredients/in_game/lettuce.tres" id="4_2cxuq"]
@@ -11,8 +11,8 @@
 [ext_resource type="Resource" uid="uid://vxb3w03xoo14" path="res://resources/ingredients/in_game/hippocamp_cutlets.tres" id="9_xg8pw"]
 [ext_resource type="Resource" uid="uid://dp5e4ra716qhy" path="res://resources/ingredients/in_game/fresh_milk.tres" id="10_7fa2o"]
 [ext_resource type="Resource" uid="uid://bwfsyos2cf6ij" path="res://resources/ingredients/in_game/caviar.tres" id="11_hxwwf"]
-[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/Ingredients/ingredient_query.gd" id="12_41trg"]
-[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/Ingredients/ability.gd" id="13_77fkt"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="12_41trg"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="13_77fkt"]
 
 [sub_resource type="Resource" id="Resource_hxwwf"]
 script = ExtResource("12_41trg")

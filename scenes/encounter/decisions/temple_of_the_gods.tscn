@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/prefabs/decision_prefab.tscn" id="1_ghrvg"]
 [ext_resource type="PackedScene" uid="uid://b7krmoqmpsl0u" path="res://scenes/encounter/challenges/vegan_monks.tscn" id="2_dvnvr"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/Ingredients/ingredient_stats.gd" id="2_wb8jj"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_wb8jj"]
 [ext_resource type="Resource" uid="uid://cudhcbra3g05f" path="res://resources/ingredients/in_game/grapes.tres" id="4_wb8jj"]
 
 [node name="DecisionSample" unique_id=856639403 instance=ExtResource("1_ghrvg")]
