@@ -205,6 +205,11 @@ func get_indexes_of_ingredient(ingredient:Ingredient) -> Array[int]:
 		indexes.append(get_card_index(card))
 	return indexes
 
+func get_first_index_with_tag(search_tag:GlobalEnums.Tags, start_index:int = 0) -> int:
+	for i in range(start_index, current_cards.size()):
+		if current_cards[i].committed_stats.tags.has(search_tag):
+			return i
+	return -1
 #endregion
 #region Tags
 func get_tags_in_inventory(card_pool:Array[Card] = current_cards) -> Array[GlobalEnums.Tags]:

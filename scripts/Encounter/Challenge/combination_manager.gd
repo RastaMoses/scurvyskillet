@@ -46,6 +46,7 @@ func start_combinations(new_dish:Dish):
 		#Wait for animation end
 		await get_tree().create_timer(1).timeout
 	challenge.ui.combinations_done()
+	
 #region Requirements
 func check_combinations():
 
@@ -77,6 +78,16 @@ func check_combinations():
 #endregion
 #region Tags
 #Check for tags
+	#Carnivorous
+	var carnivorous = true
+	for tag in dish.get_tags_in_inventory():
+		if (tag != GlobalEnums.Tags.MEAT and tag != GlobalEnums.Tags.FISH
+		and tag != GlobalEnums.Tags.MONSTER and tag != GlobalEnums.Tags.DAIRY
+		and tag != GlobalEnums.Tags.EGG):
+			carnivorous = false
+	if carnivorous:
+		set_comb_active("Carnivorous")
+	
 	#Pure
 	for tag in dish.get_tags_in_inventory():
 		var tag_cards = dish.get_all_cards_with_tag(tag)
@@ -190,8 +201,15 @@ func check_combinations():
 	if (dish.can_cover_abilities([ability_manager.get_ability_by_name("Starter"), ability_manager.get_ability_by_name("Dessert")])
 	and dish.current_cards.size() >= 3):
 		set_comb_active("3-Course Meal", [course_cards])
+
+#Antipasti
+	var antipasti_cards = dish.get_cards_with_abilities([ability_manager.get_ability_by_name("Starter")])
+	antipasti_cards.append(dish.get_cards_with_tags([GlobalEnums.Tags.PASTRY, GlobalEnums.Tags.MEAT]))
+	if (dish.get_cards_with_abilities([ability_manager.get_ability_by_name("Starter")]).size() != 0 
+	and dish.get_cards_with_tags([GlobalEnums.Tags.PASTRY, GlobalEnums.Tags.MEAT]).size() != 0):
+		set_comb_active("Antipasti", antipasti_cards)
 #endregion
-#region Ingredients
+#region Specific Ingredients
 #Check if certain ingredients are in the dish
 	#Buttercob
 	var corn_cards = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Corn"))
@@ -268,7 +286,20 @@ func check_combinations():
 	and dish.current_cards.back().committed_stats.tags.has(GlobalEnums.Tags.SPICE)):
 		set_comb_active("Topping",[[dish.current_cards.back()],[dish.current_cards[dish.current_cards.size()-2]]])
 #endregion
+#region Order
+#Check for order that ingredients were used in
+	#Beef Wellington
+	if dish.can_cover_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.VEGETABLE, GlobalEnums.Tags.SPICE, GlobalEnums.Tags.PASTRY]):
+		var meat_index = dish.get_first_index_with_tag(GlobalEnums.Tags.MEAT)
+		var vegetable_index = dish.get_first_index_with_tag(GlobalEnums.Tags.VEGETABLE, meat_index + 1)
+		var spice_index = dish.get_first_index_with_tag(GlobalEnums.Tags.SPICE, vegetable_index + 1)
+		var pastry_index = dish.get_first_index_with_tag(GlobalEnums.Tags.PASTRY, spice_index + 1)
+		if  meat_index != -1 and vegetable_index != -1 and spice_index != -1 and pastry_index != -1:
+			var beefw_cards = [dish.current_cards[meat_index], dish.current_cards[vegetable_index], dish.current_cards[spice_index], dish.current_cards[pastry_index]]
+			set_comb_active("Beef Wellington", beefw_cards)
+			
 
+#endregion
 
 #region Other Combinations
 #check for other combinations HAS TO BE LAST TO BE CHECKED
@@ -317,6 +348,7 @@ func activate_effects(combination):
 	
 	#DEBUGGING
 	print(combination.name + " is active in dish")
+	
 	match combination.name:
 	#region Buffs
 		"Quishe":
@@ -449,8 +481,10 @@ func activate_effects(combination):
 			for i in 2:
 				var empty:Array[Ability] = []
 				var rarity:Array[GlobalEnums.Rarity] = [GlobalEnums.Rarity.LEGENDARY]
-				add_ingredients_to_player([item_pool.get_random_ingredient(true,
-				activation_tags,empty,rarity)], combination)
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
+		"Carnivorous":
+			for i in dish.current_cards.size():
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
 	#endregion
 	
 
@@ -530,7 +564,14 @@ func get_current_nutrition_multiplier_sum(as_percent = false):
 
 func order_active_combinations():
 	#Sort the active combinations based on effec type and specific dependencies (addition before multiply)
-	return
+	for comb in active_combinations:
+		#Exclusive based on rarity (only activate highest rarity combination of comb group)
+		if comb.rarity_exclusive:
+			for i in active_combinations:
+				if i != comb and i.combination_group == comb.combination_group:
+					if i.rarity > comb.rarity:
+						active_combinations.erase(comb)
+						break
 
 func add_ingredients_to_player(ingredients:Array[Ingredient], combination:Combination):
 	reward_ingredients[combination] = ingredients
