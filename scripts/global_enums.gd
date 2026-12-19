@@ -24,4 +24,4 @@ enum CombinationRequirement {ABILITY, COUNT, TAGS, COMBINATION, ORDER, SPECIFIC,
 
 enum CombinationType {BUFF, DEBUFF, CREATE, PLAYER}
 
-enum CombinationGroup {HUNGER, SANDWICH, VEGANISM}
+enum CombinationGroup {NONE, HUNGER, SANDWICH, VEGANISM}

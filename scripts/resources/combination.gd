@@ -8,7 +8,7 @@ extends Resource
 @export var types:Array[GlobalEnums.CombinationType]
 @export var rarity:GlobalEnums.Rarity
 @export_group("Group")
-@export var combination_group:GlobalEnums.CombinationGroup
+@export var combination_group:GlobalEnums.CombinationGroup = GlobalEnums.CombinationGroup.NONE
 @export var rarity_exclusive:bool = false
 @export_group("Effect")
 @export var create_specific:Array[Ingredient]

@@ -285,6 +285,10 @@ func check_combinations():
 	if (dish.current_cards.size() >= 2
 	and dish.current_cards.back().committed_stats.tags.has(GlobalEnums.Tags.SPICE)):
 		set_comb_active("Topping",[[dish.current_cards.back()],[dish.current_cards[dish.current_cards.size()-2]]])
+
+	#Brain Freeze
+	if (float(dish.current_cards.size())/2.0 <= dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Ice")).size()):
+		set_comb_active("Brain Freeze")
 #endregion
 #region Order
 #Check for order that ingredients were used in
@@ -342,7 +346,7 @@ func check_combinations():
 	#endregion
 #endregion
 #region Effects
-func activate_effects(combination):
+func activate_effects(combination:Combination):
 	upgraded_dish = dish.duplicate()
 	#activate based on effect type (if has debuff come last)
 	
@@ -456,19 +460,19 @@ func activate_effects(combination):
 			if lowest > cacao:
 				lowest = cacao
 			for i in lowest:
-				add_ingredients_to_player([item_pool.get_ingredient_by_name("Chocolate")], combination)
+				add_ingredients_to_player(combination.create_specific, combination)
 		"Jam":
 			for i in 2:
-				add_ingredients_to_player([item_pool.get_ingredient_by_name("Jam")], combination)
+				add_ingredients_to_player(combination.create_specific, combination)
 		"Mayan Hot Cocoa":
-			add_ingredients_to_player([item_pool.get_ingredient_by_name("Mayan Cocoa")], combination)
+			add_ingredients_to_player(combination.create_specific, combination)
 		"Reinheitsgebot":
 			for i in 3:
-				add_ingredients_to_player([item_pool.get_ingredient_by_name("Beer")], combination)
+				add_ingredients_to_player(combination.create_specific, combination)
 		"Rum":
-			add_ingredients_to_player([item_pool.get_ingredient_by_name("Rum")], combination)
+			add_ingredients_to_player(combination.create_specific, combination)
 		"Sourdough Rising":
-			add_ingredients_to_player([item_pool.get_random_ingredient(true, [GlobalEnums.Tags.PASTRY])], combination)
+			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
 		"Based":
 			#Get Comb Card Tags
 			var comb_cards = active_combinations[get_combination_by_name("Based")]
@@ -574,7 +578,10 @@ func order_active_combinations():
 						break
 
 func add_ingredients_to_player(ingredients:Array[Ingredient], combination:Combination):
-	reward_ingredients[combination] = ingredients
+	if ingredients == [] or ingredients == null or ingredients.has(null):
+		printerr(combination.name + " - Reward Ingredients could not be found!")
+	else:
+		reward_ingredients[combination] = ingredients
 func remove_random_from_player(cards:Array[Card], combination:Combination):
 	reward_random_removed_cards[combination] = cards
 func add_money(amount:int, combination:Combination):

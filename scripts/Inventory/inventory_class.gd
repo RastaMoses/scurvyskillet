@@ -118,6 +118,7 @@ func check_can_drop(data) -> bool:
 #region Inventory Funcitons
 func instantiate_card_and_add(resource:Ingredient):
 	if resource == null:
+		printerr(str(name) + " - Inventory could not instantiate null ingredient")
 		return
 	var temp_card:Node = card_prefab.instantiate()
 	temp_card.set_stats(resource.duplicate(true), resource)

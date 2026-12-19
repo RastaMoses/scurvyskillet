@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dysw2y2n5tai4"]
 
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_ivtqy"]
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_g36yy"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_ni8ku"]
 
 [resource]
 script = ExtResource("2_g36yy")

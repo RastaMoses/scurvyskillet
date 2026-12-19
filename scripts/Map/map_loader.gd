@@ -1,4 +1,5 @@
 extends Node
+class_name MapLoader
 
 #PARAMS
 @export_group("Maps Difficulty")
@@ -32,8 +33,6 @@ func load_map(map):
 	current_map = map.instantiate()
 	add_child(current_map)
 	current_map.init()
-	current_map.populate_map()
-	current_map.set_available_encounters()
 
 func start_game():
 	await get_tree().process_frame
