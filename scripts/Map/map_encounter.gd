@@ -2,8 +2,6 @@ class_name MapEncounter
 extends Control
 
 #PARAMS
-@export var possible_encounters:Array[PackedScene]
-@export var destinations: Array[int]
 @export var type:GlobalEnums.EncounterType
 @export var bg_type:GlobalEnums.EncounterTerrain
 @export var icons:Array[Texture]
@@ -26,22 +24,27 @@ var map
 var encounter_index:int
 var encounter:Encounter
 var encounter_obj:Node
+var room:Room : set = set_room
+var available:bool = false
 
 func init_encounter_node(map_node, ship):
-	print("inited encounter")
+	#print("inited encounter")
 	player_ship = ship
 	map = map_node
 	docking_points = $ShipDockingPoints.get_children()
 	ability_manager = get_tree().get_first_node_in_group("ability_manager")
 	event_manager = get_tree().get_first_node_in_group("event_manager")
 
-func randomize_encounter():
-	var random = RandomNumberGenerator.new()
-	var rand = random.randi_range(0,possible_encounters.size()-1)
-	set_encounter(possible_encounters[rand])
+func set_room(new_data:Room)-> void:
+	room = new_data
+	position = room.position
+	print(position)
 
-func set_encounter(encounter_scene):
-	encounter = encounter_scene
+func set_encounter(encounter_data:Encounter):
+	if encounter_data == null:
+		printerr("No Encounter Data available")
+		return
+	encounter = encounter_data
 	#visuals
 	match type:
 		GlobalEnums.EncounterType.SHOP:
@@ -66,7 +69,7 @@ func end_encounter():
 	type = GlobalEnums.EncounterType.NONE
 	event_manager.encounter_end()
 	map.toggle_map_visible(true)
-	map.set_available_encounters()
+	map.unlock_next_rooms()
 	toggle_button(false)
 	show_button(true)
 	ability_manager.on_encounter_end()
@@ -76,8 +79,6 @@ func end_encounter():
 func activate_encounter():
 	event_manager.encounter_start()
 	load_encounter(encounter)
-	map.current_encounter = self
-	map.toggle_map_visible(false)
 	
 func load_encounter(data):
 	encounter = data
@@ -117,4 +118,5 @@ func _on_button_pressed() -> void:
 	toggle_button(false)
 	move_ship()
 	await player_ship.ship_arrived
+	map.on_encounter_selected(self)
 	activate_encounter()

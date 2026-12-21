@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bhxxkbqqnqxck"]
+
+[ext_resource type="Texture2D" uid="uid://bjjx1b7lsoh1g" path="res://sprites/interface/general/inventory/inventory_scroll_hint.png.png" id="1_jwpxq"]
+
+[node name="Node2D" type="Line2D" unique_id=2129589538]
+texture_repeat = 2
+width = 4.0
+texture = ExtResource("1_jwpxq")
+texture_mode = 1

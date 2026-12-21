@@ -14,13 +14,11 @@ signal ship_arrived
 var start_pos: Vector2
 var destination:Vector2
 var is_moving = false
-var current_pos = 0
 var time_moved:float
 
 func start_moving(dock_pos, encounter_index):
 	start_pos = global_position
 	destination = dock_pos.global_position
-	current_pos = encounter_index
 	time_moved = 0
 	is_moving = true
 

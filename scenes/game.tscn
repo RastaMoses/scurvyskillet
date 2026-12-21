@@ -5,11 +5,11 @@
 [ext_resource type="Script" uid="uid://br1cliqv0rfxo" path="res://scripts/Inventory/card_large_view.gd" id="2_5newe"]
 [ext_resource type="PackedScene" uid="uid://7lxu211xbf4i" path="res://scenes/prefabs/player/inventory_ui_large_view.tscn" id="3_37s47"]
 [ext_resource type="Script" uid="uid://cx3kxlhcjwpki" path="res://scripts/event_manager.gd" id="3_kvpfn"]
-[ext_resource type="PackedScene" uid="uid://d3easqv184mu1" path="res://scenes/maps/start_map.tscn" id="3_rysoc"]
 [ext_resource type="Texture2D" uid="uid://brlwxgegkouv1" path="res://sprites/interface/scenes/decision scene/scene_decision_background_water.png" id="4_bt5mj"]
-[ext_resource type="Script" uid="uid://cmbe0axqvmhhv" path="res://scripts/abilities_manager.gd" id="4_dinhu"]
-[ext_resource type="Script" uid="uid://cd0ktcwpa3fkn" path="res://scripts/sprite_animator.gd" id="5_e1j6l"]
+[ext_resource type="Script" uid="uid://cmbe0axqvmhhv" path="res://scripts/Encounter/Challenge/abilities_manager.gd" id="4_dinhu"]
+[ext_resource type="Script" uid="uid://cd0ktcwpa3fkn" path="res://scripts/Encounter/UI/sprite_animator.gd" id="5_e1j6l"]
 [ext_resource type="PackedScene" uid="uid://ckhln31sq4epk" path="res://scenes/prefabs/player/inventory.tscn" id="5_kvuet"]
+[ext_resource type="PackedScene" uid="uid://b5p50mcr5j4g8" path="res://scenes/maps/map_prefab.tscn" id="7_kvuet"]
 [ext_resource type="PackedScene" uid="uid://bodk7w1csegu4" path="res://scenes/debug/debug_mouse.tscn" id="8_ca42v"]
 [ext_resource type="Script" uid="uid://cf1f8f18wnr6h" path="res://scripts/Ingredients/ingredient_pool.gd" id="9_rysoc"]
 [ext_resource type="Script" uid="uid://dkddv85rtsnj5" path="res://scripts/Debug/debug_inputs.gd" id="12_kvuet"]
@@ -67,9 +67,7 @@ script = ExtResource("5_e1j6l")
 anchors_preset = 0
 mouse_filter = 1
 script = ExtResource("1_0tnpc")
-maps_0 = Array[PackedScene]([ExtResource("3_rysoc")])
-maps_1 = Array[PackedScene]([ExtResource("3_rysoc")])
-maps_2 = Array[PackedScene]([ExtResource("3_rysoc")])
+map = ExtResource("7_kvuet")
 
 [node name="EventManager" type="Node" parent="." unique_id=761654411 groups=["event_manager"]]
 script = ExtResource("3_kvpfn")

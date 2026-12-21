@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://dlg0ek6fn3b75" path="res://sprites/interface/scenes/cooking scene/scene_cooking_pan.png" id="28_fivfm"]
 [ext_resource type="Texture2D" uid="uid://c2gjew2smf8xy" path="res://sprites/interface/scenes/cooking scene/scene_cooking_pan_outline.png" id="29_kwv47"]
 [ext_resource type="Texture2D" uid="uid://bbswptox1co8u" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_sweet.png" id="30_m7klv"]
-[ext_resource type="Script" uid="uid://cd0ktcwpa3fkn" path="res://scripts/sprite_animator.gd" id="31_ro2u2"]
+[ext_resource type="Script" uid="uid://cd0ktcwpa3fkn" path="res://scripts/Encounter/UI/sprite_animator.gd" id="31_ro2u2"]
 [ext_resource type="Texture2D" uid="uid://rw1umk0a0k2u" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_spicy.png" id="33_t1n2v"]
 [ext_resource type="Texture2D" uid="uid://5nacx5h2c6cn" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_hearty.png" id="34_tmb07"]
 [ext_resource type="Texture2D" uid="uid://bm2kxsnrf3sj6" path="res://sprites/interface/scenes/cooking scene/scene_cooking_flavor_fresh.png" id="35_xthvj"]

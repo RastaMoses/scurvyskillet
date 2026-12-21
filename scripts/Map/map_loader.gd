@@ -2,28 +2,12 @@ extends Node
 class_name MapLoader
 
 #PARAMS
-@export_group("Maps Difficulty")
-@export var maps_0:Array[PackedScene]
-@export var maps_1:Array[PackedScene]
-@export var maps_2:Array[PackedScene]
+@export var map:PackedScene
 #CACHED
 @onready var random = RandomNumberGenerator.new()
 
-
 #STATE
 var current_map
-var map_array
-
-func _ready() -> void:
-	map_array = [maps_0,maps_1,maps_2]
-	
-
-func pick_random_map(difficulty):
-	var new_map
-	var maps = map_array[difficulty]
-	var rand = random.randi_range(0,maps.size()-1)
-	new_map = maps[rand]
-	return new_map
 
 func load_map(map):
 	if (get_child_count() != 0):
@@ -36,4 +20,4 @@ func load_map(map):
 
 func start_game():
 	await get_tree().process_frame
-	load_map(pick_random_map(0))
+	load_map(map)
