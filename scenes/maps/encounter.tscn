@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c44450spbnv8f" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_node_water.png" id="7_g1158"]
 [ext_resource type="Texture2D" uid="uid://c6iotdyyvfkra" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_node_island.png" id="8_xcpvw"]
 
-[node name="encounter" type="Control" unique_id=622237046 node_paths=PackedStringArray("visuals", "button", "icon", "disabled_icon", "bg_ocean", "bg_island")]
+[node name="encounter" type="Control" unique_id=1512248979 node_paths=PackedStringArray("visuals", "button", "icon", "disabled_icon", "bg_ocean", "bg_island")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_mwowy")

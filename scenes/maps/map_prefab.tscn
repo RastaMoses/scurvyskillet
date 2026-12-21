@@ -15,11 +15,13 @@ encounter_node_bp = ExtResource("2_edo3c")
 map_line_bp = ExtResource("3_lcys2")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=750441715]
+y_sort_enabled = true
 position = Vector2(232, 712)
 
 [node name="Lines" type="Node2D" parent="Visuals" unique_id=2063816506]
 
 [node name="Encounter" type="Node2D" parent="Visuals" unique_id=1471120262]
+y_sort_enabled = true
 
 [node name="BG" type="Node2D" parent="." unique_id=940460335]
 
@@ -41,7 +43,7 @@ region_rect = Rect2(0, 0, 231.93445, 135)
 
 [node name="PlayerShip" type="Node2D" parent="." unique_id=1335774875]
 y_sort_enabled = true
-position = Vector2(112, 528)
+position = Vector2(-88, 504)
 script = ExtResource("4_evkri")
 move_time = 2.4
 smoothing_curve = -1.725
