@@ -3,10 +3,10 @@ class_name MapGenerator
 
 const X_DIST := 300
 const Y_DIST := 200
-const PLACEMENT_RANDOMNESS := 5
-const FLOORS := 15
-const MAP_WIDTH := 7
-const PATHS := 6
+const PLACEMENT_RANDOMNESS := 60
+const FLOORS := 11
+const MAP_WIDTH := 4
+const PATHS := 3
 const DECISION_ENCOUNTER_WEIGHT := 10
 const SHOP_ENCOUNTER_WEIGHT := 2.5
 const CHALLENGE_ENCOUNTER_WEIGHT := 2.5
@@ -55,14 +55,14 @@ func _generate_initial_grid() -> Array[Array]:
 		for j in MAP_WIDTH:
 			var current_room := Room.new()
 			var offset := Vector2(randf(), randf()) * PLACEMENT_RANDOMNESS
-			current_room.position = Vector2(j * X_DIST, i * -Y_DIST) #* offset
+			current_room.position = Vector2(i * X_DIST, j * -Y_DIST) + offset
 			current_room.row = i
 			current_room.column = j
 			current_room.next_rooms = []
 			
 			#Boss Room has a non-random Y
 			if i == FLOORS -1:
-				current_room.position.y = (i+1) * -Y_DIST
+				current_room.position.x = (i+1) * X_DIST
 				
 			adjacent_rooms.append(current_room)
 		result.append(adjacent_rooms)

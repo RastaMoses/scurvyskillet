@@ -1,7 +1,7 @@
 class_name Map
 extends Node2D
 #CONSTS
-const SCROLL_SPEED := 20
+const SCROLL_SPEED := 120
 #PARAMS
 @export var encounter_node_bp:PackedScene
 @export var map_line_bp:PackedScene
@@ -52,12 +52,12 @@ func init():
 func _input(event: InputEvent) -> void:
 	if !can_scroll:
 		return
-	if event.is_action_pressed("scroll_up"):
+	if event.is_action_pressed("scroll_down"):
 		camera.position.x += SCROLL_SPEED
-	elif event.is_action_pressed("scroll_down"):
+	elif event.is_action_pressed("scroll_up"):
 		camera.position.x -= SCROLL_SPEED
 	
-	camera.position.x = clamp(camera.position.x, camera_edge_x, 0)
+	camera.position.x = clamp(camera.position.x, 0, 1808.0)
 	var raw_position: Vector2 = camera.global_position 
 	# Snap to multiples of your chosen pixel size
 	camera.global_position = Vector2(
@@ -82,9 +82,9 @@ func create_map() -> void:
 	var middle := floori(MapGenerator.MAP_WIDTH * 0.5)
 	_spawn_room(map_data[MapGenerator.FLOORS - 1][middle])
 	
-	var map_width_pixels := MapGenerator.Y_DIST * (MapGenerator.MAP_WIDTH - 1)
-	visuals.position.y = (get_viewport_rect().size.y - map_width_pixels) / 2
-	visuals.position.x = get_viewport_rect().size.x / 2
+	#var map_width_pixels := MapGenerator.Y_DIST * (MapGenerator.MAP_WIDTH - 1)
+	#visuals.position.y = (get_viewport_rect().size.y - map_width_pixels) / 2
+	#visuals.position.x = get_viewport_rect().size.x / 2
 
 func unlock_floor(which_floor:int = floors_climbed) -> void:
 	for map_encounter:MapEncounter in encounter.get_children():

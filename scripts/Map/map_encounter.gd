@@ -38,7 +38,12 @@ func init_encounter_node(map_node, ship):
 func set_room(new_data:Room)-> void:
 	room = new_data
 	position = room.position
-	print(position)
+	var raw_position: Vector2 = global_position 
+	# Snap to multiples of your chosen pixel size
+	global_position = Vector2(
+		round(raw_position.x / 8) * 8,
+		round(raw_position.y / 8) * 8
+	)
 
 func set_encounter(encounter_data:Encounter):
 	if encounter_data == null:
