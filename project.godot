@@ -35,6 +35,7 @@ combination_manager=""
 challenge=""
 reward_screen=""
 map=""
+encounter_pool=""
 
 [gui]
 

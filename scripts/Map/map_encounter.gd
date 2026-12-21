@@ -34,6 +34,7 @@ func init_encounter_node(map_node, ship):
 	docking_points = $ShipDockingPoints.get_children()
 	ability_manager = get_tree().get_first_node_in_group("ability_manager")
 	event_manager = get_tree().get_first_node_in_group("event_manager")
+	toggle_button(false)
 
 func set_room(new_data:Room)-> void:
 	room = new_data
@@ -51,18 +52,23 @@ func set_encounter(encounter_data:Encounter):
 		return
 	encounter = encounter_data
 	#visuals
-	match type:
+	match encounter.type:
 		GlobalEnums.EncounterType.SHOP:
 			icon.texture = icons[0]
+			disabled_icon.texture = icons[0]
 		GlobalEnums.EncounterType.DECISION:
 			icon.texture = icons[1]
+			disabled_icon.texture = icons[1]
 		GlobalEnums.EncounterType.CHALLENGE:
 			icon.texture = icons[2]
+			disabled_icon.texture = icons[2]
 		GlobalEnums.EncounterType.BOSS:
 			icon.texture = icons[3]
+			disabled_icon.texture = icons[3]
 		GlobalEnums.EncounterType.NONE:
 			icon.texture = null
-	match bg_type:
+			disabled_icon.texture = null
+	match encounter.terrain:
 		GlobalEnums.EncounterTerrain.OCEAN:
 			bg_ocean.visible = true
 			bg_island.visible = false
@@ -91,7 +97,6 @@ func load_encounter(data):
 		encounter_obj.queue_free()
 	encounter_obj = encounter.instantiate()
 	add_child(encounter_obj)
-	set_encounter(encounter)
 	encounter_obj.global_position = Vector2.ZERO
 	encounter_obj.start()
 	show_button(false)
@@ -120,8 +125,9 @@ func toggle_visuals(value):
 	visuals.visible = value
 
 func _on_button_pressed() -> void:
-	toggle_button(false)
-	move_ship()
-	await player_ship.ship_arrived
-	map.on_encounter_selected(self)
-	activate_encounter()
+	if available:
+		toggle_button(false)
+		move_ship()
+		await player_ship.ship_arrived
+		map.on_encounter_selected(self)
+		activate_encounter()

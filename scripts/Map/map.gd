@@ -5,8 +5,7 @@ const SCROLL_SPEED := 120
 #PARAMS
 @export var encounter_node_bp:PackedScene
 @export var map_line_bp:PackedScene
-var encounter_nodes: Array[MapEncounter]
-@export var map_difficulty:int
+@export var map_difficulty:int = 0
 #CACHED COMPS
 var map_bg
 var map_loader
@@ -17,6 +16,7 @@ var visuals:Node2D
 var lines:Node2D
 var camera:Camera2D
 var encounter:Node2D
+var encounter_pool:EncounterPool
 
 #STATE
 var current_encounter:MapEncounter
@@ -32,22 +32,18 @@ func init():
 	ship = $PlayerShip
 	map_generator = $MapGenerator
 	event_manager = get_tree().get_first_node_in_group("event_manager")
+	encounter_pool = get_tree().get_first_node_in_group("encounter_pool")
 	visuals = $Visuals
 	lines = $Visuals/Lines
 	camera = $Camera2D
 	encounter = $Visuals/Encounter
-	
-	for i in encounter_nodes:
-		i.init_encounter_node(self, ship)
-	
 	
 	event_manager.large_view_toggled.connect(toggle_large_view)
 	event_manager.big_inventory_toggled.connect(toggle_large_view)
 	
 	camera_edge_x = MapGenerator.X_DIST * (MapGenerator.FLOORS - 1)
 	
-	populate_map()
-	unlock_floor(0)
+	
 
 func _input(event: InputEvent) -> void:
 	if !can_scroll:
@@ -66,10 +62,13 @@ func _input(event: InputEvent) -> void:
 	)
 	
 
-func populate_map():
+func populate_map(difficulty:int):
+	map_difficulty = difficulty
 	floors_climbed = 0
 	map_data = map_generator.generate_map()
 	create_map()
+	populate_encounters()
+	unlock_floor(0)
 	
 
 func create_map() -> void:
@@ -90,19 +89,23 @@ func unlock_floor(which_floor:int = floors_climbed) -> void:
 	for map_encounter:MapEncounter in encounter.get_children():
 		if map_encounter.room.row == which_floor:
 			map_encounter.available = true
+	toggle_disabled_buttons(true)
 
 func unlock_next_rooms() -> void:
 	for map_encounter:MapEncounter in encounter.get_children():
 		if last_room.next_rooms.has(map_encounter.room):
 			map_encounter.available = true
+	toggle_disabled_buttons(true)
 
 func _spawn_room(room:Room) -> void:
 	var new_map_encounter:MapEncounter = encounter_node_bp.instantiate() as MapEncounter
 	encounter.add_child(new_map_encounter)
 	new_map_encounter.room = room
 	new_map_encounter.init_encounter_node(self, ship)
+	
 	_connect_lines(room)
 	
+
 func _connect_lines(room:Room) -> void:
 	if room.next_rooms.is_empty():
 		return
@@ -112,32 +115,38 @@ func _connect_lines(room:Room) -> void:
 		new_map_line.add_point(next.position)
 		lines.add_child(new_map_line)
 
-func on_encounter_selected(encounter:MapEncounter) -> void:
+func populate_encounters():
+	var encounter_on_map:Array[Encounter] = []
 	for map_encounter:MapEncounter in encounter.get_children():
-		if map_encounter.room.row == encounter.room.row:
+		var new_encounter := encounter_pool.get_random_encounter(map_encounter.room.type, map_difficulty, encounter_on_map)
+		if new_encounter != null:
+			map_encounter.set_encounter(new_encounter)
+			print("Encounter Found")
+			if encounter_on_map.count(new_encounter) >= new_encounter.per_map_possible - 1:
+				encounter_on_map.append(new_encounter)
+
+func on_encounter_selected(selected:MapEncounter) -> void:
+	for map_encounter:MapEncounter in encounter.get_children():
+		if map_encounter.room.row == selected.room.row:
 			map_encounter.available = false
 	
-	current_encounter = encounter
-	last_room = encounter.room
+	current_encounter = selected
+	last_room = selected.room
 	floors_climbed += 1
 	toggle_map_visible(false)
+	unlock_next_rooms()
 
 func toggle_map_visible(value):
 	can_scroll = value
 	map_bg.visible = value
 	ship.toggle_ship_visible(value)
 	camera.enabled = value
-	for i in encounter_nodes:
-		if i != encounter_nodes[floors_climbed]:
-			i.toggle_visuals(value)
-			i.visible = value
-		else:
-			i.toggle_visuals(value)
+	visible = value
 
 func toggle_large_view(value):
 	toggle_disabled_buttons(!value)
 
 func toggle_disabled_buttons(value):
-	for i in encounter_nodes:
+	for i:MapEncounter in encounter.get_children():
 		if i.available:
 			i.toggle_button(value)

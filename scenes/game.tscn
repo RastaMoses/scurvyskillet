@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ckhln31sq4epk" path="res://scenes/prefabs/player/inventory.tscn" id="5_kvuet"]
 [ext_resource type="PackedScene" uid="uid://b5p50mcr5j4g8" path="res://scenes/maps/map_prefab.tscn" id="7_kvuet"]
 [ext_resource type="PackedScene" uid="uid://bodk7w1csegu4" path="res://scenes/debug/debug_mouse.tscn" id="8_ca42v"]
+[ext_resource type="Script" uid="uid://cnk0o5503ufhf" path="res://scripts/Map/encounter_pool.gd" id="8_v2yb1"]
 [ext_resource type="Script" uid="uid://bpwobmfvw2k0m" path="res://scripts/Map/reward_screen.gd" id="8_wljb1"]
 [ext_resource type="Script" uid="uid://cf1f8f18wnr6h" path="res://scripts/Ingredients/ingredient_pool.gd" id="9_rysoc"]
 [ext_resource type="PackedScene" uid="uid://cdw7hbkfud23p" path="res://scenes/prefabs/player/reward_slot.tscn" id="9_v2yb1"]
@@ -59,6 +60,9 @@ player = NodePath("../CanvasLayer/Player/Inventory")
 
 [node name="IngredientPool" type="Node" parent="." unique_id=1772734839 groups=["ingredient_pool"]]
 script = ExtResource("9_rysoc")
+
+[node name="EncounterPool" type="Node" parent="." unique_id=1905155621 groups=["encounter_pool"]]
+script = ExtResource("8_v2yb1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=993030498]
 
