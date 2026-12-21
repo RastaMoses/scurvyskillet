@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShopEncounter" format=3 uid="uid://b22l6oyv8xsmi"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_uwe74"]
+[ext_resource type="Script" uid="uid://c3snvtlhqtb2h" path="res://scripts/resources/shop_encounter.gd" id="2_73xl8"]
+
+[resource]
+script = ExtResource("2_73xl8")
+terrain = 1
+type = 1
+per_map_possible = 3
+metadata/_custom_type_script = "uid://c3snvtlhqtb2h"

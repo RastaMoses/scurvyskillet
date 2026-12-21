@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ChallengeEncounter" format=3 uid="uid://b1dusjswb1wd4"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_0nwqs"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_vohja"]
+[ext_resource type="Script" uid="uid://teqw8ysnbx68" path="res://scripts/resources/challenge_encounter.gd" id="3_u6i4w"]
+
+[resource]
+script = ExtResource("3_u6i4w")
+description_title = "TestChallenge"
+type = 3
+metadata/_custom_type_script = "uid://teqw8ysnbx68"

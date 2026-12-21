@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d3m0xjawxe0cp"]
 
 [ext_resource type="Script" uid="uid://ofgnbg5roiqb" path="res://scripts/Map/map_encounter.gd" id="1_mwowy"]
-[ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/prefabs/decision_prefab.tscn" id="2_fh2jv"]
 [ext_resource type="Texture2D" uid="uid://cduvpwmmsdv3t" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_shop.png" id="3_vmpao"]
 [ext_resource type="Texture2D" uid="uid://cycegch31ldia" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_event.png" id="4_nbxj8"]
 [ext_resource type="Texture2D" uid="uid://d3chqq8ld7ywb" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_challenge.png" id="5_g1158"]
@@ -13,8 +12,6 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_mwowy")
-possible_encounters = Array[PackedScene]([ExtResource("2_fh2jv")])
-destinations = Array[int]([1, 2])
 icons = Array[Texture]([ExtResource("3_vmpao"), ExtResource("4_nbxj8"), ExtResource("5_g1158"), ExtResource("6_xcpvw")])
 visuals = NodePath("Visuals")
 button = NodePath("Visuals/Button")

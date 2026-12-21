@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b5p50mcr5j4g8"]
+
+[ext_resource type="Script" uid="uid://cqbk4mjb6vddi" path="res://scripts/Map/map.gd" id="1_evkri"]
+[ext_resource type="PackedScene" uid="uid://d3m0xjawxe0cp" path="res://scenes/maps/encounter.tscn" id="2_edo3c"]
+[ext_resource type="Texture2D" uid="uid://cqbdqqn74o4ke" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_background.png" id="2_fd86p"]
+[ext_resource type="PackedScene" uid="uid://bhxxkbqqnqxck" path="res://scenes/maps/map_line.tscn" id="3_lcys2"]
+[ext_resource type="Texture2D" uid="uid://oi2g7kkk006h" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_boat.png" id="4_2jk3u"]
+[ext_resource type="Script" uid="uid://dd6rhp5q4wtuh" path="res://scripts/Map/ship_mover.gd" id="4_evkri"]
+[ext_resource type="Script" uid="uid://cearry5ki0l0u" path="res://scripts/Map/map_generator.gd" id="25_7tmnw"]
+
+[node name="Map" type="Node2D" unique_id=1830753510 groups=["map"]]
+y_sort_enabled = true
+script = ExtResource("1_evkri")
+encounter_node_bp = ExtResource("2_edo3c")
+map_line_bp = ExtResource("3_lcys2")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=750441715]
+position = Vector2(232, 712)
+
+[node name="Lines" type="Node2D" parent="Visuals" unique_id=2063816506]
+
+[node name="Encounter" type="Node2D" parent="Visuals" unique_id=1471120262]
+
+[node name="BG" type="Node2D" parent="." unique_id=940460335]
+
+[node name="BG" type="Sprite2D" parent="BG" unique_id=496637297]
+z_index = -1
+scale = Vector2(8, 8)
+texture = ExtResource("2_fd86p")
+centered = false
+
+[node name="BG2" type="Sprite2D" parent="BG" unique_id=189169554]
+z_index = -1
+position = Vector2(1872, 0)
+scale = Vector2(8, 8)
+texture = ExtResource("2_fd86p")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 231.93445, 135)
+
+[node name="PlayerShip" type="Node2D" parent="." unique_id=1335774875]
+y_sort_enabled = true
+position = Vector2(112, 528)
+script = ExtResource("4_evkri")
+move_time = 2.4
+smoothing_curve = -1.725
+
+[node name="Visuals" type="Node2D" parent="PlayerShip" unique_id=1175985895]
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerShip/Visuals" unique_id=1966297454]
+y_sort_enabled = true
+scale = Vector2(8, 8)
+texture = ExtResource("4_2jk3u")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1670340597]
+offset = Vector2(960, 540)
+
+[node name="MapGenerator" type="Node" parent="." unique_id=1849321300]
+script = ExtResource("25_7tmnw")
