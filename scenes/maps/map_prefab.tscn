@@ -14,6 +14,13 @@ script = ExtResource("1_evkri")
 encounter_node_bp = ExtResource("2_edo3c")
 map_line_bp = ExtResource("3_lcys2")
 
+[node name="ScrollMouseArea" type="Control" parent="." unique_id=875853946]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 3720.0
+offset_bottom = 849.4059
+mouse_filter = 1
+
 [node name="Visuals" type="Node2D" parent="." unique_id=750441715]
 y_sort_enabled = true
 position = Vector2(232, 712)
@@ -60,3 +67,6 @@ offset = Vector2(960, 540)
 
 [node name="MapGenerator" type="Node" parent="." unique_id=1849321300]
 script = ExtResource("25_7tmnw")
+
+[connection signal="mouse_entered" from="ScrollMouseArea" to="." method="_on_scroll_mouse_area_mouse_entered"]
+[connection signal="mouse_exited" from="ScrollMouseArea" to="." method="_on_scroll_mouse_area_mouse_exited"]

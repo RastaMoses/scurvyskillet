@@ -121,7 +121,6 @@ func populate_encounters():
 		var new_encounter := encounter_pool.get_random_encounter(map_encounter.room.type, map_difficulty, encounter_on_map)
 		if new_encounter != null:
 			map_encounter.set_encounter(new_encounter)
-			print("Encounter Found")
 			if encounter_on_map.count(new_encounter) >= new_encounter.per_map_possible - 1:
 				encounter_on_map.append(new_encounter)
 
@@ -150,3 +149,11 @@ func toggle_disabled_buttons(value):
 	for i:MapEncounter in encounter.get_children():
 		if i.available:
 			i.toggle_button(value)
+
+
+func _on_scroll_mouse_area_mouse_entered() -> void:
+	can_scroll = true
+
+
+func _on_scroll_mouse_area_mouse_exited() -> void:
+	can_scroll = false

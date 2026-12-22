@@ -1,25 +1,5 @@
 [gd_scene format=3 uid="uid://d3easqv184mu1"]
 
 [ext_resource type="PackedScene" uid="uid://b5p50mcr5j4g8" path="res://scenes/maps/map_prefab.tscn" id="1_5vbx6"]
-[ext_resource type="PackedScene" uid="uid://d3m0xjawxe0cp" path="res://scenes/maps/encounter.tscn" id="2_p6csh"]
-[ext_resource type="Script" uid="uid://byhfemuldhhp3" path="res://scripts/resources/encounter.gd" id="3_pp0bg"]
 
 [node name="Map" unique_id=1839841650 instance=ExtResource("1_5vbx6")]
-
-[node name="Encounter#4" parent="." index="4" unique_id=1721472287 instance=ExtResource("2_p6csh")]
-offset_left = 1270.0
-offset_top = 511.0
-offset_right = 1270.0
-offset_bottom = 511.0
-possible_encounters = Array[ExtResource("3_pp0bg")]([])
-destinations = Array[int]([5])
-type = 3
-
-[node name="Encounter#5" parent="." index="5" unique_id=2306135 instance=ExtResource("2_p6csh")]
-offset_left = 1629.0
-offset_top = 395.0
-offset_right = 1629.0
-offset_bottom = 395.0
-possible_encounters = Array[ExtResource("3_pp0bg")]([])
-destinations = Array[ExtResource("3_pp0bg")]([])
-type = 1
