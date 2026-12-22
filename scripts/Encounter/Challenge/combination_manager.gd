@@ -99,7 +99,7 @@ func check_combinations():
 	if carnivorous:
 		set_comb_active("Carnivorous")
 	
-		#Deep Fried
+	#Deep Fried
 	var deep_fried_cards = dish.get_cards_with_tags([GlobalEnums.Tags.MEAT,GlobalEnums.Tags.FISH, 
 	GlobalEnums.Tags.MONSTER, GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.VEGETABLE])
 	var deep_oil_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.OIL)
@@ -122,6 +122,10 @@ func check_combinations():
 	#Fruitarian
 	if (dish.get_cards_with_tags([GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.LEAF, GlobalEnums.Tags.GRAINS,GlobalEnums.Tags.VEGETABLE]).size() == dish.current_cards.size()):
 		set_comb_active("Fruitarian")
+	
+	#Hunger For More
+	if dish.get_all_cards_with_tag(GlobalEnums.Tags.MONSTER).size() >= 5:
+		set_comb_active("Hunger For More")
 	
 	#Overseasoned
 	var spice_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.SPICE)
@@ -338,7 +342,20 @@ func check_combinations():
 			var beefw_cards = [dish.current_cards[meat_index], dish.current_cards[vegetable_index], dish.current_cards[spice_index], dish.current_cards[pastry_index]]
 			set_comb_active("Beef Wellington", beefw_cards)
 			
-
+	#Lasagna
+	var lasagna_pasta_cards = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Pasta"))
+	if lasagna_pasta_cards.size() >= 3:
+		var pasta_indexes = dish.get_indexes_of_ingredient(item_pool.get_ingredient_by_name("Pasta"))
+		for i in pasta_indexes.size():
+			#Check for at least 1 gap between the pasta indexes
+			if i + 2 < pasta_indexes.size(): #only run this if there are still two more pastas with higher indexes
+				if pasta_indexes[i] + 1 < pasta_indexes[i+1] and pasta_indexes[i+1] + 1 < pasta_indexes[i+2]:
+					var lasagna_cards:Array[Card]
+					for j in range(pasta_indexes[i+2]-pasta_indexes[i]):
+						lasagna_cards.append(dish.current_cards[pasta_indexes[i] + j])
+					set_comb_active("Lasagna", lasagna_cards)
+					break
+					
 #endregion
 
 #region Other Combinations
@@ -489,6 +506,18 @@ func activate_effects(combination:Combination):
 					most_duplicates = card_duplicates
 			for i in most_duplicates.size():
 				mult_nutrition.append(0.9)
+		"Hunger For More":
+			for i in 3:
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+			for card:Card in player.current_cards:
+				if (card.committed_stats.tags.has(GlobalEnums.Tags.MEAT) or
+				card.committed_stats.tags.has(GlobalEnums.Tags.MONSTER) or
+				card.committed_stats.tags.has(GlobalEnums.Tags.FISH) or
+				card.committed_stats.tags.has(GlobalEnums.Tags.EGG) or
+				card.committed_stats.tags.has(GlobalEnums.Tags.LEFTOVERS)):
+					card.committed_stats.nutrition += 1
+				else:
+					card.committed_stats.nutrition -= 1
 		"Lacking":
 			mult_nutrition.append(float(2.0/3.0))
 		"Overseasoned":
@@ -577,10 +606,19 @@ func activate_effects(combination:Combination):
 			add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Sourdough Rising":
 			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
-
 	#endregion
 	
-
+	#region Effects Based on other Effects
+	#Effects based on other combination effects
+	#NEED TO BE LAST
+		"Lasagna":
+			var all_reward_ingredients:Array[Ingredient]
+			for combination_ingredients in reward_ingredients:
+				all_reward_ingredients.append_array(reward_ingredients[combination_ingredients])
+			add_ingredients_to_player(all_reward_ingredients, combination)
+	
+	#endregion
+	
 func apply_multipliers():
 	for flavour in GlobalEnums.Flavour:
 		if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:

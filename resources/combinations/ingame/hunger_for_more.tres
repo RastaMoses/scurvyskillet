@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dnt86ooo5vceb"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_62bsx"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_21faa"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_m4t72"]
+
+[sub_resource type="Resource" id="Resource_m4t72"]
+script = ExtResource("1_62bsx")
+tags = Array[int]([9])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("2_21faa")
+name = "Hunger For More"
+description = "5 Monster used: Create 3 Monster and all Meat, Monster, Fish, Egg and Leftovers in Inventory get [+1] Nutrition, all others gain [-1] Nutrition"
+requirements = Array[int]([2, 1])
+rarity = 2
+combination_group = 1
+rarity_exclusive = true
+types = Array[int]([0, 1, 2])
+create_queries = Array[ExtResource("1_62bsx")]([SubResource("Resource_m4t72")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

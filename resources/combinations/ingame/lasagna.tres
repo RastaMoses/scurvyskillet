@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://y5t42j0fsujm"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_mp5wx"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_ssxrn"]
+
+[resource]
+script = ExtResource("2_ssxrn")
+name = "Lasagna"
+description = "3 Pasta with any amount of other Ingredients inbetween them: Double all Recipe reward Ingredients"
+requirements = Array[int]([1, 4, 5])
+rarity = 3
+types = Array[int]([2])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

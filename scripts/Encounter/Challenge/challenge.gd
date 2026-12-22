@@ -101,7 +101,6 @@ func on_success():
 	reward_next_encounter = resource.s_next_encounter
 	reward_specific_ingredients = resource.s_specific_ingredients
 	reward_random_ingredients = resource.s_random_ingredients
-	end()
 
 func on_partial():
 	reward_title = resource.partial_title
@@ -111,7 +110,6 @@ func on_partial():
 	reward_next_encounter = resource.p_next_encounter
 	reward_specific_ingredients = resource.p_specific_ingredients
 	reward_random_ingredients = resource.p_random_ingredients
-	end()
 
 func on_failure():
 	reward_title = resource.failure_title
@@ -121,6 +119,5 @@ func on_failure():
 	reward_next_encounter = resource.f_next_encounter
 	reward_specific_ingredients = resource.f_specific_ingredients
 	reward_random_ingredients = resource.f_random_ingredients
-	end()
 	
 #endregion

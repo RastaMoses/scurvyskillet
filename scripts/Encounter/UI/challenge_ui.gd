@@ -66,11 +66,11 @@ func _ready() -> void:
 	inventory_display.visible= false
 #region Challenge
 func update_requirement_stats(dish:Dish = challenge.current_dish):
-	required_stats.update_flavours(challenge.req_flavours,true)
-	required_stats.update_nutrition(challenge.req_nutrition,true)
-	for flavour in challenge.req_flavours:
-		if challenge.req_flavours[flavour] <= dish.flavours[flavour]:
-			required_stats.update_single_flavour(flavour, challenge.req_flavours[flavour],true, true)
+	required_stats.update_flavours(challenge.resource.req_flavours,true)
+	required_stats.update_nutrition(challenge.resource.req_nutrition,true)
+	for flavour in challenge.resource.req_flavours:
+		if challenge.resource.req_flavours[flavour] <= dish.flavours[flavour]:
+			required_stats.update_single_flavour(flavour, challenge.resource.req_flavours[flavour],true, true)
 #endregion
 #region Animations
 func animate_plates(nutrition):
@@ -115,6 +115,8 @@ func toggle_result_screen(value):
 	result_active = value
 	toggle_result_panel(value)
 	toggle_result_buttons(not value)
+	reset_button.toggle_disabled(value)
+	finish_dish_button.toggle_disabled(value)
 	toggle_mouse_filter(drop_area, not value)
 	toggle_mouse_filter(reset_button, not value)
 	toggle_mouse_filter(finish_dish_button, not value)

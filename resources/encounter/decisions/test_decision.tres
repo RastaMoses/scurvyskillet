@@ -7,17 +7,25 @@
 [ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="4_6330t"]
 [ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="5_cv45f"]
 [ext_resource type="Resource" uid="uid://b22l6oyv8xsmi" path="res://resources/encounter/shops/test_shop.tres" id="6_g6o71"]
+[ext_resource type="Resource" uid="uid://b1dusjswb1wd4" path="res://resources/encounter/challenges/test_challenge.tres" id="7_6330t"]
 
 [sub_resource type="Resource" id="Resource_dc8fr"]
 script = ExtResource("1_2dkc4")
+button_text = "SHOP"
 r_money = 10
 random_queries = Array[ExtResource("2_rajhr")]([ExtResource("3_g6o71")])
 new_encounter = ExtResource("6_g6o71")
 metadata/_custom_type_script = "uid://8hb018l0817m"
 
+[sub_resource type="Resource" id="Resource_lt0me"]
+script = ExtResource("1_2dkc4")
+button_text = "CHALLENGE"
+new_encounter = ExtResource("7_6330t")
+metadata/_custom_type_script = "uid://8hb018l0817m"
+
 [resource]
 script = ExtResource("2_atui1")
-choices = Array[ExtResource("1_2dkc4")]([SubResource("Resource_dc8fr")])
+choices = Array[ExtResource("1_2dkc4")]([SubResource("Resource_dc8fr"), SubResource("Resource_lt0me")])
 type = 2
 per_map_possible = 40
 next_encounter = ExtResource("6_g6o71")
