@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://qr80no7e2v0w"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_5g1wt"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_d8ew3"]
+
+[resource]
+script = ExtResource("2_d8ew3")
+name = "Roast"
+description = "The highest Nutrition Ingredient is a Meat: [+5%] for each Flavour and Nutrition times the Meats Stats"
+requirements = Array[int]([2, 8])
+rarity = 1
+types = Array[int]([0])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

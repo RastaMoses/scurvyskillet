@@ -78,6 +78,37 @@ func check_combinations():
 	and fruit_cards.size() >= 3):
 		set_comb_active("Jam", [fruit_cards])
 	
+	#Overabundance
+	if dish.nutrition >= floori(challenge.resource.req_nutrition * 1.5):
+		set_comb_active("Overabundance")
+	
+	#Roast
+	var roast_card:Card = null
+	var highest_nutrition:int = -5
+	for card in dish.current_cards:
+		if card.committed_stats.nutrition >= highest_nutrition:
+			highest_nutrition = card.committed_stats.nutrition
+			if card.committed_stats.tags.has(GlobalEnums.Tags.MEAT):
+				if card.committed_stats.nutrition > highest_nutrition:
+					roast_card = card
+				elif card.committed_stats.nutrition == highest_nutrition:
+					if roast_card != null:
+						#Take larger flavour meat as roast
+						var new_card_flavour_sum:int = 0
+						var roast_card_flavour_sum:int = 0
+						for flavour in GlobalEnums.Flavour:
+							new_card_flavour_sum += card.committed_stats.flavours[flavour]
+							roast_card_flavour_sum += roast_card.committed_stats.flavours[flavour]
+						if new_card_flavour_sum > roast_card_flavour_sum:
+							roast_card = card
+					else:
+						roast_card = card
+			else:
+				if card.committed_stats.nutrition > roast_card.committed_stats.nutrition:
+					roast_card = null
+	if roast_card != null:
+		set_comb_active("Roast", [roast_card])
+	
 	#Scoville Hell
 	if dish.flavours[GlobalEnums.Flavour.SPICY] > dish.flavours[GlobalEnums.Flavour.FRESH] + dish.flavours[GlobalEnums.Flavour.HEARTY] + dish.flavours[GlobalEnums.Flavour.SWEET]:
 		set_comb_active("Scoville Hell")
@@ -135,6 +166,10 @@ func check_combinations():
 	#Parfait
 	if (dish.can_cover_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.FRUIT])):
 		set_comb_active("Parfait", [dish.get_all_cards_with_tag(GlobalEnums.Tags.GRAINS),dish.get_all_cards_with_tag(GlobalEnums.Tags.DAIRY), dish.get_all_cards_with_tag(GlobalEnums.Tags.FRUIT)])
+	
+	#Pescatarian
+	if dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.MONSTER]).size() == 0:
+		set_comb_active("Pescatarian")
 	
 	#Pure
 	for tag in dish.get_tags_in_inventory():
@@ -464,6 +499,14 @@ func activate_effects(combination:Combination):
 					mult_flavours[GlobalEnums.Flavour[flavour]].append(1.3)
 		"Quishe":
 			mult_nutrition.append(2.0)
+		"Roast":
+			for card:Card in active_combinations[combination]:
+				for flavour in GlobalEnums.Flavour:
+					for i in card.committed_stats.flavours[flavour]:
+						mult_flavours[flavour].append(1.05)
+				for i in card.committed_stats.nutrition:
+					mult_nutrition.append(1.05)
+				
 		"Salad":
 			mult_flavours[GlobalEnums.Flavour.FRESH].append(1.3)
 		"Sushi":
@@ -599,6 +642,16 @@ func activate_effects(combination:Combination):
 				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Mayan Hot Cocoa":
 			add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
+		"Overabundance":
+			for i in 3:
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		"Pescatarian":
+			var leftover:Ingredient = item_pool.get_random_ingredient(combination.create_queries[0])
+			var overflow:int = 0
+			while leftover.tags.has(GlobalEnums.Tags.MEAT) and overflow < 30:
+				leftover = item_pool.get_random_ingredient(combination.create_queries[0])
+				overflow += 1
+			add_ingredients_to_player([leftover], combination)
 		"Reinheitsgebot":
 			for i in 3:
 				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
