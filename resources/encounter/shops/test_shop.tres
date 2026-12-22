@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_uwe74"]
 [ext_resource type="Script" uid="uid://c3snvtlhqtb2h" path="res://scripts/resources/shop_encounter.gd" id="2_73xl8"]
+[ext_resource type="Resource" uid="uid://dry0q33kxyyqx" path="res://resources/ingredient_queries/any_common.tres" id="2_spqme"]
 
 [resource]
 script = ExtResource("2_73xl8")
+button_item_queries = Array[ExtResource("1_uwe74")]([ExtResource("2_spqme"), ExtResource("2_spqme"), ExtResource("2_spqme"), ExtResource("2_spqme"), ExtResource("2_spqme"), ExtResource("2_spqme"), ExtResource("2_spqme")])
 terrain = 1
 type = 1
 per_map_possible = 3

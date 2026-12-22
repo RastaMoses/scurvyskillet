@@ -45,7 +45,9 @@ func complete():
 	#update reward screen
 	set_rewards()
 	var reward_screen:RewardScreen = get_tree().get_first_node_in_group("reward_screen")
-	reward_screen.start(choice_resource.title,choice_resource.description,choice_resource.reward_money,choice_resource.reward_morale,choice_resource.add_ingredients,remove_cards,{},{},{},{},choice_resource.new_encounter)
+	reward_screen.start(choice_resource.title,choice_resource.description,
+	choice_resource.r_money,choice_resource.r_morale,add_ingredients,
+	remove_cards,{},{},{},{},choice_resource.new_encounter)
 	end()
 
 #endregion
@@ -116,7 +118,7 @@ func set_rewards():
 		add_ingredients.append(item_pool.get_random_ingredient(query))
 	for i in choice_resource.specific_ingredients:
 		add_ingredients.append(i)
-	for i in choice_resource.randomIngredients:
+	for i in choice_resource.random_ingredients:
 		var rand_index = random.randi_range(0,player_inventory.current_cards.size()-1)
 		remove_cards.append(player_inventory.current_cards[rand_index])
 
@@ -127,7 +129,7 @@ func check_button_available():
 	if player_inventory.current_money < choice_resource.c_money or player_inventory.current_morale < choice_resource.c_morale:
 		disable_button()
 		return
-	if player_inventory.current_cards.size() < choice_resource.randomIngredients:
+	if player_inventory.current_cards.size() < choice_resource.random_ingredients:
 		disable_button()
 		return
 	if choice_resource.drop_ingredients:

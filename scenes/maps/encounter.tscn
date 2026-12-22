@@ -4,8 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://cduvpwmmsdv3t" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_shop.png" id="3_vmpao"]
 [ext_resource type="Texture2D" uid="uid://cycegch31ldia" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_event.png" id="4_nbxj8"]
 [ext_resource type="Texture2D" uid="uid://d3chqq8ld7ywb" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_challenge.png" id="5_g1158"]
+[ext_resource type="PackedScene" uid="uid://dppkgemxlgehl" path="res://scenes/encounter/shop_sample.tscn" id="6_en2lq"]
 [ext_resource type="Texture2D" uid="uid://00sud1flsvmj" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_encounter_boss.png" id="6_xcpvw"]
+[ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/encounter/decision_prefab.tscn" id="7_6bj8l"]
 [ext_resource type="Texture2D" uid="uid://c44450spbnv8f" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_node_water.png" id="7_g1158"]
+[ext_resource type="PackedScene" uid="uid://hr6aybbol4hn" path="res://scenes/encounter/challenge_sample.tscn" id="8_ao7d3"]
 [ext_resource type="Texture2D" uid="uid://c6iotdyyvfkra" path="res://sprites/interface/scenes/worldmap scene/scene_worldmap_node_island.png" id="8_xcpvw"]
 
 [node name="encounter" type="Control" unique_id=1512248979 node_paths=PackedStringArray("visuals", "button", "icon", "disabled_icon", "bg_ocean", "bg_island")]
@@ -19,6 +22,12 @@ icon = NodePath("Visuals/Icon")
 disabled_icon = NodePath("Visuals/IconDisabled")
 bg_ocean = NodePath("Visuals/BG/Water")
 bg_island = NodePath("Visuals/BG/Island")
+scenes = Dictionary[int, PackedScene]({
+1: ExtResource("6_en2lq"),
+2: ExtResource("7_6bj8l"),
+3: ExtResource("8_ao7d3"),
+4: ExtResource("8_ao7d3")
+})
 
 [node name="Visuals" type="Control" parent="." unique_id=1012908620]
 anchors_preset = 0

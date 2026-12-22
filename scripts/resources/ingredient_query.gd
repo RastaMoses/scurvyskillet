@@ -6,3 +6,5 @@ extends Resource
 @export var ability:Array[Ability]
 @export var min_nutrition:int = -1
 @export var min_flavours:Dictionary[GlobalEnums.Flavour,int] = {}
+@export var specific_ingredient:Ingredient
+@export var ingredient_by_name:String

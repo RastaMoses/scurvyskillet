@@ -20,9 +20,9 @@ class_name ChoiceResource
 @export var req_rarity:Array[GlobalEnums.Rarity]
 @export var req_tags:Array[GlobalEnums.Tags]
 @export var req_ability:Array[Ability]
-@export var randomIngredients:int
+@export var random_ingredients:int
 @export var req_flavours:Dictionary[GlobalEnums.Flavour, int] = {GlobalEnums.Flavour.SWEET : 0,
 GlobalEnums.Flavour.SPICY : 0, GlobalEnums.Flavour.HEARTY : 0, GlobalEnums.Flavour.FRESH : 0}
 @export var req_nutrition:int
 @export_subgroup("New Encounter")
-@export var new_encounter:PackedScene
+@export var new_encounter:Encounter

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch2b3g8a584y1"]
 
-[ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/prefabs/decision_prefab.tscn" id="1_66i8e"]
+[ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/encounter/decision_prefab.tscn" id="1_66i8e"]
 [ext_resource type="PackedScene" uid="uid://dgh6mcjjxuo4t" path="res://scenes/encounter/decisions/mystical_cove_cave.tscn" id="2_qo02a"]
 
 [node name="MysticalCove" unique_id=856639403 node_paths=PackedStringArray("choices") instance=ExtResource("1_66i8e")]

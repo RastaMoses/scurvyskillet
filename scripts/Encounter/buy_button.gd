@@ -1,19 +1,18 @@
 class_name BuyButton
 extends Inventory
 @export var hide_item:bool = false
-@export var specific_item:Ingredient
 @export_group("Random Item")
 @export var random_query:IngredientQuery
-@export_subgroup("Random Rarity Chances")
-@export var common_chance:int = 10
-@export var uncommon_chance:int = 10
-@export var rare_chance:int = 4
-@export var legendary_chance:int = 1
-@export_subgroup("Random Rarity Max Spawn Uses")
-@export var common_uses:int = 3
-@export var uncommon_uses:int = 1
-@export var rare_uses:int = 1
-@export var legendary_uses:int = 1
+#("Random Rarity Chances")
+const COMMON_CHANCE:int = 10
+const UNCOMMON_CHANCE:int = 10
+const RARE_CHANCE:int = 4
+const LEGENDARY_CHANCE:int = 1
+#("Random Rarity Max Spawn Uses")
+const COMMON_USES:int = 3
+const UNCOMMON_USES:int = 1
+const RARE_USES:int = 1
+const LEGENDARY_USES:int = 1
 
 
 
@@ -35,44 +34,45 @@ func _ready() -> void:
 		ui_slot.button_mouse_entered.connect(_on_button_mouse_entered)
 		ui_slot.button_mouse_exited.connect(_on_button_mouse_exited)
 		ui_slot.slot_clicked.connect(slot_clicked)
-func populate():
-	if specific_item != null:
-		set_item(specific_item)
+func populate(query:IngredientQuery):
+	random_query = query
+	if query.specific_ingredient != null:
+		set_item(query.specific_ingredient)
 	else:
 		set_random_item()
 
 func set_random_item():
 	var rarity_req:Array[GlobalEnums.Rarity]
-	if random_query.req_rarity.is_empty():
+	if random_query.rarity.is_empty():
 		var rand_rar_chances:Array[GlobalEnums.Rarity]
-		for i in common_chance:
+		for i in COMMON_CHANCE:
 			rand_rar_chances.append(GlobalEnums.Rarity.COMMON)
-		for i in uncommon_chance:
+		for i in UNCOMMON_CHANCE:
 			rand_rar_chances.append(GlobalEnums.Rarity.UNCOMMON)
-		for i in rare_chance:
+		for i in RARE_CHANCE:
 			rand_rar_chances.append(GlobalEnums.Rarity.RARE)
-		for i in legendary_chance:
+		for i in LEGENDARY_CHANCE:
 			rand_rar_chances.append(GlobalEnums.Rarity.LEGENDARY)
 		var rand_rar:GlobalEnums.Rarity = rand_rar_chances[random.randi_range(0, rand_rar_chances.size()-1)]
 		rarity_req.append(rand_rar)
 	else:
-		rarity_req = random_query.req_rarity
+		rarity_req = random_query.rarity
 	var rand_ingr = item_pool.get_random_ingredient(random_query)
 	set_item(rand_ingr)
 
 func set_card_uses():
 	match sell_card.committed_stats.rarity:
 		GlobalEnums.Rarity.COMMON:
-			var rand = random.randi_range(1,common_uses)
+			var rand = random.randi_range(1,COMMON_USES)
 			sell_card.committed_stats.uses = rand
 		GlobalEnums.Rarity.UNCOMMON:
-			var rand = random.randi_range(1,uncommon_uses)
+			var rand = random.randi_range(1,UNCOMMON_USES)
 			sell_card.committed_stats.uses = rand
 		GlobalEnums.Rarity.RARE:
-			var rand = random.randi_range(1,rare_uses)
+			var rand = random.randi_range(1,RARE_USES)
 			sell_card.committed_stats.uses = rand
 		GlobalEnums.Rarity.LEGENDARY:
-			var rand = random.randi_range(1,legendary_uses)
+			var rand = random.randi_range(1,LEGENDARY_USES)
 			sell_card.committed_stats.uses = rand
 func set_item(resource):
 	sell_card = instantiate_card_and_add(resource)
@@ -86,7 +86,7 @@ func set_item(resource):
 			i.large_view_clickable = false
 			i.toggle_visuals(false)
 		hidden_icon.visible = true
-		price = shop.hidden_item_price
+		price = shop.resource.hidden_item_price
 	set_card_uses()
 	ui.update_slots()
 	can_buy = true

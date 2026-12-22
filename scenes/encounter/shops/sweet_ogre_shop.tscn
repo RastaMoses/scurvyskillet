@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c765vqmc304v7"]
 
-[ext_resource type="PackedScene" uid="uid://dppkgemxlgehl" path="res://scenes/prefabs/shop_sample.tscn" id="1_lubkb"]
+[ext_resource type="PackedScene" uid="uid://dppkgemxlgehl" path="res://scenes/encounter/shop_sample.tscn" id="1_lubkb"]
 [ext_resource type="Resource" uid="uid://cy6coj560k6y0" path="res://resources/ingredients/in_game/sugar.tres" id="2_ps2et"]
 
 [node name="SweetOgreShop" unique_id=1111686658 instance=ExtResource("1_lubkb")]

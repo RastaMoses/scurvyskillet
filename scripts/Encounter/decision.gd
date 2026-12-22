@@ -1,6 +1,4 @@
-extends Control
-
-var decision_resource:DecisionEncounter
+extends EncounterObject
 
 @onready var description_text = $description/text
 @onready var description_title = $description/title
@@ -14,31 +12,32 @@ var decision_resource:DecisionEncounter
 func _ready() -> void:
 	event_manager.large_view_toggled.connect(toggle_large_view)
 	event_manager.big_inventory_toggled.connect(toggle_large_view)
+	
 
 func start():
-	match decision_resource.choices.size():
+	match resource.choices.size():
 		0:
 			printerr("No Choices assigned to decision")
 		1:
 			for i in range(choices.size()):
 				if i == 1:
-					choices[i].choice_resource = decision_resource.choices[0]
+					choices[i].choice_resource = resource.choices[0]
 		2:
 			for i in range(choices.size()):
 				if i == 0:
-					choices[i].choice_resource = decision_resource.choices[0]
+					choices[i].choice_resource = resource.choices[0]
 				elif i == 2:
-					choices[i].choice_resource = decision_resource.choices[1]
+					choices[i].choice_resource = resource.choices[1]
 		3:
 			for i in range(choices.size()):
-				choices[i].choice_resource = decision_resource.choices[i]
+				choices[i].choice_resource = resource.choices[i]
 
 	for i in choices:
 		i.decision_encounter = self
 		i.start()
 
 func toggle_bg():
-	match decision_resource.terrain_type:
+	match resource.terrain_type:
 		GlobalEnums.EncounterTerrain.OCEAN:
 			bg_ocean.visible = true
 			bg_island.visible = false
@@ -47,8 +46,6 @@ func toggle_bg():
 			bg_island.visible = true
 
 func end():
-	for i in choices:
-		i.toggle_interactable(false)
 	queue_free()
 
 func toggle_large_view(value):

@@ -27,10 +27,11 @@
 [ext_resource type="Texture2D" uid="uid://lp3c3q5qpcwl" path="res://sprites/interface/general/inventory/inventory_scroll_reverse.png" id="23_ap3le"]
 [ext_resource type="Script" uid="uid://bog5ewji0yscq" path="res://scripts/Inventory/scroll_hint.gd" id="24_jrwb8"]
 [ext_resource type="Texture2D" uid="uid://bjjx1b7lsoh1g" path="res://sprites/interface/general/inventory/inventory_scroll_hint.png.png" id="25_fe5ku"]
+[ext_resource type="Script" uid="uid://bqmlqdvtq76bx" path="res://scripts/Inventory/inventory_class.gd" id="28_8k3xp"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_gl3re"]
 
-[node name="ShopSample" type="Control" unique_id=1111686658 node_paths=PackedStringArray("buy_buttons", "shop_ui", "ui")]
+[node name="ShopSample" type="Control" unique_id=1111686658 node_paths=PackedStringArray("buy_buttons", "shop_ui", "sell_box")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,9 +43,143 @@ script = ExtResource("1_72y8b")
 buy_button_sample = ExtResource("3_qwea3")
 buy_buttons = [NodePath("UI/BuyButtons/buy_button_sample"), NodePath("UI/BuyButtons/buy_button_sample2"), NodePath("UI/BuyButtons/buy_button_sample3"), NodePath("UI/BuyButtons/buy_button_sample4"), NodePath("UI/BuyButtons/buy_button_sample5"), NodePath("UI/BuyButtons/buy_button_sample6"), NodePath("UI/BuyButtons/buy_button_sample7"), NodePath("UI/BuyButtons/buy_button_sample8")]
 shop_ui = NodePath("UI")
+sell_box = NodePath("SellBoxInventory")
+
+[node name="SellBoxInventory" type="Control" parent="." unique_id=818081884 node_paths=PackedStringArray("ui")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("28_8k3xp")
 card_prefab = ExtResource("2_72y8b")
 ui = NodePath("InventoryUI")
 can_stack_uses = false
+metadata/_custom_type_script = "uid://bqmlqdvtq76bx"
+
+[node name="InventoryUI" type="Control" parent="SellBoxInventory" unique_id=1866160268 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container")]
+visible = false
+z_index = 15
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1974.0
+offset_top = 3.0
+offset_right = 1974.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_ev3ab")
+inventory_slot_scene = ExtResource("18_o7aay")
+min_slots = 8
+inventory = NodePath("../..")
+slots = [NodePath("ScrollContainer/GridContainer/InventoryUISlot"), NodePath("ScrollContainer/GridContainer/InventoryUISlot2")]
+grid_container = NodePath("ScrollContainer/GridContainer")
+scroll_container = NodePath("ScrollContainer")
+
+[node name="bg_bottom" type="TextureRect" parent="SellBoxInventory/InventoryUI" unique_id=1752599872]
+visible = false
+z_index = -2
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("19_7l0k2")
+
+[node name="bg_side" type="TextureRect" parent="SellBoxInventory/InventoryUI" unique_id=2048849357]
+visible = false
+layout_mode = 0
+offset_left = 1302.0
+offset_top = 172.0
+offset_right = 1893.0
+offset_bottom = 871.0
+mouse_filter = 2
+texture = SubResource("PlaceholderTexture2D_gl3re")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SellBoxInventory/InventoryUI" unique_id=1371340182 node_paths=PackedStringArray("horizontal_hint_left", "horizontal_hint_right")]
+custom_minimum_size = Vector2(480, 570)
+custom_maximum_size = Vector2(480, 570)
+layout_mode = 0
+offset_left = 64.0
+offset_top = 184.0
+offset_right = 544.0
+offset_bottom = 488.0
+mouse_behavior_recursive = 2
+theme = ExtResource("20_e1t6y")
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("21_c2vi1")
+horizontal_hint_left = NodePath("../Scrollbar Hints/Left")
+horizontal_hint_right = NodePath("../Scrollbar Hints/Right")
+
+[node name="GridContainer" type="GridContainer" parent="SellBoxInventory/InventoryUI/ScrollContainer" unique_id=1594404166]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_behavior_recursive = 2
+theme = ExtResource("22_i74dl")
+columns = 2
+
+[node name="InventoryUISlot" parent="SellBoxInventory/InventoryUI/ScrollContainer/GridContainer" unique_id=442831638 instance=ExtResource("18_o7aay")]
+layout_mode = 2
+
+[node name="InventoryUISlot2" parent="SellBoxInventory/InventoryUI/ScrollContainer/GridContainer" unique_id=1291986096 instance=ExtResource("18_o7aay")]
+layout_mode = 2
+
+[node name="Scrollbar Hints" type="Control" parent="SellBoxInventory/InventoryUI" unique_id=706909413]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_behavior_recursive = 1
+
+[node name="Left" type="TextureRect" parent="SellBoxInventory/InventoryUI/Scrollbar Hints" unique_id=42036716]
+custom_minimum_size = Vector2(80, 120)
+custom_maximum_size = Vector2(80, 120)
+layout_mode = 0
+offset_top = 872.0
+offset_right = 80.0
+offset_bottom = 992.0
+mouse_behavior_recursive = 2
+texture = ExtResource("23_ap3le")
+script = ExtResource("24_jrwb8")
+move_wait_time = 0.6
+
+[node name="Right" type="TextureRect" parent="SellBoxInventory/InventoryUI/Scrollbar Hints" unique_id=1660941296]
+custom_minimum_size = Vector2(80, 120)
+custom_maximum_size = Vector2(80, 120)
+layout_mode = 0
+offset_left = 1840.0
+offset_top = 872.0
+offset_right = 1920.0
+offset_bottom = 992.0
+mouse_behavior_recursive = 2
+texture = ExtResource("25_fe5ku")
+script = ExtResource("24_jrwb8")
+move_x = -8
+move_wait_time = 0.6
+
+[node name="InventorySort" type="Control" parent="SellBoxInventory/InventoryUI" unique_id=1731490317]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Rarity" type="Button" parent="SellBoxInventory/InventoryUI/InventorySort" unique_id=1010754563]
+layout_mode = 0
+offset_top = 672.0
+offset_right = 112.0
+offset_bottom = 768.0
+mouse_behavior_recursive = 2
+text = "RARITY"
+
+[node name="Alphabetically" type="Button" parent="SellBoxInventory/InventoryUI/InventorySort" unique_id=1577415312]
+layout_mode = 0
+offset_top = 560.0
+offset_right = 112.0
+offset_bottom = 656.0
+mouse_behavior_recursive = 2
+text = "AZ"
 
 [node name="UI" type="Control" parent="." unique_id=1934493353 node_paths=PackedStringArray("drop_area", "buy_container", "buy_round_button", "buy_round_foam", "leave_button", "shop")]
 anchors_preset = 0
@@ -333,134 +468,8 @@ mouse_filter = 2
 mouse_behavior_recursive = 1
 texture = ExtResource("14_5mvn1")
 
-[node name="InventoryUI" type="Control" parent="." unique_id=1866160268 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container")]
-visible = false
-z_index = 15
-z_as_relative = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1974.0
-offset_top = 3.0
-offset_right = 1974.0
-offset_bottom = 3.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("17_ev3ab")
-inventory_slot_scene = ExtResource("18_o7aay")
-min_slots = 8
-inventory = NodePath("..")
-slots = [NodePath("ScrollContainer/GridContainer/InventoryUISlot"), NodePath("ScrollContainer/GridContainer/InventoryUISlot2")]
-grid_container = NodePath("ScrollContainer/GridContainer")
-scroll_container = NodePath("ScrollContainer")
-
-[node name="bg_bottom" type="TextureRect" parent="InventoryUI" unique_id=1752599872]
-visible = false
-z_index = -2
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 2
-texture = ExtResource("19_7l0k2")
-
-[node name="bg_side" type="TextureRect" parent="InventoryUI" unique_id=2048849357]
-visible = false
-layout_mode = 0
-offset_left = 1302.0
-offset_top = 172.0
-offset_right = 1893.0
-offset_bottom = 871.0
-mouse_filter = 2
-texture = SubResource("PlaceholderTexture2D_gl3re")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="InventoryUI" unique_id=1371340182 node_paths=PackedStringArray("horizontal_hint_left", "horizontal_hint_right")]
-custom_minimum_size = Vector2(480, 570)
-custom_maximum_size = Vector2(480, 570)
-layout_mode = 0
-offset_left = 64.0
-offset_top = 184.0
-offset_right = 544.0
-offset_bottom = 488.0
-mouse_behavior_recursive = 2
-theme = ExtResource("20_e1t6y")
-horizontal_scroll_mode = 3
-vertical_scroll_mode = 0
-script = ExtResource("21_c2vi1")
-horizontal_hint_left = NodePath("../Scrollbar Hints/Left")
-horizontal_hint_right = NodePath("../Scrollbar Hints/Right")
-
-[node name="GridContainer" type="GridContainer" parent="InventoryUI/ScrollContainer" unique_id=1594404166]
-propagate_maximum_size = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_behavior_recursive = 2
-theme = ExtResource("22_i74dl")
-columns = 2
-
-[node name="InventoryUISlot" parent="InventoryUI/ScrollContainer/GridContainer" unique_id=442831638 instance=ExtResource("18_o7aay")]
-layout_mode = 2
-
-[node name="InventoryUISlot2" parent="InventoryUI/ScrollContainer/GridContainer" unique_id=1291986096 instance=ExtResource("18_o7aay")]
-layout_mode = 2
-
-[node name="Scrollbar Hints" type="Control" parent="InventoryUI" unique_id=706909413]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_behavior_recursive = 1
-
-[node name="Left" type="TextureRect" parent="InventoryUI/Scrollbar Hints" unique_id=42036716]
-custom_minimum_size = Vector2(80, 120)
-custom_maximum_size = Vector2(80, 120)
-layout_mode = 0
-offset_top = 872.0
-offset_right = 80.0
-offset_bottom = 992.0
-mouse_behavior_recursive = 2
-texture = ExtResource("23_ap3le")
-script = ExtResource("24_jrwb8")
-move_wait_time = 0.6
-
-[node name="Right" type="TextureRect" parent="InventoryUI/Scrollbar Hints" unique_id=1660941296]
-custom_minimum_size = Vector2(80, 120)
-custom_maximum_size = Vector2(80, 120)
-layout_mode = 0
-offset_left = 1840.0
-offset_top = 872.0
-offset_right = 1920.0
-offset_bottom = 992.0
-mouse_behavior_recursive = 2
-texture = ExtResource("25_fe5ku")
-script = ExtResource("24_jrwb8")
-move_x = -8
-move_wait_time = 0.6
-
-[node name="InventorySort" type="Control" parent="InventoryUI" unique_id=1731490317]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Rarity" type="Button" parent="InventoryUI/InventorySort" unique_id=1010754563]
-layout_mode = 0
-offset_top = 672.0
-offset_right = 112.0
-offset_bottom = 768.0
-mouse_behavior_recursive = 2
-text = "RARITY"
-
-[node name="Alphabetically" type="Button" parent="InventoryUI/InventorySort" unique_id=1577415312]
-layout_mode = 0
-offset_top = 560.0
-offset_right = 112.0
-offset_bottom = 656.0
-mouse_behavior_recursive = 2
-text = "AZ"
-
+[connection signal="pressed" from="SellBoxInventory/InventoryUI/InventorySort/Rarity" to="SellBoxInventory/InventoryUI" method="_on_rarity_pressed"]
+[connection signal="pressed" from="SellBoxInventory/InventoryUI/InventorySort/Alphabetically" to="SellBoxInventory/InventoryUI" method="_on_alphabetically_pressed"]
 [connection signal="mouse_entered" from="UI/LeaveButton/Button" to="UI" method="_on_leave_button_mouse_entered"]
 [connection signal="mouse_exited" from="UI/LeaveButton/Button" to="UI" method="_on_leave_button_mouse_exited"]
 [connection signal="pressed" from="UI/LeaveButton/Button" to="." method="_on_leave_button_pressed"]
-[connection signal="pressed" from="InventoryUI/InventorySort/Rarity" to="InventoryUI" method="_on_rarity_pressed"]
-[connection signal="pressed" from="InventoryUI/InventorySort/Alphabetically" to="InventoryUI" method="_on_alphabetically_pressed"]

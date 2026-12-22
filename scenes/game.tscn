@@ -49,6 +49,11 @@ mouse_filter = 1
 script = ExtResource("1_0tnpc")
 map = ExtResource("7_kvuet")
 
+[node name="EncounterParent" type="Control" parent="." unique_id=2091967391 groups=["encounter_parent"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="EventManager" type="Node" parent="." unique_id=761654411 groups=["event_manager"]]
 script = ExtResource("3_kvpfn")
 

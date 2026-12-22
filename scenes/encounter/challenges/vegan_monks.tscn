@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7krmoqmpsl0u"]
 
-[ext_resource type="PackedScene" uid="uid://hr6aybbol4hn" path="res://scenes/prefabs/challenge_sample.tscn" id="1_hclfp"]
+[ext_resource type="PackedScene" uid="uid://hr6aybbol4hn" path="res://scenes/encounter/challenge_sample.tscn" id="1_hclfp"]
 [ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_3pv5k"]
 [ext_resource type="Resource" uid="uid://d24ccsx0kj3u1" path="res://resources/ingredients/in_game/red_wine.tres" id="3_j5p5i"]
 [ext_resource type="Resource" uid="uid://j1a6xd1rwb4" path="res://resources/ingredients/in_game/apple_of_discord.tres" id="4_j5p5i"]

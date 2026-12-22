@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DecisionEncounter" format=3 uid="uid://qdvm3tby2uh8"]
+
+[ext_resource type="Script" uid="uid://8hb018l0817m" path="res://scripts/resources/decision_choice.gd" id="1_2dkc4"]
+[ext_resource type="Script" uid="uid://bo4t7fsntey7l" path="res://scripts/resources/decision_encounter.gd" id="2_atui1"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="2_rajhr"]
+[ext_resource type="Resource" uid="uid://dry0q33kxyyqx" path="res://resources/ingredient_queries/any_common.tres" id="3_g6o71"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="4_6330t"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="5_cv45f"]
+[ext_resource type="Resource" uid="uid://b22l6oyv8xsmi" path="res://resources/encounter/shops/test_shop.tres" id="6_g6o71"]
+
+[sub_resource type="Resource" id="Resource_dc8fr"]
+script = ExtResource("1_2dkc4")
+r_money = 10
+random_queries = Array[ExtResource("2_rajhr")]([ExtResource("3_g6o71")])
+new_encounter = ExtResource("6_g6o71")
+metadata/_custom_type_script = "uid://8hb018l0817m"
+
+[resource]
+script = ExtResource("2_atui1")
+choices = Array[ExtResource("1_2dkc4")]([SubResource("Resource_dc8fr")])
+type = 2
+per_map_possible = 40
+next_encounter = ExtResource("6_g6o71")
+metadata/_custom_type_script = "uid://bo4t7fsntey7l"

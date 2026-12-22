@@ -11,8 +11,8 @@ extends Control
 @export var shop:Shop
 
 #STATE
-func _ready() -> void:
-	buy_round_button.set_text(str(shop.morale_price))
+func init() -> void:
+	buy_round_button.set_text(str(shop.resource.morale_price))
 	leave_button.left_clicked.connect(leave_clicked)
 	buy_round_button.left_clicked.connect(buy_round_clicked)
 

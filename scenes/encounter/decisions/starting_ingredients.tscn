@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba551enoahsdm"]
 
-[ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/prefabs/decision_prefab.tscn" id="1_owme7"]
+[ext_resource type="PackedScene" uid="uid://benw6bt2l0ot" path="res://scenes/encounter/decision_prefab.tscn" id="1_owme7"]
 [ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_amjoa"]
 [ext_resource type="Resource" uid="uid://5537hmviyge6" path="res://resources/ingredients/in_game/dryad_salad.tres" id="3_825oa"]
 [ext_resource type="Resource" uid="uid://btpvxmpobyxj1" path="res://resources/ingredients/in_game/chicken_egg.tres" id="3_b8yv4"]

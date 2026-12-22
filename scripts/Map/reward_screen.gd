@@ -17,7 +17,7 @@ var combination_morales:Dictionary[Combination, int]
 var encounter_reward_ingredients:Array[Ingredient]
 var combination_slots:Dictionary[Node, Combination]
 var cost_ingredients:Array[Card]
-var next_encounter:PackedScene
+var next_encounter:Encounter
 var map:Map
 
 @onready var map_loader = get_tree().get_first_node_in_group("map_loader")

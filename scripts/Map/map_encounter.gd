@@ -12,7 +12,8 @@ extends Control
 @export var disabled_icon:Sprite2D
 @export var bg_ocean:Sprite2D
 @export var bg_island:Sprite2D
-
+@export_group("EncounterScenes")
+@export var scenes:Dictionary[GlobalEnums.EncounterType, PackedScene]
 #CACHED COMPS
 
 var event_manager
@@ -23,7 +24,7 @@ var map
 #STATE
 var encounter_index:int
 var encounter:Encounter
-var encounter_obj:Node
+var encounter_obj:EncounterObject
 var room:Room : set = set_room
 var available:bool = false
 
@@ -95,9 +96,10 @@ func load_encounter(data):
 	encounter = data
 	if encounter_obj != null and not encounter_obj.is_queued_for_deletion():
 		encounter_obj.queue_free()
-	encounter_obj = encounter.instantiate()
-	add_child(encounter_obj)
+	encounter_obj = scenes[encounter.type].instantiate()
+	get_tree().get_first_node_in_group("encounter_parent").add_child(encounter_obj)
 	encounter_obj.global_position = Vector2.ZERO
+	encounter_obj.set_encounter(encounter, self)
 	encounter_obj.start()
 	show_button(false)
 	player_ship.toggle_ship_visible(false)

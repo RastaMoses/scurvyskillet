@@ -36,6 +36,7 @@ challenge=""
 reward_screen=""
 map=""
 encounter_pool=""
+encounter_parent=""
 
 [gui]
 
