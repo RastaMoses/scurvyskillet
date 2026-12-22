@@ -4,8 +4,8 @@ extends Node
 #Params
 
 #Comps
-@onready var challenge = get_parent() 
-@onready var item_pool = get_tree().get_first_node_in_group("ingredient_pool")
+@onready var challenge:Challenge = get_parent() 
+@onready var item_pool:IngredientPool = get_tree().get_first_node_in_group("ingredient_pool")
 @onready var ability_manager:AbilityManager = get_tree().get_first_node_in_group("ability_manager")
 @onready var player:PlayerInventory = get_tree().get_first_node_in_group("player")
 
@@ -85,6 +85,10 @@ func check_combinations():
 #endregion
 #region Tags
 #Check for tags
+	#Cannibalism
+	if dish.get_all_cards_with_tag(GlobalEnums.Tags.MONSTER).size() >= 7:
+		set_comb_active("Cannibalism")
+	
 	#Carnivorous
 	var carnivorous = true
 	for tag in dish.get_tags_in_inventory():
@@ -95,12 +99,18 @@ func check_combinations():
 	if carnivorous:
 		set_comb_active("Carnivorous")
 	
-	#Pure
-	for tag in dish.get_tags_in_inventory():
-		var tag_cards = dish.get_all_cards_with_tag(tag)
-		if dish.current_cards.size() == tag_cards.size():
-			set_comb_active("Pure", [tag_cards])
-			break
+		#Deep Fried
+	var deep_fried_cards = dish.get_cards_with_tags([GlobalEnums.Tags.MEAT,GlobalEnums.Tags.FISH, 
+	GlobalEnums.Tags.MONSTER, GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.VEGETABLE])
+	var deep_oil_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.OIL)
+	var oil_amount = deep_oil_cards.size()
+	if (oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.MEAT).size()
+	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.FISH).size()
+	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.MONSTER).size()
+	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.FRUIT).size()
+	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.VEGETABLE).size()
+	and deep_fried_cards.size() > 0):
+		set_comb_active("Deep Fried", [deep_fried_cards,deep_oil_cards])
 	
 	#Dry
 	if (dish.get_all_cards_with_tag(GlobalEnums.Tags.DRINK).size() == 0
@@ -109,15 +119,34 @@ func check_combinations():
 	and dish.get_all_cards_with_tag(GlobalEnums.Tags.FRUIT).size() == 0):
 		set_comb_active("Dry")
 	
-	#Salmonella
-	if (dish.can_cover_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.FISH, GlobalEnums.Tags.MONSTER])):
-		set_comb_active("Salmonella", [dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.FISH, GlobalEnums.Tags.MONSTER])])
+	#Fruitarian
+	if (dish.get_cards_with_tags([GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.LEAF, GlobalEnums.Tags.GRAINS,GlobalEnums.Tags.VEGETABLE]).size() == dish.current_cards.size()):
+		set_comb_active("Fruitarian")
 	
+	#Overseasoned
+	var spice_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.SPICE)
+	if spice_cards.size() >= 5:
+		set_comb_active("Overseasoned", [spice_cards])
+	
+	#Parfait
+	if (dish.can_cover_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.FRUIT])):
+		set_comb_active("Parfait", [dish.get_all_cards_with_tag(GlobalEnums.Tags.GRAINS),dish.get_all_cards_with_tag(GlobalEnums.Tags.DAIRY), dish.get_all_cards_with_tag(GlobalEnums.Tags.FRUIT)])
+	
+	#Pure
+	for tag in dish.get_tags_in_inventory():
+		var tag_cards = dish.get_all_cards_with_tag(tag)
+		if dish.current_cards.size() == tag_cards.size():
+			set_comb_active("Pure", [tag_cards])
+			break
 	#Quishe
 	var egg_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.EGG)
 	if (egg_cards.size() >= dish.current_cards.size()/2
 	 and dish.current_cards.size() > 1):
 		set_comb_active("Quishe", [egg_cards])
+	
+	#Salmonella
+	if (dish.can_cover_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.FISH, GlobalEnums.Tags.MONSTER])):
+		set_comb_active("Salmonella", [dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.FISH, GlobalEnums.Tags.MONSTER])])
 	
 	#Salad
 	var salad_cards = dish.get_cards_with_tags([GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.VEGETABLE])
@@ -126,7 +155,6 @@ func check_combinations():
 		set_comb_active("Salad", [salad_cards])
 	
 	#Sandwich
-	
 	var hamwich_cards = dish.get_cards_with_tags([GlobalEnums.Tags.FISH, GlobalEnums.Tags.MEAT])
 	if (dish.can_cover_tags([GlobalEnums.Tags.PASTRY, GlobalEnums.Tags.PASTRY, GlobalEnums.Tags.VEGETABLE])
 	and hamwich_cards.size() >= 1):
@@ -142,33 +170,12 @@ func check_combinations():
 	and dish.can_cover_tags([GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.DRINK])):
 		set_comb_active("Smoothie", [smoothie_drink_cards, smoothie_fruit_cards])
 	
-	#Parfait
-	if (dish.can_cover_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.FRUIT])):
-		set_comb_active("Parfait", [dish.get_all_cards_with_tag(GlobalEnums.Tags.GRAINS),dish.get_all_cards_with_tag(GlobalEnums.Tags.DAIRY), dish.get_all_cards_with_tag(GlobalEnums.Tags.FRUIT)])
-	
-	#Deep Fried
-	var deep_fried_cards = dish.get_cards_with_tags([GlobalEnums.Tags.MEAT,GlobalEnums.Tags.FISH, 
-	GlobalEnums.Tags.MONSTER, GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.VEGETABLE])
-	var deep_oil_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.OIL)
-	var oil_amount = deep_oil_cards.size()
-	if (oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.MEAT).size()
-	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.FISH).size()
-	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.MONSTER).size()
-	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.FRUIT).size()
-	and oil_amount > dish.get_all_cards_with_tag(GlobalEnums.Tags.VEGETABLE).size()
-	and deep_fried_cards.size() > 0):
-		set_comb_active("Deep Fried", [deep_fried_cards,deep_oil_cards])
-	
 	#Reinheitsgebot
 	if (dish.can_cover_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.FERMENT, GlobalEnums.Tags.DRINK])
 	and dish.current_cards.size() <= 3):
 		var beer_cards = dish.get_cards_with_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.FERMENT, GlobalEnums.Tags.DRINK])
 		set_comb_active("Reinheitsgebot", [beer_cards])
-	
-	#Overseasoned
-	var spice_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.SPICE)
-	if spice_cards.size() >= 5:
-		set_comb_active("Overseasoned", [spice_cards])
+
 #endregion
 #region Rarity
 #Check for Rarity
@@ -182,6 +189,10 @@ func check_combinations():
 	if dish.get_rarity_amount_in_inventory(GlobalEnums.Rarity.LEGENDARY) > 0:
 		dish_rarities.append(GlobalEnums.Rarity.LEGENDARY)
 	
+	#Diverse Palette
+	if (dish_rarities.has(GlobalEnums.Rarity.COMMON) and dish_rarities.has(GlobalEnums.Rarity.UNCOMMON)
+	 and dish_rarities.has(GlobalEnums.Rarity.RARE) and dish_rarities.has(GlobalEnums.Rarity.LEGENDARY)):
+		set_comb_active("Diverse Palette")
 	#Fine Dining
 	if (not dish_rarities.has(GlobalEnums.Rarity.COMMON)
 	and not dish_rarities.has(GlobalEnums.Rarity.UNCOMMON)
@@ -197,6 +208,14 @@ func check_combinations():
 #endregion
 #region Countries
 #check for countries
+	#Curry
+	var curry_country_cards = dish.get_all_cards_with_country(GlobalEnums.Country.ASIAN)
+	var curry_spice_cards = dish.get_all_cards_with_tag(GlobalEnums.Tags.SPICE)
+	if curry_country_cards.size() >= 2 and curry_spice_cards.size() >= 2:
+		for card in curry_country_cards:
+			if not curry_spice_cards.has(card):
+				curry_spice_cards.append(card)
+		set_comb_active("Curry", curry_spice_cards)
 	#Fusion Kitchen
 	var dish_countries:Array[GlobalEnums.Country] = dish.get_countries_in_inventory()
 	if dish.can_cover_countries(dish_countries) and dish_countries.size() >= 4:
@@ -270,9 +289,7 @@ func check_combinations():
 	if (rum_sugarcane_cards.size() > 0
 	and rum_ferment_cards.size() > 0):
 		set_comb_active("Rum", [rum_sugarcane_cards, rum_ferment_cards])
-	
-#Check if certain item orders are correct
-	
+
 	#Dolmades
 	var wine_leaves_indexes = dish.get_indexes_of_ingredient(item_pool.get_ingredient_by_name("Wine Leaves"))
 	var rice_indexes = dish.get_indexes_of_ingredient(item_pool.get_ingredient_by_name("Rice"))
@@ -298,6 +315,16 @@ func check_combinations():
 	#Brain Freeze
 	if (float(dish.current_cards.size())/2.0 <= dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Ice")).size()):
 		set_comb_active("Brain Freeze")
+	#Fast Food
+	var fast_food_counter:int = 0
+	var fast_food_cards:Array[Card]
+	for card in dish.current_cards:
+		var cards_of_ingredient:Array[Card] = dish.get_cards_of_ingredient(card.base_stats)
+		if cards_of_ingredient.size() >= 2:
+			fast_food_counter += 1
+			fast_food_cards.append(cards_of_ingredient)
+	if fast_food_counter >= 3:
+		set_comb_active("Fast Food", fast_food_cards)
 #endregion
 #region Order
 #Check for order that ingredients were used in
@@ -316,6 +343,13 @@ func check_combinations():
 
 #region Other Combinations
 #check for other combinations HAS TO BE LAST TO BE CHECKED
+	#Crabby Patty
+	var random_secret_recipe_ingredient_query = IngredientQuery.new()
+	var random_secret_recipe_ingredient = item_pool.get_random_ingredient(random_secret_recipe_ingredient_query)
+	var secret_recipe_dish_cards = dish.get_cards_of_ingredient(random_secret_recipe_ingredient)
+	if active_combinations.has(get_combination_by_name("Sandwich") and secret_recipe_dish_cards.size() > 0):
+		set_comb_active("Crabby Patty", [secret_recipe_dish_cards[0]])
+	
 	#Split Opinion
 	var split_opinion_cards = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Pineapple"))
 	if (active_combinations.has(get_combination_by_name("Pizza"))
@@ -372,8 +406,6 @@ func activate_effects(combination:Combination):
 			for card:Card in starter_cards:
 				for i in card.committed_stats.nutrition:
 					mult_nutrition.append(1.1)
-		"Quishe":
-			mult_nutrition.append(2.0)
 		"3-Course Meal":
 			mult_nutrition.append(1.5)
 			for flav in mult_flavours:
@@ -382,6 +414,18 @@ func activate_effects(combination:Combination):
 			mult_flavours[GlobalEnums.Flavour.HEARTY].append(2.0)
 		"Buttercob":
 			mult_nutrition.append(1.25)
+		"Curry":
+			mult_flavours[GlobalEnums.Flavour.SPICY].append(1.3)
+			mult_flavours[GlobalEnums.Flavour.HEARTY].append(1.2)
+		"Diverse Palette":
+			var lowest_cards_amount:int = 1
+			for rarity:GlobalEnums.Rarity in GlobalEnums.Rarity:
+				var rarity_amount = dish.get_rarity_amount_in_inventory(rarity)
+				if rarity_amount <= lowest_cards_amount:
+					lowest_cards_amount = rarity_amount
+			for i in lowest_cards_amount:
+				for flavour:GlobalEnums.Flavour in GlobalEnums.Flavour:
+					mult_flavours[flavour].append(1.3)
 		"Dolmades":
 			mult_flavours[GlobalEnums.Flavour.HEARTY].append(1.5)
 		"Fine Dining":
@@ -401,6 +445,8 @@ func activate_effects(combination:Combination):
 					continue
 				else:
 					mult_flavours[GlobalEnums.Flavour[flavour]].append(1.3)
+		"Quishe":
+			mult_nutrition.append(2.0)
 		"Salad":
 			mult_flavours[GlobalEnums.Flavour.FRESH].append(1.3)
 		"Sushi":
@@ -435,6 +481,14 @@ func activate_effects(combination:Combination):
 			brain_freeze_timeout = true
 		"Dry":
 			mult_flavours[GlobalEnums.Flavour.FRESH].append(float(3.0/4.0))
+		"Fast Food":
+			var most_duplicates:Array[Card] = []
+			for card:Card in active_combinations[combination]:
+				var card_duplicates:Array[Card] = dish.get_cards_of_ingredient(card.base_stats,active_combinations[combination])
+				if card_duplicates.size() > most_duplicates.size():
+					most_duplicates = card_duplicates
+			for i in most_duplicates.size():
+				mult_nutrition.append(0.9)
 		"Lacking":
 			mult_nutrition.append(float(2.0/3.0))
 		"Overseasoned":
@@ -464,6 +518,8 @@ func activate_effects(combination:Combination):
 			add_morale(-1, combination)
 		"Cheap":
 			add_money(+5, combination)
+		"Crabby Patty":
+			add_money(+20, combination)
 		"Salmonella":
 			add_morale(-1, combination)
 		"Split Opinion":
@@ -472,9 +528,31 @@ func activate_effects(combination:Combination):
 		
 	#endregion
 	#region Create
+		"Based":
+			#Get Comb Card Tags
+			var comb_cards = active_combinations[get_combination_by_name("Based")]
+			var activation_tags:Array[GlobalEnums.Tags]
+			var rarity:Array[GlobalEnums.Rarity] = [GlobalEnums.Rarity.LEGENDARY]
+			for card_array in comb_cards:
+				for card in card_array:
+					for tag in card.committed_stats.tags:
+						if not activation_tags.has(tag):
+							activation_tags.append(tag)
+			var querie = IngredientQuery.new()
+			querie.rarity = rarity
+			querie.tags = activation_tags
+			for i in 2:
+				add_ingredients_to_player([item_pool.get_random_ingredient(querie)], combination)
+		"Carnivorous":
+			for i in dish.current_cards.size():
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		"Cannibalism":
+			add_morale(-1, combination)
+			for i in range(3):
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 		"Carnivorous":
 			for card in dish.current_cards:
-				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 		"Chocolate":
 			var lowest:int = dish.get_all_cards_with_tag(GlobalEnums.Tags.DAIRY).size()
 			var sugar = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Sugar")).size()
@@ -484,35 +562,22 @@ func activate_effects(combination:Combination):
 			if lowest > cacao:
 				lowest = cacao
 			for i in lowest:
-				add_ingredients_to_player(combination.create_specific, combination)
+				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
+		"Fruitarian":
+			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 		"Jam":
 			for i in 2:
-				add_ingredients_to_player(combination.create_specific, combination)
+				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Mayan Hot Cocoa":
-			add_ingredients_to_player(combination.create_specific, combination)
+			add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Reinheitsgebot":
 			for i in 3:
-				add_ingredients_to_player(combination.create_specific, combination)
+				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Rum":
-			add_ingredients_to_player(combination.create_specific, combination)
+			add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Sourdough Rising":
-			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
-		"Based":
-			#Get Comb Card Tags
-			var comb_cards = active_combinations[get_combination_by_name("Based")]
-			var activation_tags:Array[GlobalEnums.Tags]
-			for card_array in comb_cards:
-				for card in card_array:
-					for tag in card.committed_stats.tags:
-						if not activation_tags.has(tag):
-							activation_tags.append(tag)
-			for i in 2:
-				var empty:Array[Ability] = []
-				var rarity:Array[GlobalEnums.Rarity] = [GlobalEnums.Rarity.LEGENDARY]
-				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
-		"Carnivorous":
-			for i in dish.current_cards.size():
-				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
+			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+
 	#endregion
 	
 

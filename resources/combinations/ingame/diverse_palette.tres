@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://b1asylsqmev1p"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_unlr3"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_dneji"]
+
+[resource]
+script = ExtResource("2_dneji")
+name = "Diverse Palette"
+description = "All Rarities used: [+30%] to all Flavours times the lowest amount of Ingredients of any Rarity used"
+requirements = Array[int]([6])
+rarity = 2
+types = Array[int]([0])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

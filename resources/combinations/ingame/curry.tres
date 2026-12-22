@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://doqdbe67fx625"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_hstcb"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_wm6l7"]
+
+[resource]
+script = ExtResource("2_wm6l7")
+name = "Curry"
+description = "2 Spice and 2 Asian used: [+30%] Spicy and [+20%] Hearty "
+requirements = Array[int]([1, 2, 7])
+rarity = 1
+types = Array[int]([0])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

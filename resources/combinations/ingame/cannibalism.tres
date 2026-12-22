@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dx2ccbp5bna51"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_a2lrv"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_40uro"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="3_40uro"]
+
+[sub_resource type="Resource" id="Resource_lt0me"]
+script = ExtResource("1_a2lrv")
+rarity = Array[int]([3])
+tags = Array[int]([8])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("3_40uro")
+name = "Cannibalism"
+description = "Mysterious Hunger - 7 Monster used: Need for Meat - Lose 1 Morale and Create 3 Legendary Meat Ingredients"
+requirements = Array[int]([1, 2])
+rarity = 3
+combination_group = 1
+rarity_exclusive = true
+types = Array[int]([2, 3])
+create_queries = Array[ExtResource("1_a2lrv")]([SubResource("Resource_lt0me")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

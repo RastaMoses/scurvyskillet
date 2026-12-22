@@ -11,5 +11,4 @@ extends Resource
 @export var rarity_exclusive:bool = false
 @export_group("Effect")
 @export var types:Array[GlobalEnums.CombinationType]
-@export var create_specific:Array[Ingredient]
-@export var create_random_queries:Array[IngredientQuery]
+@export var create_queries:Array[IngredientQuery]

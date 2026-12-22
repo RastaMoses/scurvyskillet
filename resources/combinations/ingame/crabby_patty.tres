@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dlqoe0w6adshx"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_pevc1"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_o24w7"]
+
+[resource]
+script = ExtResource("2_o24w7")
+name = "Crabby Patty"
+description = "Sandwich Combination and Random Ingredient (different each dish) used: Gain 20 Gold"
+requirements = Array[int]([3, 5])
+rarity = 3
+combination_group = 2
+types = Array[int]([3])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

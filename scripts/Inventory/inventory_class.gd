@@ -183,7 +183,7 @@ func get_unique_base_ingredients(card_pool:Array[Card] = current_cards) -> Array
 		unique_ingr.append(i.base_stats)
 	return unique_ingr
 
-func get_rarity_amount_in_inventory(search, card_pool:Array[Card] = current_cards) -> int:
+func get_rarity_amount_in_inventory(search:GlobalEnums.Rarity, card_pool:Array[Card] = current_cards) -> int:
 	var rarity_ingr:Array[Card]
 	for i in card_pool:
 		if rarity_ingr.has(i):

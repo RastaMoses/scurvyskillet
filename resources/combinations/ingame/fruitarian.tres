@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://wsu3r4ovrakv"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_py625"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_cjeli"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_h2csu"]
+
+[sub_resource type="Resource" id="Resource_h2csu"]
+script = ExtResource("1_py625")
+rarity = Array[int]([3])
+tags = Array[int]([5, 6, 15, 7])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("2_cjeli")
+name = "Fruitarian"
+description = "Only Fruit, Vegetable, Leaf and Grain: Create a Legendary Fruit, Vegetable, Leaf or Grain"
+requirements = Array[int]([2])
+rarity = 3
+combination_group = 3
+rarity_exclusive = true
+types = Array[int]([2])
+create_queries = Array[ExtResource("1_py625")]([SubResource("Resource_h2csu")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

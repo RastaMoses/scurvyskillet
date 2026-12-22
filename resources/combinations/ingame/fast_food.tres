@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dx7euomutdn6e"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_fq4hc"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_5hnt6"]
+
+[resource]
+script = ExtResource("2_5hnt6")
+name = "Fast Food"
+description = "3 Ingredients used multiple times: [-10%] Nutrition times the highest amount of duplicates"
+requirements = Array[int]([1])
+rarity = 4
+types = Array[int]([1])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"
