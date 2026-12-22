@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://e6vfyq8orghr"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_3bdn2"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_ry2wv"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_glwc6"]
 
 [resource]
 script = ExtResource("1_3bdn2")
 name = "Reinheitsgebot"
 description = "Exactly a Drink, Ferment and Grain Ingredient used: Create 3 Beer"
-types = Array[int]([2])
+requirements = Array[int]([1, 2])
 rarity = 3
+types = Array[int]([2])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

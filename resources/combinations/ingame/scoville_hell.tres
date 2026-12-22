@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://2bb6gp0epjio"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_5li2r"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_gksmi"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_nj3du"]
 
 [resource]
 script = ExtResource("1_5li2r")
 name = "Scoville Hell"
 description = "Spicy Flavour is stronger than the other Flavours combined: [-25%] to Nutrition and all Flavours except Spicy, which gains [+100%]"
-types = Array[int]([0, 1])
+requirements = Array[int]([8])
 rarity = 2
+types = Array[int]([0, 1])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

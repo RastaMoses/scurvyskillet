@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://ceu504e1xeil1"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_d2jc0"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_i5g18"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_3p0oh"]
 
 [resource]
 script = ExtResource("1_d2jc0")
 name = "Sourdough Rising"
 description = "Used Dough was in no other Recipe: Create a random Pastry"
-types = Array[int]([2])
+requirements = Array[int]([3, 5])
 rarity = 1
+types = Array[int]([2])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

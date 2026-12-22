@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://y4towedqd53i"]
 
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_3olfs"]
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_6wpsb"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_14war"]
 
 [resource]
 script = ExtResource("1_6wpsb")
 name = "Slop"
 description = "No Recipe: [-50%] to all Flavours and Nutrition"
-types = Array[int]([1])
+requirements = Array[int]([3])
 rarity = 4
+types = Array[int]([1])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

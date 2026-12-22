@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://clbb4cut4flmr"]
 
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_c8f2j"]
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_hf1l6"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_s8ky2"]
 
 [resource]
 script = ExtResource("1_hf1l6")
 name = "Deep Fried"
 description = "More Oil Ingredients than (counted seperately) Fish, Meat, Monster, Vegetables, Fruit used (min 1): [+100%] Heartiness and Nutrition; [-50%] Freshness"
-types = Array[int]([1, 0])
+requirements = Array[int]([1, 2])
 rarity = 2
+types = Array[int]([1, 0])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

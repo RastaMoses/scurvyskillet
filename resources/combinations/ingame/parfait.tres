@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://xkhrie3vipl6"]
 
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_5trgp"]
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_bobom"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_ddeu1"]
 
 [resource]
 script = ExtResource("1_bobom")
 name = "Parfait"
 description = "Dairy, Fruit and Grain used: "
+requirements = Array[int]([2])
 types = Array[int]([0])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

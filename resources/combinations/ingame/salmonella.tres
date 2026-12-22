@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://by8e78pyvxnf0"]
 
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_4x5mr"]
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_dn1gp"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_bd3w6"]
 
 [resource]
 script = ExtResource("1_dn1gp")
 name = "Salmonella"
 description = "A Fish, Meat and Monster Ingredient used: Lose 1 Morale"
-types = Array[int]([3])
+requirements = Array[int]([2])
 rarity = 4
+types = Array[int]([3])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

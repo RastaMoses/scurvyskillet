@@ -8,6 +8,7 @@
 script = ExtResource("2_g36yy")
 name = "3-Course Meal"
 description = "If a starter and dessert and something else are present, all stats [x1.5]"
-types = Array[int]([0])
+requirements = Array[int]([0, 1])
 rarity = 2
+types = Array[int]([0])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

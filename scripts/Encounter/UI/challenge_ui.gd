@@ -16,6 +16,8 @@ extends Control
 @export var combination_display_scene:PackedScene
 @export var combination_inventory:Inventory
 @export var combination_inventory_scroll:InventoryScrollbar
+@export_subgroup("Combination Effects")
+@export var brain_freeze_overlay:TextureRect
 @export_subgroup("Dish")
 @export var dish_stats_display:StatsDisplayer
 @export var pan_highlight:Control
@@ -132,6 +134,14 @@ func toggle_result_buttons(value):
 
 func scroll_bar_auto_bottom():
 	combination_display_scroll.scroll_vertical = combination_display_scroll.get_v_scroll_bar().max_value
+
+func set_brain_freeze():
+	brain_freeze_overlay.show()
+	toggle_result_buttons(false)
+	await get_tree().create_timer(20).timeout
+	brain_freeze_overlay.hide()
+	toggle_result_buttons(true)
+
 #endregion
 #region Button
 

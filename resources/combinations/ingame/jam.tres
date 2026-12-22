@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://p7smwy7l7h7p"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_p418l"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_r5pfb"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_mm8d1"]
 
 [resource]
 script = ExtResource("1_p418l")
 name = "Jam"
 description = "Sweet is the Strongest Flavour and used 3 Fruit: Create 2 Jam"
-types = Array[int]([2])
+requirements = Array[int]([1, 2, 8])
 rarity = 1
+types = Array[int]([2])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://bni4k4u5kgycl"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_eliyr"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_t4ymu"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_jhxh4"]
 
 [resource]
 script = ExtResource("1_eliyr")
 name = "Cheap"
 description = "Only Common Ingredients used: Gain [5] Money"
+requirements = Array[int]([6])
 types = Array[int]([3])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

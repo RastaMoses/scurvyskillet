@@ -76,6 +76,7 @@
 [ext_resource type="Texture2D" uid="uid://3ntidflxxyjh" path="res://sprites/interface/scenes/cooking scene/scene_cooking_dice_spicy.png" id="66_mvvmk"]
 [ext_resource type="Texture2D" uid="uid://bs2uq23jti7pu" path="res://sprites/interface/scenes/cooking scene/scene_cooking_dice_meaty.png" id="67_2bj75"]
 [ext_resource type="Texture2D" uid="uid://c6sve5qqxbut0" path="res://sprites/interface/scenes/cooking scene/scene_cooking_dice_fresh.png" id="68_sxkpw"]
+[ext_resource type="Texture2D" uid="uid://st5xclon2uss" path="res://sprites/placeholder/—Pngtree—icy texture a captivating pattern_15154501.png" id="73_lt0me"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ecqho"]
 friction = 0.03
@@ -98,11 +99,6 @@ anchors_preset = 0
 mouse_filter = 1
 mouse_behavior_recursive = 1
 script = ExtResource("1_glswj")
-req_nutrition = 4
-par_nutrition = 2
-s_random_ingredient_amount = 0
-p_random_ingredient_amount = 0
-f_random_ingredient_amount = 0
 
 [node name="Dish" type="Control" parent="." unique_id=497250350 node_paths=PackedStringArray("ui")]
 anchors_preset = 0
@@ -143,7 +139,7 @@ polygon = PackedVector2Array(-229.75171, -153.40854, -159.75171, -174.40854, -94
 [node name="center" type="Node2D" parent="Dish/Dice_Display/Pan" unique_id=383728228]
 position = Vector2(1349, 420)
 
-[node name="UI" type="Control" parent="." unique_id=96621391 node_paths=PackedStringArray("challenge", "required_stats", "result_stats_display", "result_toggle_panel_button", "result_end_button", "result_screen", "result_panel", "combination_vbox", "combination_display_scroll", "combination_inventory", "combination_inventory_scroll", "dish_stats_display", "pan_highlight", "drop_area", "reset_button", "finish_dish_button", "plate_parent", "plates_shadow", "des_vbox", "inventory_display")]
+[node name="UI" type="Control" parent="." unique_id=96621391 node_paths=PackedStringArray("challenge", "required_stats", "result_stats_display", "result_toggle_panel_button", "result_end_button", "result_screen", "result_panel", "combination_vbox", "combination_display_scroll", "combination_inventory", "combination_inventory_scroll", "brain_freeze_overlay", "dish_stats_display", "pan_highlight", "drop_area", "reset_button", "finish_dish_button", "plate_parent", "plates_shadow", "des_vbox", "inventory_display")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -165,6 +161,7 @@ combination_display_scroll = NodePath("ResultScreen/ResultPanel/ResultVbox/Scrol
 combination_display_scene = ExtResource("60_t1n2v")
 combination_inventory = NodePath("ResultScreen/ResultPanel/CombinationInventory")
 combination_inventory_scroll = NodePath("ResultScreen/ResultPanel/CombinationInventory/InventoryUI/InvScrollContainer")
+brain_freeze_overlay = NodePath("ResultScreen/BrainFreezePNG")
 dish_stats_display = NodePath("Cooking/Stats")
 pan_highlight = NodePath("Cooking/Pan/highlight")
 drop_area = NodePath("Cooking/DropArea")
@@ -1267,6 +1264,20 @@ mouse_behavior_recursive = 2
 theme_override_constants/h_separation = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_ro2u2")
 text = "Toggle"
+
+[node name="BrainFreezePNG" type="TextureRect" parent="UI/ResultScreen" unique_id=1341216292]
+visible = false
+z_index = 100
+layout_mode = 0
+offset_left = -840.0
+offset_top = -56.0
+offset_right = 1088.0
+offset_bottom = 1024.0
+mouse_filter = 0
+mouse_behavior_recursive = 2
+mouse_default_cursor_shape = 4
+texture = ExtResource("73_lt0me")
+expand_mode = 1
 
 [node name="InventoryUI" type="Control" parent="UI" unique_id=460537099 node_paths=PackedStringArray("inventory", "slots", "grid_container", "scroll_container")]
 visible = false

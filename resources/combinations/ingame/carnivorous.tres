@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dmvqfd5xrrgr6"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_5ayj3"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_if7e8"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_yromh"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="3_if7e8"]
+
+[sub_resource type="Resource" id="Resource_kukmm"]
+script = ExtResource("1_5ayj3")
+rarity = Array[int]([0, 1])
+tags = Array[int]([16])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("3_if7e8")
+name = "Carnivorous"
+description = "Only Meat, Fish, Monster, Dairy, or Egg used: Create Common or Uncommon Leftovers times the ingredients used"
+requirements = Array[int]([2])
+rarity = 1
+types = Array[int]([2])
+create_random_queries = Array[ExtResource("1_5ayj3")]([SubResource("Resource_kukmm")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

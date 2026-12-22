@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dcf1fijsh2osx"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_51rx5"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_d7qcn"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_whkow"]
 
 [resource]
 script = ExtResource("1_51rx5")
 name = "Lacking"
 description = "Any Flavour is negative: [-30%] Nutrition"
-types = Array[int]([1])
+requirements = Array[int]([8])
 rarity = 4
+types = Array[int]([1])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

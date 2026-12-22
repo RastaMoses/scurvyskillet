@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="Combination" format=3 uid="uid://u0qayc02q0kg"]
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_2e6vw"]
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_22h1h"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_feeif"]
 
 [resource]
 script = ExtResource("1_2e6vw")
 name = "Sandwich"
 description = "2 Pastry, a Vegetable and a Meat or Fish used: "
-types = Array[int]([0])
+requirements = Array[int]([1, 2, 4])
 rarity = 1
+types = Array[int]([0])
 metadata/_custom_type_script = "uid://budyq2mxcg0tx"

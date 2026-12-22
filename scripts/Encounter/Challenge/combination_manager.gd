@@ -25,6 +25,10 @@ var mult_flavours:Dictionary[GlobalEnums.Flavour, Array]  = {GlobalEnums.Flavour
 GlobalEnums.Flavour.SPICY : [1.0], GlobalEnums.Flavour.HEARTY : [1.0], GlobalEnums.Flavour.FRESH : [1.0]}
 var mult_nutrition:Array[float] = [1.0]
 
+#Combination Specific Activator Bools
+var brain_freeze_timeout:bool = false
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var dir_path := "res://resources/combinations/ingame/"
@@ -45,6 +49,9 @@ func start_combinations(new_dish:Dish):
 		challenge.ui.add_combination_result(combination, active_combinations[combination])
 		#Wait for animation end
 		await get_tree().create_timer(1).timeout
+		if brain_freeze_timeout:
+			challenge.ui.set_brain_freeze()
+			brain_freeze_timeout = false
 	challenge.ui.combinations_done()
 	
 #region Requirements
@@ -286,6 +293,8 @@ func check_combinations():
 	and dish.current_cards.back().committed_stats.tags.has(GlobalEnums.Tags.SPICE)):
 		set_comb_active("Topping",[[dish.current_cards.back()],[dish.current_cards[dish.current_cards.size()-2]]])
 
+#endregion
+#region Count
 	#Brain Freeze
 	if (float(dish.current_cards.size())/2.0 <= dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Ice")).size()):
 		set_comb_active("Brain Freeze")
@@ -345,6 +354,9 @@ func check_combinations():
 		set_comb_active("Slop")
 	#endregion
 #endregion
+
+
+
 #region Effects
 func activate_effects(combination:Combination):
 	upgraded_dish = dish.duplicate()
@@ -355,12 +367,19 @@ func activate_effects(combination:Combination):
 	
 	match combination.name:
 	#region Buffs
+		"Antipasti":
+			var starter_cards := dish.get_all_cards_with_ability(ability_manager.get_ability_by_name("Starter"))
+			for card:Card in starter_cards:
+				for i in card.committed_stats.nutrition:
+					mult_nutrition.append(1.1)
 		"Quishe":
 			mult_nutrition.append(2.0)
 		"3-Course Meal":
 			mult_nutrition.append(1.5)
 			for flav in mult_flavours:
 				mult_flavours[flav].append(1.5)
+		"Beef Wellington":
+			mult_flavours[GlobalEnums.Flavour.HEARTY].append(2.0)
 		"Buttercob":
 			mult_nutrition.append(1.25)
 		"Dolmades":
@@ -412,6 +431,8 @@ func activate_effects(combination:Combination):
 			for flavour in mult_flavours:
 				mult_flavours[flavour].append(0.5)
 			mult_nutrition.append(0.5)
+		"Brain Freeze":
+			brain_freeze_timeout = true
 		"Dry":
 			mult_flavours[GlobalEnums.Flavour.FRESH].append(float(3.0/4.0))
 		"Lacking":
@@ -451,6 +472,9 @@ func activate_effects(combination:Combination):
 		
 	#endregion
 	#region Create
+		"Carnivorous":
+			for card in dish.current_cards:
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_random_queries[0])], combination)
 		"Chocolate":
 			var lowest:int = dish.get_all_cards_with_tag(GlobalEnums.Tags.DAIRY).size()
 			var sugar = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Sugar")).size()
