@@ -113,6 +113,9 @@ func check_combinations():
 	if dish.flavours[GlobalEnums.Flavour.SPICY] > dish.flavours[GlobalEnums.Flavour.FRESH] + dish.flavours[GlobalEnums.Flavour.HEARTY] + dish.flavours[GlobalEnums.Flavour.SWEET]:
 		set_comb_active("Scoville Hell")
 	
+	#Snack
+	if dish.nutrition < 6:
+		set_comb_active("Snack")
 #endregion
 #region Tags
 #Check for tags
@@ -151,7 +154,10 @@ func check_combinations():
 		set_comb_active("Dry")
 	
 	#Fruitarian
-	if (dish.get_cards_with_tags([GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.LEAF, GlobalEnums.Tags.GRAINS,GlobalEnums.Tags.VEGETABLE]).size() == dish.current_cards.size()):
+	
+	if (dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.MONSTER,
+	 GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.EGG, GlobalEnums.Tags.FISH, GlobalEnums.Tags.GRAINS,
+	 GlobalEnums.Tags.OIL, GlobalEnums.Tags.PASTRY, GlobalEnums.Tags.SPICE, GlobalEnums.Tags.SWEETS]).size() == 0):
 		set_comb_active("Fruitarian")
 	
 	#Hunger For More
@@ -209,6 +215,22 @@ func check_combinations():
 	and dish.can_cover_tags([GlobalEnums.Tags.FRUIT, GlobalEnums.Tags.DRINK])):
 		set_comb_active("Smoothie", [smoothie_drink_cards, smoothie_fruit_cards])
 	
+	#Soup
+	var soup_cards:Array[Card] = dish.get_cards_with_tags([GlobalEnums.Tags.DRINK, GlobalEnums.Tags.VEGETABLE])
+	if soup_cards.size() >= 3 and dish.can_cover_tags([GlobalEnums.Tags.DRINK, GlobalEnums.Tags.VEGETABLE]):
+		set_comb_active("Soup", soup_cards)
+	
+	#Stew
+	var stew_tags:Array[GlobalEnums.Tags] = [GlobalEnums.Tags.MEAT, GlobalEnums.Tags.VEGETABLE, 
+	GlobalEnums.Tags.OIL, GlobalEnums.Tags.SPICE, GlobalEnums.Tags.FISH, GlobalEnums.Tags.LEFTOVERS]
+	if dish.get_cards_with_tags(stew_tags).size() == dish.current_cards.size():
+		set_comb_active("Stew")
+	
+	#Suspicious Brew
+	var suspicious_cards:Array[Card] = dish.get_all_cards_with_tag(GlobalEnums.Tags.MONSTER)
+	if suspicious_cards.size() >= 2:
+		set_comb_active("Suspicious Brew", suspicious_cards)
+	
 	#Reinheitsgebot
 	if (dish.can_cover_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.FERMENT, GlobalEnums.Tags.DRINK])
 	and dish.current_cards.size() <= 3):
@@ -259,6 +281,14 @@ func check_combinations():
 	var dish_countries:Array[GlobalEnums.Country] = dish.get_countries_in_inventory()
 	if dish.can_cover_countries(dish_countries) and dish_countries.size() >= 4:
 		set_comb_active("Fusion Kitchen")
+	#Tex-Mex
+	var meso_cards:Array[Card] = dish.get_all_cards_with_country(GlobalEnums.Country.JUNGLE)
+	var tex_mex_cards:Array[Card] = []
+	for card:Card in meso_cards:
+		if card.committed_stats.country.size() >= 2:
+			tex_mex_cards.append(card)
+	if tex_mex_cards.size() == meso_cards.size():
+		set_comb_active("Tex-Mex", tex_mex_cards)
 #endregion
 #region Abilities
 #3-Course Meal
@@ -392,7 +422,16 @@ func check_combinations():
 					break
 					
 #endregion
-
+#region Dice
+	#Sialagogue
+	var hearty_dice := dish.get_all_dice_of_flavours([GlobalEnums.Flavour.HEARTY])
+	var sialagogue_dice:Array[Dice]
+	for die:Dice in hearty_dice:
+		if die.number == 6:
+			sialagogue_dice.append(die)
+	if sialagogue_dice.size() >= 4:
+		set_comb_active("Sialagogue")
+#endregion
 #region Other Combinations
 #check for other combinations HAS TO BE LAST TO BE CHECKED
 	#Crabby Patty
@@ -446,8 +485,6 @@ func check_combinations():
 #region Effects
 func activate_effects(combination:Combination):
 	upgraded_dish = dish.duplicate()
-	#activate based on effect type (if has debuff come last)
-	
 	#DEBUGGING
 	print(combination.name + " is active in dish")
 	
@@ -469,6 +506,10 @@ func activate_effects(combination:Combination):
 		"Curry":
 			mult_flavours[GlobalEnums.Flavour.SPICY].append(1.3)
 			mult_flavours[GlobalEnums.Flavour.HEARTY].append(1.2)
+		"Deep Fried":
+			mult_flavours[GlobalEnums.Flavour.HEARTY].append(2.0)
+			mult_nutrition.append(2.0)
+			mult_flavours[GlobalEnums.Flavour.FRESH].append(0.5)
 		"Diverse Palette":
 			var lowest_cards_amount:int = 1
 			for rarity:GlobalEnums.Rarity in GlobalEnums.Rarity:
@@ -509,6 +550,15 @@ func activate_effects(combination:Combination):
 				
 		"Salad":
 			mult_flavours[GlobalEnums.Flavour.FRESH].append(1.3)
+		"Sialagogue":
+			mult_nutrition.append(1.5)
+		"Snack":
+			for flavour:GlobalEnums.Flavour in GlobalEnums.Flavour:
+				for i in dish.nutrition:
+					mult_flavours[flavour].append(1.1)
+		"Stew":
+			mult_nutrition.append(1.3)
+			mult_flavours[GlobalEnums.Flavour.HEARTY].append(1.3)
 		"Sushi":
 			var sushi_mult:float
 			var unique_cards = []
@@ -526,10 +576,7 @@ func activate_effects(combination:Combination):
 					continue
 				if second_last_card_flavours[GlobalEnums.Flavour[flavour]] > 0:
 					mult_flavours[GlobalEnums.Flavour[flavour]].append(1.3)
-		"Deep Fried":
-			mult_flavours[GlobalEnums.Flavour.HEARTY].append(2.0)
-			mult_nutrition.append(2.0)
-			mult_flavours[GlobalEnums.Flavour.FRESH].append(0.5)
+		
 			
 	#endregion
 	#region Debuffs
@@ -583,7 +630,10 @@ func activate_effects(combination:Combination):
 				if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
 					continue
 				mult_flavours[GlobalEnums.Flavour[flavour]].append(0.5)
-		
+		"Tex-Mex":
+			for i in active_combinations[combination].size():
+				mult_flavours[GlobalEnums.Flavour.SWEET].append(1.1)
+			mult_flavours[GlobalEnums.Flavour.SPICY].append(0.6)
 	#endregion
 	#region Player
 		"Admit Defeat":
@@ -636,7 +686,8 @@ func activate_effects(combination:Combination):
 			for i in lowest:
 				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Fruitarian":
-			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+			for i in clampi(floori(float(dish.current_cards.size())/2.0),1,dish.current_cards.size()):
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 		"Jam":
 			for i in 2:
 				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
@@ -658,6 +709,12 @@ func activate_effects(combination:Combination):
 		"Rum":
 			add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Sourdough Rising":
+			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		"Soup":
+			var soup_cards:Array[Card] = active_combinations[combination]
+			for i in floori(float(soup_cards.size())/3.0):
+				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
+		"Suspicious Brew":
 			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 	#endregion
 	

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://cm4pkss14ywpr"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_quqxe"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_cxvub"]
+
+[resource]
+script = ExtResource("2_cxvub")
+name = "Snack"
+description = "Nutrition under 6: Increase all Flavours by [+10%] times Nutrition"
+requirements = Array[int]([8])
+types = Array[int]([0])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

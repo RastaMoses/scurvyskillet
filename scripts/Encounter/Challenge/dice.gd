@@ -1,4 +1,5 @@
 extends RigidBody2D
+class_name Dice
 
 #PARAMS
 @export var pixel_multiple:int = 8

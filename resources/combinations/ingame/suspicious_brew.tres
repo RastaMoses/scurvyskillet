@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://ilbxyktdth8t"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_nobbd"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_bh3qr"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_i8dcr"]
+
+[sub_resource type="Resource" id="Resource_bh3qr"]
+script = ExtResource("1_nobbd")
+tags = Array[int]([9])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("2_i8dcr")
+name = "Suspicious Brew"
+description = "2 Monster used: Create 1 Monster"
+requirements = Array[int]([2, 1])
+combination_group = 1
+rarity_exclusive = true
+types = Array[int]([2])
+create_queries = Array[ExtResource("1_nobbd")]([SubResource("Resource_bh3qr")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

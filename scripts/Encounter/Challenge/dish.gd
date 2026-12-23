@@ -148,3 +148,18 @@ func reroll_die(die):
 	flavours[die.flavour] += roll_result
 
 #endregion
+#region Get Dice Info
+func get_all_dice_of_flavours(flavours:Array[GlobalEnums.Flavour]) -> Array[Dice]:
+	var dice_of_flavours:Array[Dice]
+	for die:Dice in dice:
+		if flavours.has(die.flavour):
+			dice_of_flavours.append(die)
+	return dice_of_flavours
+
+func get_all_dice_with_numbers(numbers:Array[int]) -> Array[Dice]:
+	var dice_with_numbers:Array[Dice]
+	for die:Dice in dice:
+		if numbers.has(die.number):
+			dice_with_numbers.append(die)
+	return dice_with_numbers
+#endregion
