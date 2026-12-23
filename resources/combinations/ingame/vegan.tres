@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://dgwltunt06iwg"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_mn4rs"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_f5ygu"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_isvje"]
+
+[sub_resource type="Resource" id="Resource_isvje"]
+script = ExtResource("1_mn4rs")
+rarity = Array[int]([2])
+tags = Array[int]([5, 15, 6, 7])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("2_f5ygu")
+name = "Vegan"
+description = "No Meat, Fish, Monster, Egg and Dairy used: Create Rare Vegetable, Fruit, Grains or Leaf times half the ingredients used"
+requirements = Array[int]([2])
+rarity = 2
+combination_group = 3
+rarity_exclusive = true
+types = Array[int]([2])
+create_queries = Array[ExtResource("1_mn4rs")]([SubResource("Resource_isvje")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

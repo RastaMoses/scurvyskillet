@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://toqut137sla3"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_hh035"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_gv0vr"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_vr1vr"]
+
+[sub_resource type="Resource" id="Resource_hh035"]
+script = ExtResource("1_hh035")
+tags = Array[int]([16])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("2_vr1vr")
+name = "Certainly Enough"
+description = "Win conditions met before recipes: Create 3 Leftovers"
+requirements = Array[int]([8])
+rarity = 1
+combination_group = 4
+rarity_exclusive = true
+types = Array[int]([2])
+create_queries = Array[ExtResource("1_hh035")]([SubResource("Resource_hh035")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

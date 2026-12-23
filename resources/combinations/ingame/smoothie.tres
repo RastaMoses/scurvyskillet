@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="1_t31gm"]
 [ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_vscbn"]
-[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_cyk7r"]
 
 [resource]
 script = ExtResource("1_t31gm")

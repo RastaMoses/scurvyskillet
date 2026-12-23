@@ -41,8 +41,8 @@ func _ready() -> void:
 func start_combinations(new_dish:Dish):
 	dish = new_dish
 	check_combinations()
-	order_active_combinations()
-	for combination in active_combinations:
+	var ordered_combs := order_active_combinations()
+	for combination:Combination in ordered_combs:
 		activate_effects(combination)
 		apply_multipliers()
 		#UI Combination
@@ -63,6 +63,26 @@ func check_combinations():
 		return
 #region Stats
 #Check for stats
+	#Calculated
+	var calculated:bool = true
+	for flavour in GlobalEnums.Flavour:
+		if dish.flavours[flavour] != challenge.resource.req_flavours[flavour]:
+			calculated = false
+	if dish.nutrition != challenge.resource.req_nutrition:
+		calculated = false
+	if calculated:
+		set_comb_active("Calculated")
+	
+	#Certainly Enough
+	var enough:bool = true
+	for flavour in GlobalEnums.Flavour:
+		if dish.flavours[flavour] < challenge.resource.req_flavours[flavour]:
+			enough = false
+	if dish.nutrition < challenge.resource.req_nutrition:
+		enough = false
+	if enough:
+		set_comb_active("Certainly Enough")
+	
 	#Lacking
 	if (dish.flavours[GlobalEnums.Flavour.SWEET] < 0
 	or dish.flavours[GlobalEnums.Flavour.SPICY] < 0
@@ -81,6 +101,22 @@ func check_combinations():
 	#Overabundance
 	if dish.nutrition >= floori(challenge.resource.req_nutrition * 1.5):
 		set_comb_active("Overabundance")
+	
+	#Residual
+	var highest_stat:int = 0
+	var highest_req_flavour:GlobalEnums.Flavour
+	for flavour in challenge.resource.req_flavours:
+		if challenge.resource.req_flavours[flavour] > highest_stat:
+			highest_req_flavour = flavour
+			highest_stat = challenge.resource.req_flavours[flavour]
+	if highest_stat < challenge.resource.req_nutrition:
+		highest_stat = challenge.resource.req_nutrition
+		highest_req_flavour = GlobalEnums.Flavour.NONE
+	if highest_req_flavour != GlobalEnums.Flavour.NONE:
+		if dish.flavours[highest_req_flavour] >= challenge.resource.req_flavours[highest_req_flavour] * 2:
+			set_comb_active("Residual")
+	elif dish.nutrition >= challenge.resource.req_nutrition * 2:
+		set_comb_active("Residual")
 	
 	#Roast
 	var roast_card:Card = null
@@ -116,6 +152,16 @@ func check_combinations():
 	#Snack
 	if dish.nutrition < 6:
 		set_comb_active("Snack")
+	
+	#Sufficient
+	var sufficient:bool = true
+	for flavour in GlobalEnums.Flavour:
+		if dish.flavours[flavour] < challenge.resource.par_flavours[flavour]:
+			sufficient = false
+	if dish.nutrition < challenge.resource.par_nutrition:
+		sufficient = false
+	if sufficient:
+		set_comb_active("Sufficient")
 #endregion
 #region Tags
 #Check for tags
@@ -156,7 +202,7 @@ func check_combinations():
 	#Fruitarian
 	
 	if (dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.MONSTER,
-	 GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.EGG, GlobalEnums.Tags.FISH, GlobalEnums.Tags.GRAINS,
+	 GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.EGG, GlobalEnums.Tags.FISH, GlobalEnums.Tags.LEAF,
 	 GlobalEnums.Tags.OIL, GlobalEnums.Tags.PASTRY, GlobalEnums.Tags.SPICE, GlobalEnums.Tags.SWEETS]).size() == 0):
 		set_comb_active("Fruitarian")
 	
@@ -236,7 +282,15 @@ func check_combinations():
 	and dish.current_cards.size() <= 3):
 		var beer_cards = dish.get_cards_with_tags([GlobalEnums.Tags.GRAINS, GlobalEnums.Tags.FERMENT, GlobalEnums.Tags.DRINK])
 		set_comb_active("Reinheitsgebot", [beer_cards])
-
+	
+	#Vegan
+	if (dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.MONSTER,
+	 GlobalEnums.Tags.DAIRY, GlobalEnums.Tags.EGG, GlobalEnums.Tags.FISH]).size() == 0):
+		set_comb_active("Vegan")
+	
+	#Vegetarian
+	if (dish.get_cards_with_tags([GlobalEnums.Tags.MEAT, GlobalEnums.Tags.MONSTER, GlobalEnums.Tags.FISH]).size() == 0):
+		set_comb_active("Vegetarian")
 #endregion
 #region Rarity
 #Check for Rarity
@@ -378,7 +432,17 @@ func check_combinations():
 	if (dish.current_cards.size() >= 2
 	and dish.current_cards.back().committed_stats.tags.has(GlobalEnums.Tags.SPICE)):
 		set_comb_active("Topping",[[dish.current_cards.back()],[dish.current_cards[dish.current_cards.size()-2]]])
-
+	
+	#Watered-Down
+	var drinks_cards:Array[Card] = dish.get_all_cards_with_tag(GlobalEnums.Tags.DRINK)
+	var water_cards:Array[Card] = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Water"))
+	if drinks_cards.size() >= 3 and water_cards.size() >= 1:
+		var non_water_drinks := drinks_cards.duplicate()
+		for card:Card in drinks_cards:
+			if card.base_stats.name == "Water":
+				non_water_drinks.erase(card)
+		if non_water_drinks.size() >= 2:
+			set_comb_active("Watered-Down", drinks_cards)
 #endregion
 #region Count
 	#Brain Freeze
@@ -423,6 +487,14 @@ func check_combinations():
 					
 #endregion
 #region Dice
+	#Mild
+	var spicy_rolls_sum:int = 0
+	var spicy_dice:Array[Dice] = dish.get_all_dice_of_flavours([GlobalEnums.Flavour.SPICY])
+	for die:Dice in spicy_dice:
+		spicy_rolls_sum += die.number
+	if floori(float(spicy_rolls_sum)/float(spicy_dice.size())) <= 2:
+		set_comb_active("Mild")
+	
 	#Sialagogue
 	var hearty_dice := dish.get_all_dice_of_flavours([GlobalEnums.Flavour.HEARTY])
 	var sialagogue_dice:Array[Dice]
@@ -477,7 +549,7 @@ func check_combinations():
 	#check for slop (no other active combinations) -----------LAST
 	if active_combinations.is_empty():
 		set_comb_active("Slop")
-	#endregion
+	
 #endregion
 
 
@@ -529,6 +601,8 @@ func activate_effects(combination:Combination):
 				mult_flavours[flavour].append(1.5)
 			for flavour in dish.get_lowest_flavours(dish.flavours):
 				mult_flavours[flavour].append(1.5)
+		"Mild":
+			mult_flavours[GlobalEnums.Flavour.FRESH].append(1.25)
 		"Pure":
 			var pure_greatest_flavours = dish.get_greatest_flavours(dish.flavours)
 			for flavour in GlobalEnums.Flavour:
@@ -634,10 +708,34 @@ func activate_effects(combination:Combination):
 			for i in active_combinations[combination].size():
 				mult_flavours[GlobalEnums.Flavour.SWEET].append(1.1)
 			mult_flavours[GlobalEnums.Flavour.SPICY].append(0.6)
+		"Watered-Down":
+			var non_water_drinks := active_combinations[combination].duplicate()
+			for card:Card in active_combinations[combination]:
+				if card.base_stats.name == "Water":
+					non_water_drinks.erase(card)
+			var random_drink_used:Ingredient = non_water_drinks[randi_range(0, non_water_drinks.size()-1)].base_stats
+			add_ingredients_to_player([random_drink_used], combination)
+			var most_dice_flavour:GlobalEnums.Flavour = GlobalEnums.Flavour.NONE
+			var dice_amount:int = -1
+			for flavour in GlobalEnums.Flavour:
+				var amount_per_flavour:int = dish.get_all_dice_of_flavours(flavour).size()
+				if amount_per_flavour > dice_amount:
+					most_dice_flavour = flavour
+					dice_amount = amount_per_flavour
+				elif amount_per_flavour == dice_amount:
+					#On tie take lower flavour to debuff
+					if dish.flavours[flavour] <= dish.flavours[most_dice_flavour]:
+						most_dice_flavour = flavour
+						dice_amount = amount_per_flavour
+			mult_flavours[most_dice_flavour].append(0.8)
+			
 	#endregion
 	#region Player
 		"Admit Defeat":
 			add_morale(-1, combination)
+		"Calculated":
+			add_money(+10, combination)
+			add_morale(+1, combination)
 		"Cheap":
 			add_money(+5, combination)
 		"Crabby Patty":
@@ -675,6 +773,9 @@ func activate_effects(combination:Combination):
 		"Carnivorous":
 			for card in dish.current_cards:
 				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		"Certainly Enough":
+			for i in 3:
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 		"Chocolate":
 			var lowest:int = dish.get_all_cards_with_tag(GlobalEnums.Tags.DAIRY).size()
 			var sugar = dish.get_cards_of_ingredient(item_pool.get_ingredient_by_name("Sugar")).size()
@@ -706,6 +807,24 @@ func activate_effects(combination:Combination):
 		"Reinheitsgebot":
 			for i in 3:
 				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
+		"Residual":
+			var highest_stat:int = 0
+			var highest_req_flavour:GlobalEnums.Flavour
+			for flavour in challenge.resource.req_flavours:
+				if challenge.resource.req_flavours[flavour] > highest_stat:
+					highest_req_flavour = flavour
+					highest_stat = challenge.resource.req_flavours[flavour]
+			if highest_stat < challenge.resource.req_nutrition:
+				highest_stat = challenge.resource.req_nutrition
+				highest_req_flavour = GlobalEnums.Flavour.NONE
+			
+			var query = IngredientQuery.new()
+			if highest_req_flavour != GlobalEnums.Flavour.NONE:
+				query.min_flavours[highest_req_flavour] = 2
+			else:
+				query.min_nutrition = 2
+			for i in 2:
+				add_ingredients_to_player([item_pool.get_random_ingredient(query)], combination)
 		"Rum":
 			add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
 		"Sourdough Rising":
@@ -714,8 +833,17 @@ func activate_effects(combination:Combination):
 			var soup_cards:Array[Card] = active_combinations[combination]
 			for i in floori(float(soup_cards.size())/3.0):
 				add_ingredients_to_player([combination.create_queries[0].specific_ingredient], combination)
+		"Sufficient":
+			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
 		"Suspicious Brew":
 			add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		"Vegan":
+			for i in clampi(floori(float(dish.current_cards.size())/2.0),1,dish.current_cards.size()):
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		"Vegetarian":
+			for i in clampi(floori(float(dish.current_cards.size())/2.0),1,dish.current_cards.size()):
+				add_ingredients_to_player([item_pool.get_random_ingredient(combination.create_queries[0])], combination)
+		
 	#endregion
 	
 	#region Effects Based on other Effects
@@ -803,16 +931,28 @@ func get_current_nutrition_multiplier_sum(as_percent = false):
 		return int(mult_sum * 100)
 	return mult_sum
 
-func order_active_combinations():
+func order_active_combinations() -> Array[Combination]:
 	#Sort the active combinations based on effec type and specific dependencies (addition before multiply)
-	for comb in active_combinations:
+	var combinations_ordered:Array[Combination]
+	for comb in active_combinations.duplicate(true):
+		combinations_ordered.append(comb)
 		#Exclusive based on rarity (only activate highest rarity combination of comb group)
 		if comb.rarity_exclusive:
 			for i in active_combinations:
 				if i != comb and i.combination_group == comb.combination_group:
 					if i.rarity > comb.rarity:
 						active_combinations.erase(comb)
+						combinations_ordered.erase(comb)
 						break
+	combinations_ordered.sort_custom(sort_by_priority)
+	return combinations_ordered
+
+func sort_by_priority(a, b): 
+	if not a or not b:
+		return false
+	if a.end_priority < b.end_priority:
+		return true
+	return false
 
 func add_ingredients_to_player(ingredients:Array[Ingredient], combination:Combination):
 	if ingredients == [] or ingredients == null or ingredients.has(null):

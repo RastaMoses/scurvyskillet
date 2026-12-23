@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://7fy4pvrjg5td"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_rvc14"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_5b1m0"]
+
+[resource]
+script = ExtResource("2_5b1m0")
+name = "Mild"
+description = "Average Spicy Die Roll 2 or less: [+25%] Fresh"
+requirements = Array[int]([9])
+types = Array[int]([0])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

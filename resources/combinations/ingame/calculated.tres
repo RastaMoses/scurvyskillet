@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://itiuycy42hpb"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_gbb84"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_kvjpk"]
+
+[resource]
+script = ExtResource("2_kvjpk")
+name = "Calculated"
+description = "Before all other Recipes, the exact Flavour and Nutrition was reached: Gain 10 Gold and 1 Morale"
+requirements = Array[int]([8])
+rarity = 3
+types = Array[int]([3])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

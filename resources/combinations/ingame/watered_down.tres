@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://cy22qbbycxg0x"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_7bxuf"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_fv7gs"]
+
+[resource]
+script = ExtResource("2_fv7gs")
+name = "Watered-Down"
+description = "Water and at least 2 other Drink used: Create 1 of the other Drinks used and [-20%] to Flavour with the most Dice"
+requirements = Array[int]([2, 5])
+rarity = 1
+types = Array[int]([1, 2])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

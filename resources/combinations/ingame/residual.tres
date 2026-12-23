@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://cho0e8x82ksc0"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_opfax"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="2_6t1gr"]
+
+[resource]
+script = ExtResource("2_6t1gr")
+name = "Residual"
+description = "Double of the highest win requirements (Flavour or Nutrition) achieved: Gain 2 Ingredients with at min. [2] of the highest win condition"
+requirements = Array[int]([8])
+rarity = 2
+types = Array[int]([2])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

@@ -8,7 +8,7 @@
 script = ExtResource("2_spitf")
 name = "Honey"
 icon = ExtResource("2_p2kqu")
-tags = Array[int]([14])
+tags = Array[int]([14, 2])
 description = "Even bees love it"
 nutrition = 1
 flavours = Dictionary[int, int]({
@@ -17,5 +17,4 @@ flavours = Dictionary[int, int]({
 2: 0,
 3: 0
 })
-sweet = 1
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Combination" format=3 uid="uid://33uh6s437udc"]
+
+[ext_resource type="Script" uid="uid://co1guw0l33280" path="res://scripts/resources/ingredient_query.gd" id="1_u8s4e"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_3wh0m"]
+[ext_resource type="Script" uid="uid://budyq2mxcg0tx" path="res://scripts/resources/combination.gd" id="3_75w6g"]
+
+[sub_resource type="Resource" id="Resource_f5ygu"]
+script = ExtResource("1_u8s4e")
+rarity = Array[int]([1])
+tags = Array[int]([5, 6, 15, 7])
+metadata/_custom_type_script = "uid://co1guw0l33280"
+
+[resource]
+script = ExtResource("3_75w6g")
+name = "Vegetarian"
+description = "No Meat, Fish and Monster used: Create Uncommon Vegetable, Fruit, Grains or Leaf times half the ingredients used"
+requirements = Array[int]([2])
+rarity = 1
+combination_group = 3
+rarity_exclusive = true
+types = Array[int]([2])
+create_queries = Array[ExtResource("1_u8s4e")]([SubResource("Resource_f5ygu")])
+metadata/_custom_type_script = "uid://budyq2mxcg0tx"

@@ -7,13 +7,13 @@
 [sub_resource type="Resource" id="Resource_h2csu"]
 script = ExtResource("1_py625")
 rarity = Array[int]([3])
-tags = Array[int]([5, 15, 7])
+tags = Array[int]([5, 15, 6])
 metadata/_custom_type_script = "uid://co1guw0l33280"
 
 [resource]
 script = ExtResource("2_cjeli")
 name = "Fruitarian"
-description = "Only Fruit, Vegetable, Leftovers or Leaf used: Create Legendary Fruit, Vegetable or Leaf times half the Ingredients used"
+description = "Only Fruit, Vegetable, Leftovers or Grains used: Create Legendary Fruit, Vegetable or Grains times half the Ingredients used"
 requirements = Array[int]([2])
 rarity = 3
 combination_group = 3
