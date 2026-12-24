@@ -11,6 +11,7 @@ name = "Cyclops Chops"
 icon = ExtResource("2_rkhrr")
 tags = Array[int]([8, 9])
 rarity = 3
+country = Array[int]([1])
 description = "Can only play 'Meat' after playing this"
 nutrition = 3
 flavours = Dictionary[int, int]({
@@ -19,6 +20,5 @@ flavours = Dictionary[int, int]({
 2: 5,
 3: 0
 })
-hearty = 5
 abilities = Array[ExtResource("1_cqqoj")]([ExtResource("2_rpyyp")])
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

@@ -9,6 +9,7 @@ script = ExtResource("2_wahxv")
 name = "Chilis"
 icon = ExtResource("2_kmkk6")
 tags = Array[int]([12])
+country = Array[int]([3])
 description = "Not thaaat spicy"
 nutrition = 1
 flavours = Dictionary[int, int]({
@@ -17,5 +18,4 @@ flavours = Dictionary[int, int]({
 2: 0,
 3: 0
 })
-spicy = 1
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

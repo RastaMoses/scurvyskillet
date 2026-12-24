@@ -9,6 +9,7 @@ script = ExtResource("2_fys8o")
 name = "Butter"
 icon = ExtResource("2_ic76q")
 tags = Array[int]([0])
+country = Array[int]([2])
 description = "Spread it thic"
 nutrition = 2
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

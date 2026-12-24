@@ -9,6 +9,7 @@ script = ExtResource("2_px528")
 name = "Chicken Egg"
 icon = ExtResource("2_rar4f")
 tags = Array[int]([2])
+country = Array[int]([1, 2, 3, 4])
 description = "Either way the egg goes in first"
 nutrition = 2
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

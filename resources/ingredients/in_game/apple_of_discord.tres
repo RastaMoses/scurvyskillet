@@ -12,6 +12,7 @@ name = "Apple of Discord"
 icon = ExtResource("4_mwiwg")
 tags = Array[int]([5])
 rarity = 3
+country = Array[int]([1])
 description = "You cannot use this if you used other Fruit Ingredients
 You cannot use Fruit ingredients after this"
 nutrition = 3
@@ -21,7 +22,5 @@ flavours = Dictionary[int, int]({
 2: 0,
 3: 3
 })
-sweet = 3
-fresh = 3
 abilities = Array[ExtResource("1_rihd2")]([ExtResource("2_8au0g"), ExtResource("3_4xsxy")])
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

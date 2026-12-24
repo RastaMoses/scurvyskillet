@@ -9,6 +9,7 @@ script = ExtResource("2_falmh")
 name = "Toursi"
 icon = ExtResource("2_n7k1n")
 tags = Array[int]([3])
+country = Array[int]([1])
 description = "They aged like wine"
 nutrition = 1
 flavours = Dictionary[int, int]({
@@ -17,5 +18,4 @@ flavours = Dictionary[int, int]({
 2: 0,
 3: 0
 })
-spicy = 1
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

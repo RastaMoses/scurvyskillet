@@ -9,6 +9,7 @@ script = ExtResource("2_t7cb0")
 name = "Figs"
 icon = ExtResource("2_emiu8")
 tags = Array[int]([5])
+country = Array[int]([1, 4])
 description = "Everyone loves some thic figs"
 nutrition = 1
 flavours = Dictionary[int, int]({

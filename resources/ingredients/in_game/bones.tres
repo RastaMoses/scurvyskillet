@@ -10,6 +10,7 @@ name = "Bones"
 icon = ExtResource("2_4xgc7")
 tags = Array[int]([16])
 rarity = 1
+country = Array[int]([1, 2, 3, 4])
 nutrition = 1
 flavours = Dictionary[int, int]({
 0: 0,

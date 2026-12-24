@@ -10,5 +10,6 @@ name = "Titan Tofu"
 icon = ExtResource("2_wpg38")
 tags = Array[int]([9, 15])
 rarity = 3
+country = Array[int]([1])
 nutrition = 10
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"
