@@ -66,7 +66,9 @@ func check_combinations():
 	#Calculated
 	var calculated:bool = true
 	for flavour in GlobalEnums.Flavour:
-		if dish.flavours[flavour] != challenge.resource.req_flavours[flavour]:
+		if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+			continue
+		if dish.flavours[GlobalEnums.Flavour[flavour]] != challenge.resource.req_flavours[GlobalEnums.Flavour[flavour]]:
 			calculated = false
 	if dish.nutrition != challenge.resource.req_nutrition:
 		calculated = false
@@ -76,7 +78,9 @@ func check_combinations():
 	#Certainly Enough
 	var enough:bool = true
 	for flavour in GlobalEnums.Flavour:
-		if dish.flavours[flavour] < challenge.resource.req_flavours[flavour]:
+		if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+			continue
+		if dish.flavours[GlobalEnums.Flavour[flavour]] < challenge.resource.req_flavours[GlobalEnums.Flavour[flavour]]:
 			enough = false
 	if dish.nutrition < challenge.resource.req_nutrition:
 		enough = false
@@ -122,6 +126,8 @@ func check_combinations():
 	var roast_card:Card = null
 	var highest_nutrition:int = -5
 	for card in dish.current_cards:
+		if card == null:
+			continue
 		if card.committed_stats.nutrition >= highest_nutrition:
 			highest_nutrition = card.committed_stats.nutrition
 			if card.committed_stats.tags.has(GlobalEnums.Tags.MEAT):
@@ -133,13 +139,15 @@ func check_combinations():
 						var new_card_flavour_sum:int = 0
 						var roast_card_flavour_sum:int = 0
 						for flavour in GlobalEnums.Flavour:
-							new_card_flavour_sum += card.committed_stats.flavours[flavour]
-							roast_card_flavour_sum += roast_card.committed_stats.flavours[flavour]
+							if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+								continue
+							new_card_flavour_sum += card.committed_stats.flavours[GlobalEnums.Flavour[flavour]]
+							roast_card_flavour_sum += roast_card.committed_stats.flavours[GlobalEnums.Flavour[flavour]]
 						if new_card_flavour_sum > roast_card_flavour_sum:
 							roast_card = card
 					else:
 						roast_card = card
-			else:
+			elif roast_card != null:
 				if card.committed_stats.nutrition > roast_card.committed_stats.nutrition:
 					roast_card = null
 	if roast_card != null:
@@ -156,7 +164,9 @@ func check_combinations():
 	#Sufficient
 	var sufficient:bool = true
 	for flavour in GlobalEnums.Flavour:
-		if dish.flavours[flavour] < challenge.resource.par_flavours[flavour]:
+		if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+			continue
+		if dish.flavours[GlobalEnums.Flavour[flavour]] < challenge.resource.par_flavours[GlobalEnums.Flavour[flavour]]:
 			sufficient = false
 	if dish.nutrition < challenge.resource.par_nutrition:
 		sufficient = false
@@ -589,8 +599,10 @@ func activate_effects(combination:Combination):
 				if rarity_amount <= lowest_cards_amount:
 					lowest_cards_amount = rarity_amount
 			for i in lowest_cards_amount:
-				for flavour:GlobalEnums.Flavour in GlobalEnums.Flavour:
-					mult_flavours[flavour].append(1.3)
+				for flavour in GlobalEnums.Flavour:
+					if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+						continue
+					mult_flavours[GlobalEnums.Flavour[flavour]].append(1.3)
 		"Dolmades":
 			mult_flavours[GlobalEnums.Flavour.HEARTY].append(1.5)
 		"Fine Dining":
@@ -617,8 +629,10 @@ func activate_effects(combination:Combination):
 		"Roast":
 			for card:Card in active_combinations[combination]:
 				for flavour in GlobalEnums.Flavour:
-					for i in card.committed_stats.flavours[flavour]:
-						mult_flavours[flavour].append(1.05)
+					if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+						continue
+					for i in card.committed_stats.flavours[GlobalEnums.Flavour[flavour]]:
+						mult_flavours[GlobalEnums.Flavour[flavour]].append(1.05)
 				for i in card.committed_stats.nutrition:
 					mult_nutrition.append(1.05)
 				
@@ -627,9 +641,11 @@ func activate_effects(combination:Combination):
 		"Sialagogue":
 			mult_nutrition.append(1.5)
 		"Snack":
-			for flavour:GlobalEnums.Flavour in GlobalEnums.Flavour:
+			for flavour in GlobalEnums.Flavour:
+				if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+					continue
 				for i in dish.nutrition:
-					mult_flavours[flavour].append(1.1)
+					mult_flavours[GlobalEnums.Flavour[flavour]].append(1.1)
 		"Stew":
 			mult_nutrition.append(1.3)
 			mult_flavours[GlobalEnums.Flavour.HEARTY].append(1.3)
@@ -718,14 +734,16 @@ func activate_effects(combination:Combination):
 			var most_dice_flavour:GlobalEnums.Flavour = GlobalEnums.Flavour.NONE
 			var dice_amount:int = -1
 			for flavour in GlobalEnums.Flavour:
-				var amount_per_flavour:int = dish.get_all_dice_of_flavours(flavour).size()
+				if GlobalEnums.Flavour[flavour] == GlobalEnums.Flavour.NONE:
+					continue
+				var amount_per_flavour:int = dish.get_all_dice_of_flavours(GlobalEnums.Flavour[flavour]).size()
 				if amount_per_flavour > dice_amount:
-					most_dice_flavour = flavour
+					most_dice_flavour = GlobalEnums.Flavour[flavour]
 					dice_amount = amount_per_flavour
 				elif amount_per_flavour == dice_amount:
 					#On tie take lower flavour to debuff
-					if dish.flavours[flavour] <= dish.flavours[most_dice_flavour]:
-						most_dice_flavour = flavour
+					if dish.flavours[GlobalEnums.Flavour[flavour]] <= dish.flavours[most_dice_flavour]:
+						most_dice_flavour = GlobalEnums.Flavour[flavour]
 						dice_amount = amount_per_flavour
 			mult_flavours[most_dice_flavour].append(0.8)
 			
