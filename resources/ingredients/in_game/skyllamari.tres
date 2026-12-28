@@ -11,6 +11,7 @@ name = "Skyllamari"
 icon = ExtResource("2_ftag7")
 tags = Array[int]([4, 9])
 rarity = 3
+country = Array[int]([1])
 description = "Gains +3 Nutrition for every 'Fish' in the dish"
 nutrition = 1
 flavours = Dictionary[int, int]({
@@ -19,7 +20,5 @@ flavours = Dictionary[int, int]({
 2: 2,
 3: 0
 })
-sweet = 2
-hearty = 2
 abilities = Array[ExtResource("1_cqfnr")]([ExtResource("2_x4rlx")])
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

@@ -11,6 +11,7 @@ name = "Phoenix Fillet"
 icon = ExtResource("3_8i0je")
 tags = Array[int]([8, 9])
 rarity = 3
+country = Array[int]([1])
 description = " When you use this, gain 1 Phoenix Ashes"
 nutrition = 3
 flavours = Dictionary[int, int]({
@@ -19,7 +20,5 @@ flavours = Dictionary[int, int]({
 2: 2,
 3: 0
 })
-spicy = 2
-hearty = 2
 abilities = Array[ExtResource("1_lfo26")]([ExtResource("2_kfbkk")])
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

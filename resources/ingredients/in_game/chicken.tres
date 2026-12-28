@@ -11,6 +11,7 @@ name = "Chicken"
 icon = ExtResource("3_uf7lj")
 tags = Array[int]([8])
 rarity = 1
+country = Array[int]([1, 2, 3, 4])
 description = "Boned: Gain 1 \"Bones\""
 nutrition = 2
 flavours = Dictionary[int, int]({
@@ -19,6 +20,5 @@ flavours = Dictionary[int, int]({
 2: 2,
 3: 0
 })
-hearty = 2
 abilities = Array[ExtResource("1_tvqac")]([ExtResource("2_oe4j8")])
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"

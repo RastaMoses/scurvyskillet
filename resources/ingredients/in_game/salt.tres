@@ -11,6 +11,7 @@ name = "Salt"
 icon = ExtResource("2_r6dm0")
 tags = Array[int]([13])
 rarity = 1
+country = Array[int]([1, 2, 3])
 description = "Seasoning: This can only be added once per dish"
 flavours = Dictionary[int, int]({
 0: 0,
@@ -18,6 +19,5 @@ flavours = Dictionary[int, int]({
 2: 3,
 3: 0
 })
-hearty = 3
 abilities = Array[ExtResource("1_jwlwq")]([ExtResource("2_ibjsf")])
 metadata/_custom_type_script = "uid://bqsibdi6kwplu"
