@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://ctg1rln1b0tit"]
+
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_v5evw"]
+[ext_resource type="Texture2D" uid="uid://b1crcjpsq23id" path="res://sprites/ingredients/biltong.png" id="2_bjki1"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_h71it"]
+
+[resource]
+script = ExtResource("2_h71it")
+name = "Biltong"
+icon = ExtResource("2_bjki1")
+tags = Array[int]([3, 8])
+rarity = 1
+country = Array[int]([1, 2, 3, 4])
+nutrition = 1
+flavours = Dictionary[int, int]({
+0: 1,
+1: 1,
+2: 1,
+3: 0
+})
+metadata/_custom_type_script = "uid://bqsibdi6kwplu"

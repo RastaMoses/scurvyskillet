@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://bj1pksluayv3n"]
+
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_v1ga3"]
+[ext_resource type="Resource" uid="uid://bqkvd561l43jf" path="res://resources/abilities/wrapping.tres" id="2_v1ga3"]
+[ext_resource type="Texture2D" uid="uid://hka3s4vfpu7i" path="res://sprites/ingredients/banana_leaf.png" id="3_gf8p8"]
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="4_i8sfv"]
+
+[resource]
+script = ExtResource("4_i8sfv")
+name = "Plate Leaf"
+icon = ExtResource("3_gf8p8")
+tags = Array[int]([7])
+rarity = 1
+country = Array[int]([4, 3])
+abilities = Array[ExtResource("1_v1ga3")]([ExtResource("2_v1ga3")])
+metadata/_custom_type_script = "uid://bqsibdi6kwplu"

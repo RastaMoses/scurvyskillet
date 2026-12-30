@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="1_tbqd1"]
 [ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="2_h85mu"]
+[ext_resource type="Texture2D" uid="uid://cy38a4c0jca8t" path="res://sprites/ingredients/Achiotle.png" id="2_hfshj"]
 
 [resource]
 script = ExtResource("2_h85mu")
 name = "Achiote"
+icon = ExtResource("2_hfshj")
 tags = Array[int]([5, 13])
 rarity = 1
 country = Array[int]([3])

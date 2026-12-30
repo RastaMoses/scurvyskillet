@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://bqkvd561l43jf"]
+
+[ext_resource type="Script" uid="uid://bqsibdi6kwplu" path="res://scripts/resources/ingredient_stats.gd" id="1_1yj1p"]
+[ext_resource type="Script" uid="uid://bnelk35k2xjth" path="res://scripts/resources/ability.gd" id="2_esx1j"]
+
+[resource]
+script = ExtResource("2_esx1j")
+name = "Wrapping"
+description = "Gain +1 Sweet per Grain/Fish used"
+this_add_to_dish_cond = true
+self_target = true
+sweet_effect = 1
+times_tag_in_dish = Array[int]([4, 6])
+metadata/_custom_type_script = "uid://bnelk35k2xjth"

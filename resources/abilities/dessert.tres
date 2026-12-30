@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_r6g4r")
+name = "Dessert"
 description = "After using this, no more ingredients can be added"
 continuous = true
 try_add_to_dish_cond = true
